@@ -118,7 +118,7 @@ export const serviceFAQs: Record<string, FAQ[]> = {
     },
     {
       question: "Do you provide source files after project completion?",
-      answer: "Yes, we provide all necessary source files in various formats suitable for both print and digital use."
+      answer: "We provide the final files, ready for print and digital use. Native working files are not included in our prices and can be quoted separately."
     },
     {
       question: "Can you work with existing brand guidelines?",

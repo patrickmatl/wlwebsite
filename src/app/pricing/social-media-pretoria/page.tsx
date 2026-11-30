@@ -41,7 +41,7 @@ const SocialMediaPage = () => {
         "30-Day Action Plan"
       ],
       deliverables: [
-        "All Source Files (AI, PSD)",
+        "All Final Files",
         "Platform-Optimized Images",
         "Comprehensive Brand Guidelines",
         "Detailed Setup Documentation",

@@ -24,7 +24,7 @@ const pricing = [
       "Up to 30 slides",
       "Custom infographics & visuals",
       "2 revision rounds",
-      "Editable files & print-ready PDF"
+      "Print-ready PDF"
     ]
   },
   {
@@ -49,7 +49,7 @@ const faqs = [
   { q: "Can you help with IPO or fundraising presentations?", a: "Yes, we design IPO roadshow decks, fundraising presentations, and investor pitch decks." },
   { q: "Do you offer copywriting for IR materials?", a: "We offer copywriting and content refinement for financial and investor communications as an add-on service." },
   { q: "How long does it take to design an investor deck?", a: "Turnaround is typically 3–10 days depending on scope and complexity. Rush delivery is available on request." },
-  { q: "Will my IR materials be editable after delivery?", a: "Yes, we deliver editable files in PPTX, PDF, or InDesign formats as required." },
+  { q: "Will my IR materials be editable after delivery?", a: "We deliver final print-ready and web-ready files. Native working files are not included in the price and can be quoted separately." },
   { q: "Can you incorporate our company branding?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
   { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
   { q: "Is my financial data confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
@@ -68,7 +68,7 @@ const faqs = [
   { q: "Can you design IR materials for international investors?", a: "Yes, we design for both local and international investor audiences." },
   { q: "Do you offer discounts for recurring or bulk projects?", a: "Yes, contact us for custom pricing on recurring or large-scale IR projects." },
   { q: "Can you assist with investor fact sheets?", a: "We design concise, impactful investor fact sheets and tear sheets." },
-  { q: "Do you provide editable graphics and charts?", a: "Yes, all graphics and charts are delivered in editable formats where possible." },
+  { q: "Do you provide editable graphics and charts?", a: "Charts and graphics are delivered in the final files. Native editable versions are not included in the price and can be quoted separately." },
   { q: "How do I start a project with you?", a: "Contact us via the form or Get In Touch button to discuss your IR design needs." },
   { q: "Are your services available outside Pretoria?", a: "Yes, we serve clients across South Africa and internationally via remote collaboration." },
   { q: "Can you help with investor presentations for roadshows?", a: "Yes, we design impactful roadshow presentations for investor engagement." },

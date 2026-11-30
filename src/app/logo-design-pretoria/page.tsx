@@ -111,7 +111,7 @@ const DELIVERABLES = [
   },
   {
     title: 'Files you own',
-    text: 'On final payment the artwork is yours, editable working files included. There is no licence fee, nothing to renew, and you do not need to come back to us to make a change — although you are welcome to.',
+    text: 'On final payment the artwork is yours. There is no licence fee and nothing to renew. Native working files are not included in the price and can be quoted separately if you want them.',
   },
   {
     title: 'One designer throughout',
@@ -122,8 +122,8 @@ const DELIVERABLES = [
 const FORMATS = [
   {
     format: 'AI',
-    kind: 'Vector, editable',
-    use: 'The Adobe Illustrator working file. Keep it safe and give it to any designer who needs to edit or extend the logo.',
+    kind: 'Vector, native (quoted separately)',
+    use: 'The Adobe Illustrator working file. It is a native file, so it is not included in the logo price, but it can be quoted separately if another designer needs to edit or extend the logo.',
   },
   {
     format: 'EPS',
@@ -241,7 +241,7 @@ const FAQS = [
   },
   {
     q: 'What files do I get?',
-    a: 'Vector files (AI, EPS, PDF and SVG) for print, signage and the web, plus PNG and JPG for everyday use — in full colour, single colour and reversed, so you have versions for signage, for a website, and for stamps or embroidery. You own the artwork outright, editable working files included, once the work is paid for. There is no licence to renew and no fee to use it.',
+    a: 'Vector files (EPS, PDF and SVG) for print, signage and the web, plus PNG and JPG for everyday use — in full colour, single colour and reversed, so you have versions for signage, for a website, and for stamps or embroidery. You own the artwork outright once the work is paid for. There is no licence to renew and no fee to use it. Native working files (the AI file) are not included in the price and can be quoted separately.',
   },
   {
     q: 'Which file do I send to a printer, signwriter or embroiderer?',

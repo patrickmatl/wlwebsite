@@ -51,7 +51,7 @@ export const CURRENCY_SYMBOL = 'R';
 /** Applies to every design project — the agent should state these as standard. */
 export const STANDARD_INCLUSIONS = [
   'Two rounds of changes built into the quoted price',
-  'You own the artwork on final payment, handed over in editable working files',
+  'You own the artwork on final payment, delivered as final print-ready and web-ready files; native working files are not included and can be quoted separately',
   'Brand colours, codes and fonts documented with the handover',
   'Designed from scratch for you — we never work from templates',
   'One designer stays on your project from brief to handover',
@@ -271,7 +271,7 @@ export const PRICING: PriceCategory[] = [
           'Social media profile kit',
           'Basic brand guidelines',
           '2 revision rounds',
-          'Source files included',
+          'Final print-ready and web-ready files',
         ],
         url: '/pricing/graphic-design-pretoria',
       },
@@ -496,7 +496,7 @@ export const PRICING: PriceCategory[] = [
           'Full interior layout and typesetting',
           'Cover design included',
           'Print-ready PDF plus a screen-optimised PDF version',
-          'Editable working files on handover',
+          'Native working files quoted separately if needed',
         ],
         url: '/pricing/print-design-pretoria',
         notes: 'Priced per page — ask the page count. Minimum 24 pages',
@@ -605,7 +605,7 @@ export const PRICING: PriceCategory[] = [
         includes: [
           'One campaign concept adapted across 6 standard ad sizes',
           'Google and Meta specification sizes covered',
-          'Editable working files',
+          'Final ad files in the sizes each platform needs',
           '2 revision rounds',
         ],
         url: '/pricing/marketing-materials-pretoria',
@@ -947,7 +947,7 @@ export const PRICING: PriceCategory[] = [
         includes: [
           'A set of charts built from your data',
           'One consistent visual system across the set',
-          'Editable source files',
+          'Final chart files ready to use',
         ],
         url: '/pricing/infographic-data-visualization-design-pretoria',
       },
@@ -1006,7 +1006,7 @@ export const PRICING: PriceCategory[] = [
           'Cover concept and full interior layout',
           'Charts, callouts and pull quotes styled',
           'Screen-optimised PDF sized for email and download',
-          'Editable working files',
+          'Native working files quoted separately if needed',
         ],
         url: '/pricing/content-marketing-pretoria',
         notes: 'Additional pages at R250 per page',
@@ -1019,7 +1019,7 @@ export const PRICING: PriceCategory[] = [
         includes: [
           'Up to 12 infographics or data visuals',
           'Advanced animation and interactive options',
-          'All source files included',
+          'Final files ready to use',
         ],
         url: '/pricing/infographic-data-visualization-design-pretoria',
       },
@@ -2487,7 +2487,7 @@ export const PRICING: PriceCategory[] = [
         unit: 'per-hour',
         includes: [
           'Senior designer time on your job',
-          'Work handed over in editable files',
+          'Work handed over as final files',
           'A time log supplied with the invoice',
         ],
         url: '/pricing',

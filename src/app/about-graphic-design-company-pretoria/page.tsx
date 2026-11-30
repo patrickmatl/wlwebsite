@@ -88,7 +88,7 @@ export default function AboutPage() {
     {
       step: '05',
       title: 'Open-File Handover',
-      description: 'On completion you receive the final artwork along with the open, editable source files. Your brand assets belong to you.'
+      description: 'On completion you receive the final artwork as print-ready and web-ready files. Your brand assets belong to you, and native working files can be quoted separately.'
     }
   ];
 
@@ -127,7 +127,7 @@ export default function AboutPage() {
     },
     {
       title: 'You Own Your Files',
-      description: 'We hand over open, editable source files at the end of every project. You are never locked in to us to make future changes.'
+      description: 'You receive the final artwork in ready-to-use formats at the end of every project. Native working files are not included in our prices and can be quoted separately if you want them.'
     },
     {
       title: 'One Studio, Four Disciplines',

@@ -38,7 +38,7 @@ const PrintDesignPage = () => {
             "Full Color CMYK Printing",
             "Bleeds & Crop Marks",
             "2 Revision Rounds",
-            "Source Files Included"
+            "Final Print-Ready Files"
           ]
         },
         {
@@ -57,13 +57,13 @@ const PrintDesignPage = () => {
             "Digital & Print Formats",
             "MS Word Template",
             "PDF Format",
-            "Editable Design",
+            "Print-Ready Design",
             "Header & Footer Design",
             "Contact Information Layout",
             "Multiple Color Variations",
             "Print Specifications",
             "2 Revision Rounds",
-            "Source Files Included"
+            "Final Print-Ready Files"
           ]
         }
       ]
@@ -94,7 +94,7 @@ const PrintDesignPage = () => {
             "Print-Ready Files",
             "Digital Version",
             "2 Revision Rounds",
-            "Source Files Included"
+            "Final Print-Ready Files"
           ]
         },
         {
@@ -118,7 +118,7 @@ const PrintDesignPage = () => {
             "Digital Version",
             "Social Media Formats",
             "2 Revision Rounds",
-            "Source Files Included",
+            "Final Print-Ready Files",
             "Quick Turnaround"
           ]
         }
@@ -150,7 +150,7 @@ const PrintDesignPage = () => {
             "Print-Ready Files",
             "Installation Guidelines",
             "2 Revision Rounds",
-            "Source Files Included"
+            "Final Print-Ready Files"
           ]
         }
       ]
@@ -226,7 +226,7 @@ const PrintDesignPage = () => {
             {
               "@type": "Question",
               "name": "Do you provide source files for print designs?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. All final print designs include editable source files, giving Pretoria clients full control for future updates or reprints. We use industry-standard formats compatible with major print shops and digital platforms. Having access to source files ensures your brand remains consistent and adaptable as your Pretoria business grows." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Final print designs are supplied as print-ready files in industry-standard formats compatible with major print shops. Native working files (editable source files) are not included in our prices and can be quoted separately." }
             },
             {
               "@type": "Question",
@@ -403,7 +403,7 @@ const PrintDesignPage = () => {
         <div><h4>What print design services do you offer?</h4><p>We offer a full spectrum of print design services for Pretoria businesses, including business cards, letterheads, brochures, flyers, banners, and large format signage. Our team works with you to create custom designs that reflect your brand and marketing goals.</p><p>Whether you need a single item or a complete set of print materials, we ensure every design is optimized for quality, clarity, and impact in the Pretoria market.</p></div>
         <div><h4>How much does print design cost in Pretoria?</h4><p>WL CreationX provides transparent, competitive pricing for print design services in Pretoria. Costs vary depending on the type and quantity of materials, complexity of design, and any special finishes or requirements.</p><p>We offer detailed quotes and package options to suit all budgets, ensuring Pretoria businesses receive professional results without overspending.</p></div>
         <div><h4>Can you manage the printing process?</h4><p>Yes, we offer end-to-end print management for Pretoria clients, coordinating with trusted print partners to ensure your materials are produced to the highest standards. Our team handles file preparation, proofing, and quality checks for a seamless experience.</p><p>This service saves you time and ensures your print assets are delivered on schedule and exactly as envisioned.</p></div>
-        <div><h4>Do you provide source files for print designs?</h4><p>Absolutely. All final print designs include editable source files, giving Pretoria clients full control for future updates or reprints. We use industry-standard formats compatible with major print shops and digital platforms.</p><p>Having access to source files ensures your brand remains consistent and adaptable as your Pretoria business grows.</p></div>
+        <div><h4>Do you provide source files for print designs?</h4><p>Final print designs are supplied as print-ready files in industry-standard formats compatible with major print shops.</p><p>Native working files (editable source files) are not included in our prices and can be quoted separately.</p></div>
         <div><h4>Can you design for both small and large format printing?</h4><p>Yes, we specialize in both small format (business cards, flyers) and large format (banners, signage) print design for Pretoria businesses. Our team understands the technical requirements of each format and delivers designs that look great at any size.</p><p>We also advise on material selection, resolution, and finishing options to ensure the best results for every print project.</p></div>
         <div><h4>How long does a print design project take?</h4><p>Most Pretoria print design projects are completed within 2–7 days, depending on complexity and revisions required. We provide clear timelines and keep you updated throughout the process for complete peace of mind.</p><p>For urgent needs, we offer rush services to ensure your materials are ready for important events or campaigns.</p></div>
         <div><h4>How many revisions are included?</h4><p>Revision rounds vary by package, but all Pretoria clients receive at least 2–3 rounds to ensure satisfaction. We work collaboratively to refine each design until it meets your expectations and business needs.</p><p>Additional revisions can be arranged for a small fee, providing flexibility and control over the final product.</p></div>

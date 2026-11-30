@@ -23,7 +23,7 @@ const pricing = [
       "Up to 4 pages",
       "Custom graphics & layout",
       "2 revision rounds",
-      "Editable & print-ready files"
+      "Print-ready files"
     ]
   },
   {
@@ -33,7 +33,7 @@ const pricing = [
       "Multi-piece campaign (posters, mailers, digital)",
       "Advanced design & messaging",
       "Unlimited revisions (within scope)",
-      "All source files included"
+      "All final files included"
     ]
   }
 ];
@@ -47,7 +47,7 @@ const faqs = [
   { q: "Do you design for both digital and print?", a: "Yes, we provide both print-ready and digital versions of all internal communications materials." },
   { q: "Can you help with content and copy for internal comms?", a: "We offer copywriting and content refinement for internal communications as an add-on service." },
   { q: "How long does it take to design an internal newsletter?", a: "Turnaround is typically 3–7 days depending on scope and complexity. Rush delivery is available on request." },
-  { q: "Will my internal comms materials be editable after delivery?", a: "Yes, we deliver editable files in InDesign, Word, or PDF formats as required." },
+  { q: "Will my internal comms materials be editable after delivery?", a: "We deliver final print-ready and web-ready files. Native working files are not included in the price and can be quoted separately." },
   { q: "Can you incorporate our company branding?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
   { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
   { q: "Is my data confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
@@ -64,7 +64,7 @@ const faqs = [
   { q: "What payment methods do you accept?", a: "We accept EFT, credit card, and other common payment options." },
   { q: "Do you offer discounts for recurring or bulk projects?", a: "Yes, contact us for custom pricing on recurring or large-scale internal comms projects." },
   { q: "Can you assist with internal comms distribution?", a: "We can advise on distribution platforms and methods for your materials." },
-  { q: "Do you provide editable graphics and charts?", a: "Yes, all graphics and charts are delivered in editable formats where possible." },
+  { q: "Do you provide editable graphics and charts?", a: "Charts and graphics are delivered in the final files. Native editable versions are not included in the price and can be quoted separately." },
   { q: "How do I start a project with you?", a: "Contact us via the form or Get In Touch button to discuss your internal communications needs." },
   { q: "Are your services available outside Pretoria?", a: "Yes, we serve clients across South Africa and internationally via remote collaboration." },
   { q: "Can you design materials for NGOs and non-profits?", a: "Yes, we offer tailored services for NGOs and non-profit organizations." },

@@ -34,7 +34,7 @@ const pricing = [
       "Up to 40 pages",
       "Advanced interactivity & analytics",
       "Unlimited revisions (within scope)",
-      "All source files included"
+      "All final files included"
     ]
   }
 ];
@@ -48,7 +48,7 @@ const faqs = [
   { q: "Do you design for both digital and print?", a: "Yes, we provide both print-ready and interactive digital versions of all publications." },
   { q: "Can you help with content and copy for digital publications?", a: "We offer copywriting and content refinement for digital publications as an add-on service." },
   { q: "How long does it take to design an interactive publication?", a: "Turnaround is typically 5–14 days depending on scope and complexity. Rush delivery is available on request." },
-  { q: "Will my interactive PDF be editable after delivery?", a: "Yes, we deliver editable files in InDesign, PDF, or other formats as required." },
+  { q: "Will my interactive PDF be editable after delivery?", a: "We deliver final print-ready and web-ready files. Native working files are not included in the price and can be quoted separately." },
   { q: "Can you incorporate our company branding?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
   { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
   { q: "Is my data confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
@@ -65,7 +65,7 @@ const faqs = [
   { q: "What payment methods do you accept?", a: "We accept EFT, credit card, and other common payment options." },
   { q: "Do you offer discounts for recurring or bulk projects?", a: "Yes, contact us for custom pricing on recurring or large-scale publication projects." },
   { q: "Can you assist with digital publication hosting?", a: "We can advise on hosting solutions and platforms for your digital publications." },
-  { q: "Do you provide editable graphics and charts?", a: "Yes, all graphics and charts are delivered in editable formats where possible." },
+  { q: "Do you provide editable graphics and charts?", a: "Charts and graphics are delivered in the final files. Native editable versions are not included in the price and can be quoted separately." },
   { q: "How do I start a project with you?", a: "Contact us via the form or Get In Touch button to discuss your interactive publication needs." },
   { q: "Are your services available outside Pretoria?", a: "Yes, we serve clients across South Africa and internationally via remote collaboration." },
   { q: "Can you design interactive publications for NGOs and non-profits?", a: "Yes, we offer tailored services for NGOs and non-profit organizations." },

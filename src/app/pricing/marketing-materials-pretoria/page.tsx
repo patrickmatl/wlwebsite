@@ -21,7 +21,7 @@ export default function MarketingMaterialsPage() {
         'Email Signature',
         'Social Media Templates',
         'Basic Brand Guidelines',
-        'Source Files',
+        'Final Print-Ready Files',
         '2 Revision Rounds',
         '1 Week Delivery'
       ],
@@ -39,7 +39,7 @@ export default function MarketingMaterialsPage() {
         'Presentation Template',
         'Brochure Design',
         'Brand Guidelines',
-        'Source Files',
+        'Final Print-Ready Files',
         '3 Revision Rounds',
         '2 Weeks Delivery'
       ],
@@ -58,7 +58,7 @@ export default function MarketingMaterialsPage() {
         'Vehicle Branding',
         'Signage Design',
         'Brand Style Guide',
-        'All Source Files',
+        'All Final Files',
         'Unlimited Revisions'
       ],
       popular: false
@@ -119,7 +119,7 @@ export default function MarketingMaterialsPage() {
               "name": "Do you provide source files?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, all final designs include editable source files for Pretoria clients."
+                "text": "Final files are supplied ready for print and digital use. Native working files (editable source files) are not included in our prices and can be quoted separately."
               }
             },
             {
@@ -276,7 +276,7 @@ export default function MarketingMaterialsPage() {
         <div><h4>What marketing materials do you design?</h4><p>We design a comprehensive range of marketing materials for Pretoria businesses, including business cards, letterheads, brochures, banners, signage, presentations, and digital assets. Our team ensures each item is custom-crafted to match your brand and marketing objectives.</p><p>Whether you need a single piece or a full suite of collateral, we have the expertise to deliver high-impact designs that resonate with your target audience and enhance your brand’s visibility in Pretoria.</p></div>
         <div><h4>How much do marketing materials cost in Pretoria?</h4><p>WL CreationX offers marketing material packages starting from R3,850, with pricing tailored to the specific items, complexity, and quantity required. We provide transparent quotes and detailed breakdowns so you know exactly what you’re getting.</p><p>Our packages are designed to deliver exceptional value for Pretoria businesses of all sizes, ensuring you receive professional-quality materials without hidden fees or unexpected costs.</p></div>
         <div><h4>Can you help with print management?</h4><p>Yes, we provide end-to-end print management and quality control for Pretoria clients, coordinating with trusted printers to ensure your materials are produced to the highest standards. Our team oversees every step, from file preparation to final delivery.</p><p>This comprehensive service saves you time, reduces errors, and guarantees professional results, allowing you to focus on your business while we handle the logistics.</p></div>
-        <div><h4>Do you provide source files?</h4><p>Absolutely. All final designs include editable source files for Pretoria clients, giving you full control and flexibility for future updates or reprints. We use industry-standard formats compatible with major print shops and digital platforms.</p><p>Having access to source files ensures your brand assets remain consistent and easily adaptable as your Pretoria business evolves.</p></div>
+        <div><h4>Do you provide source files?</h4><p>Final files are supplied ready for print and digital use. Native working files (editable source files) are not included in our prices and can be quoted separately. We use industry-standard formats compatible with major print shops and digital platforms.</p><p>Ask for native files when you request a quote if you plan to edit the artwork yourself.</p></div>
         <div><h4>Can you design for both print and digital?</h4><p>Yes, we create marketing materials optimized for both print and digital use, including social media graphics, presentations, and email templates. Our Pretoria designers understand the nuances of each medium, ensuring your brand looks great everywhere.</p><p>We also provide guidance on file formats, color profiles, and resolution to guarantee the best results across all channels.</p></div>
         <div><h4>How long does a marketing materials project take?</h4><p>Most Pretoria marketing materials projects are completed within 3–10 days, depending on the number of items, complexity, and revision rounds. We prioritize efficiency without compromising quality, keeping you informed at every stage.</p><p>For urgent needs, we offer rush services to ensure your materials are delivered on time for important events or campaigns.</p></div>
         <div><h4>How many revisions are included?</h4><p>Revision rounds vary by package, but all Pretoria clients receive at least 2–3 rounds of revisions to ensure complete satisfaction. We believe in a collaborative process, working closely with you to refine each design until it meets your expectations.</p><p>Additional revisions can be arranged if needed, providing flexibility and peace of mind for your Pretoria business.</p></div>
