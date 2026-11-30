@@ -44,7 +44,7 @@ export default function RelatedGuides() {
         )}
         {hubs.length > 0 && (
           <>
-            <h2 className="mb-4 mt-8 text-xl font-bold text-white">Related services</h2>
+            <h2 className={`mb-4 ${guides.length > 0 ? 'mt-8' : ''} text-xl font-bold text-white`}>Related services</h2>
             <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {hubs.map((h) => (
                 <li key={h.href}>

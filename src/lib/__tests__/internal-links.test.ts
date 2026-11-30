@@ -94,6 +94,18 @@ describe('internal linking (no orphans)', () => {
     assert.deepEqual(none, []);
   });
 
+  test('every service and pricing page is linked from sibling service pages', () => {
+    const hubbed = new Set(CLUSTERS.flatMap((c) => c.hubs.map((h) => h.href)));
+    const isArea = (r: string) => /^\/(web-design|graphic-design|annual-report-design)-/.test(r);
+    const utility = new Set([
+      '/', '/pricing', '/get-in-touch-pretoria', '/creative-industry-blog-pretoria',
+      '/data-protection-policy-pretoria', '/legal-terms-pretoria',
+      '/website-cookie-guidelines-pretoria', '/join-our-team-pretoria',
+    ]);
+    const missing = publicRoutes().filter((r) => !isArea(r) && !utility.has(r) && !r.startsWith('/creative-industry-blog-pretoria/') && !hubbed.has(r));
+    assert.deepEqual(missing, [], `Add to a cluster's hubs in guide-clusters.ts: ${missing.join(', ')}`);
+  });
+
   test('every public page shows guides (so none is a dead end)', () => {
     // Legal, careers and similar utility pages are linked from the footer
     // instead and do not need a guides block.

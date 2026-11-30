@@ -91,6 +91,9 @@ export const CLUSTERS: Cluster[] = [
       { href: '/pricing/seo-pretoria', label: 'SEO prices' },
       { href: '/pricing/ecommerce-pretoria', label: 'E-commerce prices' },
       { href: '/pricing/website-maintenance-pretoria', label: 'Website maintenance' },
+      { href: '/pricing/custom-development-pretoria', label: 'Custom web development' },
+      { href: '/pricing/mobile-solutions-pretoria', label: 'Mobile app solutions' },
+      { href: '/pricing/copywriting-services-pretoria-johannesburg', label: 'Copywriting services' },
     ],
     guides: [
       { slug: 'website-design-cost-pretoria-2026', label: 'What a website costs in Pretoria' },
@@ -111,6 +114,10 @@ export const CLUSTERS: Cluster[] = [
       { href: '/pricing/sustainability-esg-report-design-services-pretoria', label: 'ESG report design' },
       { href: '/pricing/presentation-design-services-pretoria', label: 'Presentation design' },
       { href: '/pricing/investor-relations-material-design-services-pretoria', label: 'Investor relations design' },
+      { href: '/pricing/infographic-data-visualization-design-pretoria', label: 'Infographic design' },
+      { href: '/pricing/interactive-digital-publication-interactive-pdf-design-pretoria', label: 'Interactive publications' },
+      { href: '/pricing/internal-communications-design-pretoria', label: 'Internal communications design' },
+      { href: '/pricing/copy-editing-services-pretoria-johannesburg', label: 'Copy editing and proofreading' },
     ],
     guides: [
       { slug: 'annual-report-design-cost-south-africa', label: 'Annual report design cost' },
@@ -129,6 +136,8 @@ export const CLUSTERS: Cluster[] = [
       { href: '/pricing/drone-video-pretoria', label: 'Drone video prices' },
       { href: '/pricing/corporate-video-pretoria', label: 'Corporate video prices' },
       { href: '/pricing/product-photography-pretoria', label: 'Product photography prices' },
+      { href: '/pricing/photography-pretoria', label: 'Photography prices' },
+      { href: '/pricing/transcription-services-pretoria-johannesburg', label: 'Transcription services' },
     ],
     guides: [
       { slug: 'business-photography-cost-pretoria', label: 'Business photography cost' },
@@ -144,6 +153,8 @@ export const CLUSTERS: Cluster[] = [
       { href: '/digital-marketing-services-pretoria', label: 'Digital marketing services' },
       { href: '/pricing/content-marketing-pretoria', label: 'Content marketing' },
       { href: '/pricing/email-marketing-pretoria', label: 'Email marketing' },
+      { href: '/pricing/google-ads-pretoria', label: 'Google Ads management' },
+      { href: '/pricing/seo-pretoria', label: 'SEO prices' },
     ],
     guides: [
       { slug: 'social-media-design-for-business-south-africa', label: 'Social media design for business' },
@@ -160,6 +171,7 @@ export const CLUSTERS: Cluster[] = [
       { href: '/project-showcase-pretoria', label: 'Project showcase' },
       { href: '/service-bundles-pretoria', label: 'Service bundles' },
       { href: '/service-areas-pretoria', label: 'Areas we serve' },
+      { href: '/pricing/event-branding-design-pretoria', label: 'Event branding design' },
     ],
     guides: [
       { slug: 'graphic-design-for-restaurants-south-africa', label: 'Restaurants and cafés' },
@@ -264,10 +276,10 @@ export function guidesForPath(path: string, cap = 14): Guide[] {
 }
 
 /** Service pages to show on a page (blog posts show their cluster's hubs). */
-export function hubsForPath(path: string, cap = 6): Hub[] {
-  if (!path.startsWith(BLOG)) return [];
+export function hubsForPath(path: string, cap = 8): Hub[] {
+  const self = path.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
   const out: Hub[] = [];
-  const seen = new Set<string>();
+  const seen = new Set<string>([self]);
   for (const id of clusterIdsForPath(path)) {
     const c = CLUSTERS.find((x) => x.id === id);
     if (!c) continue;
