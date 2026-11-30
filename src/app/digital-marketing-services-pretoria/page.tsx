@@ -3,14 +3,14 @@ import { FaPalette, FaCode, FaMobileAlt, FaShoppingCart, FaSearch, FaPrint, FaMe
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Digital Marketing Services Pretoria',
-  description: 'Digital marketing services in Pretoria: SEO, social media, content strategy, email marketing, PPC and analytics from WL CreationX, established in 2013.',
+  title: 'Digital Marketing Agency Pretoria',
+  description: 'Digital marketing agency in Pretoria: SEO, social media, content strategy, email marketing, PPC and analytics from WL CreationX, established in 2013.',
   alternates: {
     canonical: 'https://wlcreationx.co.za/digital-marketing-services-pretoria',
   },
   openGraph: {
-    title: 'Digital Marketing Services Pretoria | WL CreationX',
-    description: 'Digital marketing services in Pretoria: SEO, social media, content strategy, email marketing, PPC and analytics from WL CreationX, established in 2013.',
+    title: 'Digital Marketing Agency Pretoria | WL CreationX',
+    description: 'Digital marketing agency in Pretoria: SEO, social media, content strategy, email marketing, PPC and analytics from WL CreationX, established in 2013.',
     url: 'https://wlcreationx.co.za/digital-marketing-services-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',
