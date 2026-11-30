@@ -5,7 +5,7 @@ import { sharedViewport } from '@/app/shared-metadata';
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy',
+  title: 'Cookie Policy | How This Site Uses Cookies',
   description: 'How WL CreationX uses cookies and similar technologies on wlcreationx.co.za, the types of cookies we set, and how you can manage or disable them.',
   robots: {
     index: true,

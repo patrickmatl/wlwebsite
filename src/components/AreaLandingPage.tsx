@@ -23,6 +23,10 @@ import {
 
 const SITE = BUSINESS.url;
 
+// Page copy may contain [label](/path) links. The schema gets the plain text.
+const MD_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+const plainText = (t: string) => t.replace(MD_LINK, '$1');
+
 export function areaMetadata(area: AreaPage): Metadata {
   const url = `${SITE}/${area.slug}`;
   return {
@@ -78,7 +82,13 @@ function areaJsonLd(area: AreaPage) {
       '@id': `${url}#service`,
       name: area.h1,
       serviceType:
-        area.kind === 'annual-report' ? 'Annual report design' : area.kind === 'web-design' ? 'Web design' : 'Graphic design',
+        area.kind === 'annual-report'
+          ? 'Annual report design'
+          : area.kind === 'web-design'
+            ? 'Web design'
+            : area.kind === 'company-profile'
+              ? 'Company profile design'
+              : 'Graphic design',
       description: area.metaDescription,
       // The provider is the one real studio. There is no office in this area
       // and the schema must not imply one.
@@ -100,13 +110,35 @@ function areaJsonLd(area: AreaPage) {
       mainEntity: area.faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+        acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
       })),
     },
   ];
 }
 
 const linkCls = 'text-[#FFD700] underline underline-offset-2 hover:text-[#FFE55C]';
+
+/** Renders text, turning [label](/path) into links. */
+function Inline({ text }: { text: string }) {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  MD_LINK.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = MD_LINK.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const href = m[2];
+    parts.push(
+      href.startsWith('/') ? (
+        <Link key={m.index} href={href} className={linkCls}>{m[1]}</Link>
+      ) : (
+        <a key={m.index} href={href} className={linkCls}>{m[1]}</a>
+      ),
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
 
 export default function AreaLandingPage({ area }: { area: AreaPage }) {
   const notThis = (a: AreaPage) => a.slug !== area.slug;
@@ -118,7 +150,19 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
   const graphicSibling = [...IN_PERSON_AREAS, ...REMOTE_AREAS].find((a) => a.placeName === area.placeName);
   const webSibling = WEB_DESIGN_AREAS.find((a) => a.placeName === area.placeName);
   const linkGroups: { heading: string; links: { href: string; label: string }[] }[] =
-    area.kind === 'web-design'
+    area.kind === 'company-profile'
+      ? [
+          {
+            heading: 'More design services',
+            links: [
+              { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices in Pretoria' },
+              { href: '/branding-solutions-pretoria', label: 'Brand identity packages' },
+              { href: '/pricing/website-design-pretoria', label: 'Website design in Pretoria' },
+              { href: '/service-areas-pretoria', label: 'All service areas' },
+            ],
+          },
+        ]
+      : area.kind === 'web-design'
       ? [
           {
             heading: 'Web design in other cities',
@@ -147,6 +191,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             links: [
               { href: '/', label: 'Graphic design company in Pretoria' },
               ...IN_PERSON_AREAS.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
+              ...(webSibling ? [{ href: `/${webSibling.slug}`, label: webSibling.linkLabel }] : []),
             ],
           },
           {
@@ -160,7 +205,12 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           },
         ];
   const reading =
-    area.kind === 'web-design'
+    area.kind === 'company-profile'
+      ? [
+          { href: '/creative-industry-blog-pretoria/what-to-include-in-a-company-profile-south-africa', label: 'What to include in a company profile' },
+          { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2026' },
+        ]
+      : area.kind === 'web-design'
       ? [
           { href: '/creative-industry-blog-pretoria/website-design-cost-pretoria-2026', label: 'How much a website costs in 2026' },
           { href: '/creative-industry-blog-pretoria/website-project-checklist-south-africa', label: 'What to prepare before a website build' },
@@ -231,7 +281,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
         <h2 className="font-syne text-3xl md:text-4xl font-bold mb-6">{area.introHeading}</h2>
         <div className="space-y-5 text-neutral-300 text-lg leading-relaxed">
           {area.intro.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i}><Inline text={p} /></p>
           ))}
         </div>
       </section>
@@ -240,7 +290,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
       <section className="bg-zinc-950 border-y border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <h2 className="font-syne text-3xl md:text-4xl font-bold mb-3">{area.servicesHeading}</h2>
-          <p className="text-neutral-300 max-w-3xl mb-10">{area.servicesIntro}</p>
+          <p className="text-neutral-300 max-w-3xl mb-10"><Inline text={area.servicesIntro} /></p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {area.services.map((s) => {
               const price = s.priceId ? findPriceItem(s.priceId) : undefined;
@@ -253,7 +303,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
                       <span className="text-neutral-400 font-normal"> · {price.name}</span>
                     </p>
                   )}
-                  <p className="text-neutral-300 leading-relaxed flex-1">{s.body}</p>
+                  <p className="text-neutral-300 leading-relaxed flex-1"><Inline text={s.body} /></p>
                   <Link href={s.href} className={`${linkCls} mt-4 text-sm font-medium`}>
                     {s.linkLabel}
                   </Link>
@@ -272,12 +322,12 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
       {/* Districts */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <h2 className="font-syne text-3xl md:text-4xl font-bold mb-3">{area.districtsHeading}</h2>
-        <p className="text-neutral-300 max-w-3xl mb-10">{area.districtsIntro}</p>
+        <p className="text-neutral-300 max-w-3xl mb-10"><Inline text={area.districtsIntro} /></p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {area.districts.map((d) => (
             <div key={d.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
               <h3 className="font-syne text-lg font-bold text-[#FFD700] mb-1">{d.name}</h3>
-              <p className="text-neutral-300 text-sm leading-relaxed">{d.note}</p>
+              {d.note && <p className="text-neutral-300 text-sm leading-relaxed"><Inline text={d.note} /></p>}
             </div>
           ))}
         </div>
@@ -291,12 +341,31 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             {area.industries.map((ind) => (
               <div key={ind.name}>
                 <h3 className="font-syne text-xl font-bold mb-2">{ind.name}</h3>
-                <p className="text-neutral-300 leading-relaxed">{ind.body}</p>
+                <p className="text-neutral-300 leading-relaxed"><Inline text={ind.body} /></p>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Extra hand-written sections, when an entry has them */}
+      {area.extraSections?.map((sec) => (
+        <section key={sec.heading} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <h2 className="font-syne text-3xl md:text-4xl font-bold mb-6">{sec.heading}</h2>
+          <div className="space-y-5 text-neutral-300 text-lg leading-relaxed">
+            {sec.body.map((para, i) => (
+              <p key={i}><Inline text={para} /></p>
+            ))}
+          </div>
+          {sec.bullets && sec.bullets.length > 0 && (
+            <ul className="mt-6 list-disc space-y-3 pl-6 text-neutral-300 leading-relaxed">
+              {sec.bullets.map((b) => (
+                <li key={b}><Inline text={b} /></li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
 
       {/* Local work: rendered only when the studio has supplied real projects */}
       {area.localWork.length > 0 && (
@@ -317,6 +386,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
       )}
 
       {/* Working together */}
+      {area.process.length > 0 && (
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <h2 className="font-syne text-3xl md:text-4xl font-bold mb-8">{area.processHeading}</h2>
         <ol className="space-y-6">
@@ -327,12 +397,13 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
               </span>
               <div>
                 <h3 className="font-syne text-lg font-bold mb-1">{step.title}</h3>
-                <p className="text-neutral-300 leading-relaxed">{step.body}</p>
+                <p className="text-neutral-300 leading-relaxed"><Inline text={step.body} /></p>
               </div>
             </li>
           ))}
         </ol>
       </section>
+      )}
 
       {/* FAQ: visible text, matching the FAQPage schema exactly */}
       <section className="bg-zinc-950 border-y border-white/10">
@@ -344,7 +415,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             {area.faqs.map((f) => (
               <div key={f.q} className="border-b border-white/10 pb-6">
                 <h3 className="font-syne text-lg font-bold mb-2">{f.q}</h3>
-                <p className="text-neutral-300 leading-relaxed">{f.a}</p>
+                <p className="text-neutral-300 leading-relaxed"><Inline text={f.a} /></p>
               </div>
             ))}
           </div>
@@ -355,7 +426,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="rounded-2xl border border-[#FFD700]/30 bg-[#FFD700]/[0.04] p-8">
           <h2 className="font-syne text-2xl md:text-3xl font-bold mb-4">{area.closingHeading}</h2>
-          <p className="text-neutral-300 leading-relaxed mb-6">{area.closing}</p>
+          <p className="text-neutral-300 leading-relaxed mb-6"><Inline text={area.closing} /></p>
           <ul className="space-y-2 text-neutral-200">
             <li>
               Phone / WhatsApp:{' '}
@@ -372,6 +443,18 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           >
             {area.ctaLabel}
           </Link>
+          {area.relatedLinks && area.relatedLinks.length > 0 && (
+            <div className="mt-8">
+              <h3 className="font-syne text-lg font-bold mb-3">Related</h3>
+              <ul className="space-y-2">
+                {area.relatedLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkCls}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div>
           {linkGroups.map((g) => (

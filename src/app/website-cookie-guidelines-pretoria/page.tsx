@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import { BUSINESS } from '@/data/business';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy',
+  title: 'Cookie Policy | How This Site Uses Cookies',
   description: 'How WL CreationX uses cookies and similar technologies on wlcreationx.co.za, the types of cookies we set, and how you can manage or disable them.',
   alternates: {
     canonical: 'https://wlcreationx.co.za/website-cookie-guidelines-pretoria',
   },
   openGraph: {
-    title: 'Cookie Policy',
+    title: 'Cookie Policy | How This Site Uses Cookies',
     description: 'How WL CreationX uses cookies and similar technologies on wlcreationx.co.za, the types of cookies we set, and how you can manage or disable them.',
     url: 'https://wlcreationx.co.za/website-cookie-guidelines-pretoria',
     siteName: 'WL CreationX',

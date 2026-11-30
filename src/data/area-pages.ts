@@ -55,11 +55,16 @@ import webDesignBloemfontein from './areas/web-design-bloemfontein';
 import webDesignPortElizabeth from './areas/web-design-port-elizabeth';
 import webDesignEastRand from './areas/web-design-east-rand';
 import webDesignNorthWest from './areas/web-design-north-west';
+import webDesignCenturion from './areas/web-design-centurion';
+import webDesignPretoriaEast from './areas/web-design-pretoria-east';
+import webDesignMidrand from './areas/web-design-midrand';
+import companyProfileDesignPretoria from './areas/company-profile-design-pretoria';
+import webDesignVaal from './areas/web-design-vaal';
 
 export type AreaPage = {
   slug: string;
   /** Which service the page is about. Drives schema serviceType and cross-links. */
-  kind: 'graphic-design' | 'annual-report' | 'web-design';
+  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile';
   /** Whether the studio meets clients there in person or works remotely. */
   coverage: 'in-person' | 'remote';
   /** Province, used in schema areaServed. */
@@ -92,6 +97,10 @@ export type AreaPage = {
   faqs: { q: string; a: string }[];
   closingHeading: string;
   closing: string;
+  /** Extra hand-written sections rendered after the sector notes. Plain text; [label](/path) links are allowed. */
+  extraSections?: { heading: string; body: string[]; bullets?: string[] }[];
+  /** Related internal links shown under the closing call to action. */
+  relatedLinks?: { href: string; label: string }[];
 };
 
 const centurion: AreaPage = {
@@ -840,6 +849,12 @@ export const AREA_PAGES: AreaPage[] = [
   webDesignPortElizabeth,
   webDesignBloemfontein,
   webDesignNorthWest,
+  webDesignCenturion,
+  webDesignPretoriaEast,
+  webDesignMidrand,
+  webDesignVaal,
+  // Company profile design (service page)
+  companyProfileDesignPretoria,
 ];
 
 export const GRAPHIC_DESIGN_AREAS = AREA_PAGES.filter((a) => a.kind === 'graphic-design');
