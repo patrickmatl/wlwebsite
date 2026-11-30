@@ -6,7 +6,6 @@ import ClientRootWrapper from '@/components/ClientRootWrapper';
 import { IN_PERSON_AREAS } from '@/data/area-pages';
 import Breadcrumb from '@/components/Navigation/Breadcrumb';
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
-import { Suspense } from 'react';
 import DeferredUI from '@/components/DeferredUI';
 import { BUSINESS, LOCAL_BUSINESS } from '@/data/business';
 
@@ -124,9 +123,10 @@ export default function RootLayout({
         <ClientRootWrapper areaLinks={IN_PERSON_AREAS.map((a) => ({ href: `/${a.slug}`, label: a.linkLabel }))}>
           <BreadcrumbJsonLd />
           <main className="flex min-h-[100svh] flex-col bg-[#0A0A0A] text-white">
-            <Suspense fallback={null}>
-              {children}
-            </Suspense>
+            {/* No Suspense here: a boundary around every page lets the shell
+                stream before the page runs, so notFound() can no longer set a
+                404 status and Google sees missing URLs as 200 "soft 404s". */}
+            {children}
           </main>
           {/** Render breadcrumb after main to keep hero first in DOM */}
           <Breadcrumb />
