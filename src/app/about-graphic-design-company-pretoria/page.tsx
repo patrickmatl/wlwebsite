@@ -60,7 +60,7 @@ export default function AboutPage() {
     {
       year: '2026',
       title: 'Today',
-      description: 'Operating as a full-service studio from Pretoria — graphic design, web design, video production and photography under one roof, serving Gauteng on-site and the rest of South Africa remotely.'
+      description: 'Operating as a full-service studio from Pretoria — graphic design, web design, video production and photography under one roof, meeting clients in person in Pretoria and working with the rest of South Africa remotely.'
     }
   ];
 
@@ -115,7 +115,7 @@ export default function AboutPage() {
     },
     {
       title: 'Photography',
-      description: 'Product, corporate and event photography shot in-studio or on location in Gauteng.',
+      description: 'Product, corporate and event photography shot in-studio or on location in Pretoria.',
       href: '/photography-services-pretoria'
     }
   ];
@@ -164,7 +164,7 @@ export default function AboutPage() {
                 WL CreationX started in 2013 as a small creative venture serving local businesses, and was formally registered in 2016. Today we operate as a full-service studio from {BUSINESS.address.building} in {BUSINESS.address.suburb}, Pretoria.
               </p>
               <p className="text-lg leading-relaxed">
-                Our only office is in Pretoria — we work on-site with clients across Gauteng and remotely with businesses throughout South Africa. From brand identity to websites, video and photography, everything is produced by one team under one roof.
+                Our only office is in Pretoria — we meet clients in person in Pretoria and work remotely with businesses throughout South Africa. From brand identity to websites, video and photography, everything is produced by one team under one roof.
               </p>
             </div>
             <div className="relative h-[400px] rounded-lg overflow-hidden">

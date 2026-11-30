@@ -255,7 +255,7 @@ export default function LocationContent({ location }: LocationContentProps) {
             <p className="text-lg text-gray-300 mb-8">
               {isHomeCity
                 ? 'WL CreationX is based in Waterkloof Glen, Pretoria — the one and only office we have. Local clients can meet us face to face for briefings, concept presentations and print handovers at any stage of a project.'
-                : `WL CreationX has one studio, in Waterkloof Glen, Pretoria. We serve ${location.city} businesses from there — on-site meetings are available across Gauteng, and everywhere else we work remotely over video calls and email, with printed work delivered by courier.`}
+                : `WL CreationX has one studio, in Waterkloof Glen, Pretoria. We serve ${location.city} businesses from there — you are welcome to meet us at the studio, and otherwise we work remotely over video calls and email, with printed work delivered by courier.`}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-zinc-900/50 border border-[#FFD700]/20 rounded-xl p-8">

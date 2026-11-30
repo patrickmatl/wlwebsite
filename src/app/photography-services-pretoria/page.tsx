@@ -302,8 +302,8 @@ export default function PhotographyServicesPretoria() {
         <p className="text-neutral-300 leading-relaxed mb-4">
           Our studio is in Waterkloof Glen, Pretoria, and we shoot on location across Pretoria East,
           Pretoria North, Pretoria West, Hatfield, Brooklyn, Menlyn, Lynnwood, Arcadia, Silver
-          Lakes and Centurion with no additional travel charge. Johannesburg, Sandton and Midrand
-          shoots are routine, and travel is quoted separately for work elsewhere in South Africa.
+          Lakes and Centurion with no additional travel charge. We do not travel for shoots outside
+          the Pretoria area, but we are glad to design with images from a photographer near you.
         </p>
         <p className="text-neutral-300 leading-relaxed">
           If you need a photographer in Pretoria who can also handle the design, branding and web

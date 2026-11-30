@@ -300,8 +300,8 @@ export default function VideographyServicesPretoria() {
         <p className="text-neutral-300 leading-relaxed mb-4">
           We are based in Waterkloof Glen, Pretoria, and film across Pretoria East, Pretoria North,
           Pretoria West, Hatfield, Brooklyn, Menlyn, Lynnwood, Arcadia, Silver Lakes and
-          Centurion at no extra travel charge. Shoots in Johannesburg, Sandton and Midrand are
-          routine, and we quote travel separately for work elsewhere in South Africa.
+          Centurion at no extra travel charge. We do not travel for shoots outside the Pretoria
+          area, but we are glad to work with footage from a videographer near you.
         </p>
         <p className="text-neutral-300 leading-relaxed">
           If you are looking for a videographer in Pretoria who can also handle the branding,

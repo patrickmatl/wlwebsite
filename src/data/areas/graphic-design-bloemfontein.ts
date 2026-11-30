@@ -165,7 +165,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you come to Bloemfontein for a meeting or a photo shoot?',
-      a: 'Only by prior arrangement. On-site work outside Gauteng is quoted separately and includes travel costs, so most Bloemfontein clients keep the whole project online and send us photographs or use a local photographer.',
+      a: 'No. We work with Bloemfontein clients remotely and do not travel for meetings or shoots. Most clients keep the whole project online and send us photographs or use a local photographer, and we design around the images.',
     },
     {
       q: 'Can our usual Bloemfontein printer print the work?',

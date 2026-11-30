@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import GetInTouchButton from "@/components/GetInTouchButton";
 import GetStartedButton from '@/components/GetStartedButton';
 
@@ -141,32 +142,31 @@ export default function InteractiveDigitalPublicationInteractivePdfDesignPretori
           })
         }}
       />
-      {/* Service detail - visible on-page content */}
+      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
       <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Interactive Digital Publication & PDF Design in Pretoria</h2>
-        <p>Our interactive digital publication and PDF design services in Pretoria help organizations create engaging, multimedia-rich documents for online and offline audiences. We design interactive reports, brochures, and eBooks that drive engagement and deliver information effectively.</p>
-        <p>Pretoria clients trust us for professional interactive PDF design that combines usability, accessibility, and visual appeal for all types of digital publications.</p>
-        <h3>Why Choose Pretoria for Interactive Publication Design?</h3>
-        <p>Pretoria is a hub for innovation and digital transformation. Our interactive publication designers understand the needs of Pretoria businesses, government, and non-profits, delivering solutions that stand out in the digital landscape.</p>
-        <p>We help Pretoria organizations modernize their communications with interactive PDFs, flipbooks, and digital magazines tailored to their audiences.</p>
-        <h4>Custom Interactive Reports, Brochures, and Magazines</h4>
-        <p>Every digital publication project is unique. We offer custom interactive report design, digital brochure layouts, and multimedia eBooks for Pretoria clients. Our team ensures your content is presented in an engaging, user-friendly format.</p>
-        <p>From annual reports to marketing materials, our Pretoria interactive publication designers deliver digital documents that inform, persuade, and inspire action.</p>
-        <h3>Serving Pretoria’s Digital Community</h3>
-        <p>We serve a diverse range of Pretoria clients, from corporates to educational institutions and NGOs. Our interactive publication design portfolio includes work for finance, education, health, and tech sectors in Pretoria and Gauteng.</p>
-        <p>Whether you need a one-off digital publication or ongoing interactive design support, our Pretoria team is ready to help you communicate your message.</p>
-        <h2>Digital Publication Standards and Best Practices</h2>
-        <p>Usability and accessibility are critical in digital publication design. We ensure all Pretoria interactive PDFs follow best practices for navigation, accessibility, and multimedia integration.</p>
-        <p>Our Pretoria digital publication design team stays current with new technologies and trends, ensuring your publications are always effective and engaging.</p>
-        <h3>Affordable Interactive PDF Design Packages Pretoria</h3>
-        <p>Our interactive PDF design packages are competitively priced for Pretoria organizations. We offer transparent pricing, fast turnaround, and scalable solutions for projects of any size.</p>
-        <p>Contact us to discuss your interactive digital publication needs in Pretoria and discover how we can bring your documents to life.</p>
-        <h4>Pretoria, Gauteng, and South Africa Coverage</h4>
-        <p>Based in Pretoria, we work with clients across Gauteng and South Africa. Our remote collaboration tools allow us to deliver digital publication design excellence nationwide.</p>
-        <p>We understand Pretoria’s digital culture and can adapt our services for local, national, or global audiences.</p>
-        <h3>Get Started with Pretoria’s Interactive Publication Design Experts</h3>
-        <p>Ready to make your publications interactive? Our Pretoria team is here to support your next report, brochure, or magazine with world-class digital design.</p>
-        <p>Talk to us about your interactive publication for a free consultation and see how we can help you engage your audience.</p>
+        <h2>When an interactive PDF beats a static one</h2>
+        <p>Interactive publications are worth the extra design effort when readers need to jump around, follow links or open the document on a phone. A clickable contents page, internal navigation and live links make long documents far easier to use than a flat PDF.</p>
+        <ol>
+          <li>Review the source document and decide what readers should be able to click.</li>
+          <li>Design the layout with navigation and tap targets built in from the start.</li>
+          <li>Add links, contents and any embedded elements, then test them.</li>
+          <li>Check file size and how it opens on desktop and mobile before delivery.</li>
+        </ol>
+        <h2>What to prepare</h2>
+        <ul>
+          <li>The source document or finished copy</li>
+          <li>A list of the links and destinations you want included</li>
+          <li>Where readers will open it: email, website or mobile</li>
+          <li>Brand guidelines and any images or video to embed</li>
+        </ul>
+        <h2>Choosing a package</h2>
+        <p>Interactive PDF Starter suits a brochure or short report with navigation and links. Digital Publication Pro fits longer publications such as catalogues or magazines. The Enterprise package is for large, multi-section documents that need more design and testing time.</p>
+        <h2>Related services</h2>
+        <ul>
+          <li><Link href="/pricing/annual-report-design-and-print-pretoria">Annual report design and print</Link></li>
+          <li><Link href="/pricing/presentation-design-services-pretoria">Presentation design</Link></li>
+          <li><Link href="/pricing/internal-communications-design-pretoria">Internal communications design</Link></li>
+        </ul>
       </section>
     </div>
   );

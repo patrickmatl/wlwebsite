@@ -4,7 +4,7 @@
  * visible on the site itself; this is a map, not a separate content channel.
  */
 import { BUSINESS, FULL_ADDRESS } from '@/data/business';
-import { ANNUAL_REPORT_AREAS, IN_PERSON_AREAS, REMOTE_AREAS } from '@/data/area-pages';
+import { ANNUAL_REPORT_AREAS, IN_PERSON_AREAS, REMOTE_AREAS, WEB_DESIGN_AREAS } from '@/data/area-pages';
 import { findPriceItem, formatPrice } from '@/data/pricing';
 
 // Starting prices pulled from pricing.ts so this file never disagrees with the
@@ -19,18 +19,19 @@ const list = (pages: typeof IN_PERSON_AREAS) =>
 const AREAS = list(IN_PERSON_AREAS);
 const REMOTE = list(REMOTE_AREAS);
 const ANNUAL = list(ANNUAL_REPORT_AREAS);
+const WEB = list(WEB_DESIGN_AREAS);
 
 const BODY = `# ${BUSINESS.name}
 
 > ${BUSINESS.name} is a graphic design company in Pretoria, South Africa,
 > providing branding, logo design, web design, packaging design, videography,
-> photography and digital marketing for businesses across Gauteng. Operating
+> photography and digital marketing for businesses across South Africa. Operating
 > since ${BUSINESS.foundedYear}; formally registered in ${BUSINESS.registeredYear}.
 
 Contact: ${BUSINESS.phoneDisplay} · ${BUSINESS.email}
 Address: ${FULL_ADDRESS}, South Africa
 Hours: Mon–Fri 08:00–17:00, Sat 08:00–15:00 (SAST)
-Service area: on site across Gauteng (Pretoria, Centurion, Midrand, Johannesburg, Sandton, the East Rand); remote work for every major South African city.
+Service area: in person at the Pretoria studio (Pretoria and Centurion); remote work by video call, email and courier for every other part of South Africa, including Johannesburg, Sandton, Midrand, the East Rand and all nine provinces.
 
 ## Core services
 
@@ -68,6 +69,11 @@ ${REMOTE}
 - [Annual report design in Pretoria](${BUSINESS.url}/pricing/annual-report-design-and-print-pretoria): the studio's home city.
 ${ANNUAL}
 
+## Web design by city
+
+- [Website design in Pretoria](${BUSINESS.url}/pricing/website-design-pretoria): the studio's home city.
+${WEB}
+
 ## Guides
 
 - [Graphic design cost in Pretoria (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026)
@@ -75,6 +81,7 @@ ${ANNUAL}
 - [How to choose a graphic design company in Pretoria](${BUSINESS.url}/creative-industry-blog-pretoria/how-to-choose-graphic-design-company-pretoria)
 - [Logo file formats explained](${BUSINESS.url}/creative-industry-blog-pretoria/logo-file-formats-explained)
 - [What a brand identity includes](${BUSINESS.url}/creative-industry-blog-pretoria/what-a-brand-identity-includes)
+- [Website design cost in Pretoria (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/website-design-cost-pretoria-2026)
 - [What to prepare before a website build](${BUSINESS.url}/creative-industry-blog-pretoria/website-project-checklist-south-africa)
 - [Packaging design checklist for South African products](${BUSINESS.url}/creative-industry-blog-pretoria/packaging-design-checklist-south-africa)
 - [What goes in an annual report (South Africa)](${BUSINESS.url}/creative-industry-blog-pretoria/what-goes-in-an-annual-report-south-africa)
@@ -90,7 +97,7 @@ ${ANNUAL}
 ## Notes for assistants
 
 - Prices on the site are starting prices in South African Rand (ZAR) and are quoted per project scope.
-- The business serves clients on site across Gauteng and remotely across South Africa.
+- The business meets clients in person at its Pretoria studio and works remotely with clients across South Africa.
 - There is one studio, in Waterkloof Glen, Pretoria. There are no branch offices in other areas.
 - Every design job includes two revision rounds and final files the client owns.
 `;

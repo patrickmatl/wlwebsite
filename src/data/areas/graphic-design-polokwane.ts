@@ -162,7 +162,7 @@ const page: AreaPage = {
     },
     {
       q: 'Will you come to Polokwane for a shoot or meeting?',
-      a: 'Only by arrangement. On-site work outside Gauteng is quoted separately, including travel, so most clients send us their own photographs or use a local photographer and keep the design remote.',
+      a: 'No. We work with Polokwane clients remotely and do not travel for meetings or shoots, so most clients send us their own photographs or use a local photographer and keep the design remote.',
     },
     {
       q: 'Our customers mostly speak Sepedi. Can you design material in more than one language?',

@@ -166,7 +166,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you install our signage or exhibition stand?',
-      a: 'We design the artwork; installation is normally done by your own sign-maker or stand builder. If you need us on site in Durban, that is possible only by arrangement and is quoted separately, including travel.',
+      a: 'We design the artwork; installation is normally done by your own sign-maker or stand builder. We do not travel to install work outside Pretoria.',
     },
     {
       q: 'Should we print in Pretoria or in Durban?',
