@@ -37,11 +37,12 @@ export const BUSINESS = {
     countryName: 'South Africa',
   },
 
-  // Approximate coordinates for Waterkloof Glen, Pretoria.
-  // TODO(owner): fine-tune from the exact Google Maps pin for the office.
+  // Exact pin of the verified Google Business Profile (Maps plus code 677J+CQ
+  // Pretoria), taken from Google Maps on 2026-11-30. The previous value was
+  // about 1 km away from where Google places the office.
   geo: {
-    latitude: -25.7846,
-    longitude: 28.2905,
+    latitude: -25.7864982,
+    longitude: 28.2819014,
   },
 
   // Google Place ID of the verified Business Profile. Decodes to the same CID
@@ -81,6 +82,7 @@ export const BUSINESS = {
     'Sandton',
     'Midrand',
     'Gauteng',
+    'South Africa',
   ],
 } as const;
 
@@ -139,4 +141,20 @@ export const LOCAL_BUSINESS = {
   sameAs: BUSINESS.sameAs,
   areaServed: BUSINESS.areaServed,
   foundingDate: String(BUSINESS.foundedYear),
+  logo: BUSINESS.logo,
+  // The verified Business Profile on Google Maps (first entry of sameAs).
+  hasMap: BUSINESS.sameAs[0],
+  priceRange: '$$',
+  knowsAbout: [
+    'Graphic design',
+    'Logo design',
+    'Branding and corporate identity',
+    'Web design and development',
+    'E-commerce websites',
+    'Packaging design',
+    'Annual report design',
+    'Photography',
+    'Videography',
+    'SEO and digital marketing',
+  ],
 } as const;

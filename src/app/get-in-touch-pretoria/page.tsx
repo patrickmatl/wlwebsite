@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaLinkedin, FaInstagram, FaFacebookSquare } from 'react-icons/fa';
 import Link from 'next/link';
 import { BUSINESS, FULL_ADDRESS } from '@/data/business';
+import FindUs from '@/components/FindUs';
 
 // FAQ content — the single source for both the visible FAQ section and the
 // FAQPage JSON-LD below. Keep them identical by only editing this array.
@@ -519,6 +520,9 @@ export default function Contact() {
             {/* Contact Form */}
             <ContactFormContent />
           </div>
+
+          {/* Map and directions */}
+          <FindUs />
 
           {/* FAQ Section */}
           <div className="border-t border-zinc-800 pt-8">
