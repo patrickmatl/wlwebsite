@@ -181,7 +181,7 @@ const page: AreaPage = {
     },
     {
       q: 'Will you visit our plant to take photographs?',
-      a: 'Only by arrangement. Shoots outside Gauteng are quoted separately, including travel, so we will not assume a visit. Many clients use a local photographer and send us the images, and we can brief that photographer for you.',
+      a: 'No. We do not visit client sites outside Pretoria. Many clients use a local photographer and send us the images, and we can brief that photographer for you.',
     },
     {
       q: 'Can a signmaker in East London produce the signage you design?',

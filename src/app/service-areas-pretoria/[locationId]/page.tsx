@@ -28,7 +28,7 @@ export async function generateMetadata(
   };
 
   const title = `${location.city} Graphic & Web Design Services | WL CreationX`;
-  const description = `Graphic design, web design, branding & packaging for ${location.city} businesses — delivered from our Pretoria studio, on-site in Gauteng or remotely nationwide.`;
+  const description = `Graphic design, web design, branding & packaging for ${location.city} businesses — delivered from our Pretoria studio, in person in Pretoria or remotely nationwide.`;
   const pageUrl = `https://wlcreationx.co.za/service-areas-pretoria/${location.slug}`;
 
   return {

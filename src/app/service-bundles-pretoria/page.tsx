@@ -542,7 +542,7 @@ const PackagesPage = () => {
           </h2>
           <p className="text-gray-300 mb-6 text-center">
             Based in Waterkloof Glen, Pretoria, we serve local businesses with professional
-            design solutions. We work on-site across Gauteng and remotely for clients
+            design solutions. We meet clients in person in Pretoria and work remotely for clients
             nationwide, all from our single Pretoria studio.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">

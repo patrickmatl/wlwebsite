@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import GetInTouchButton from "@/components/GetInTouchButton";
 import GetStartedButton from '@/components/GetStartedButton';
 
@@ -114,32 +115,32 @@ export default function EventBrandingDesignPretoria() {
           })
         }}
       />
-      {/* Service detail - visible on-page content */}
+      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
       <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Event Branding Design in Pretoria</h2>
-        <p>Our event branding design services in Pretoria help organizations create memorable, cohesive visual identities for conferences, exhibitions, and corporate events. We design event logos, signage, invitations, and digital assets tailored to Pretoria’s vibrant business scene.</p>
-        <p>Pretoria clients trust us for professional event branding that elevates attendee experience and reinforces brand recognition across South Africa.</p>
-        <h3>Why Choose Pretoria for Event Branding?</h3>
-        <p>Pretoria is a hub for major events, expos, and business gatherings. Our event branding designers understand the needs of Pretoria organizers and deliver creative solutions that stand out in competitive environments.</p>
-        <p>We help Pretoria organizations make a lasting impression with event branding that combines local relevance and global design standards.</p>
-        <h4>Custom Logos, Signage, and Digital Assets</h4>
-        <p>Every event is unique. We offer custom logo design, signage, and digital asset creation for Pretoria events. Our team ensures your event branding is consistent, impactful, and aligned with your objectives.</p>
-        <p>From conferences to product launches, our Pretoria event branding designers deliver materials that engage, inform, and inspire attendees.</p>
-        <h3>Serving Pretoria’s Event Community</h3>
-        <p>We serve a diverse range of Pretoria clients, from corporates to non-profits and government agencies. Our event branding portfolio includes work for finance, tech, education, and public sector events in Pretoria and Gauteng.</p>
-        <p>Whether you need a one-off event branding solution or ongoing support, our Pretoria team is ready to help you create unforgettable experiences.</p>
-        <h2>Event Branding Standards and Best Practices</h2>
-        <p>Consistency and creativity are critical in event branding. We ensure all Pretoria event materials follow best practices for design, accessibility, and audience engagement.</p>
-        <p>Our Pretoria event branding team stays current with new trends and technologies, ensuring your event stands out for all the right reasons.</p>
-        <h3>Affordable Event Branding Packages Pretoria</h3>
-        <p>Our event branding packages are competitively priced for Pretoria organizations. We offer transparent pricing, fast turnaround, and scalable solutions for events of any size.</p>
-        <p>Contact us to discuss your event branding needs in Pretoria and discover how we can help you create a memorable event.</p>
-        <h4>Pretoria, Gauteng, and South Africa Coverage</h4>
-        <p>Based in Pretoria, we work with clients across Gauteng and South Africa. Our remote collaboration tools allow us to deliver event branding excellence nationwide.</p>
-        <p>We understand Pretoria’s event culture and can adapt our services for local, national, or global audiences.</p>
-        <h3>Get Started with Pretoria’s Event Branding Experts</h3>
-        <p>Ready to brand your next event? Our Pretoria team is here to support your next conference, exhibition, or launch with world-class event branding.</p>
-        <p>Talk to us about your event branding for a free consultation and see how we can help you create impact.</p>
+        <h2>How an event branding project runs</h2>
+        <p>Event work is driven by a fixed date, so we plan backwards from the day itself. Printed signage needs printer lead time; digital assets and screen graphics can follow later without holding anything up.</p>
+        <ol>
+          <li>Brief: event name, date, venue, audience and any corporate identity the event must sit inside.</li>
+          <li>Identity: an event logo and visual theme, built on your brand or as a standalone look for the event.</li>
+          <li>Roll-out: the identity applied to signage, lanyards, banners, social posts and screen graphics.</li>
+          <li>Handover: print-ready and editable files, with sizes and specs the printer or venue will ask for.</li>
+        </ol>
+        <h2>What to have ready before the brief</h2>
+        <ul>
+          <li>The venue floor plan or a list of signage positions</li>
+          <li>Sponsor logos and any placement rules they impose</li>
+          <li>Your brand guidelines, if the event must follow them</li>
+          <li>Print deadlines or your preferred printer</li>
+          <li>One person who can approve copy and proofs</li>
+        </ul>
+        <h2>Choosing between the three packages</h2>
+        <p>Essentials suits a single-room event that needs an identity and basic signage. The Full pack fits events with several touchpoints such as lanyards, banners and templates. The Premium package is for multi-zone events where environmental graphics and unlimited revisions within scope matter.</p>
+        <h2>Related services</h2>
+        <ul>
+          <li><Link href="/pricing/print-design-pretoria">Print design pricing</Link></li>
+          <li><Link href="/pricing/presentation-design-services-pretoria">Presentation design</Link></li>
+          <li><Link href="/pricing/internal-communications-design-pretoria">Internal communications design</Link></li>
+        </ul>
       </section>
     </div>
   );

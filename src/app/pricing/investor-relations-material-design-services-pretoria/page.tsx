@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import GetInTouchButton from "@/components/GetInTouchButton";
 import GetStartedButton from '@/components/GetStartedButton';
 
@@ -141,32 +142,31 @@ export default function InvestorRelationsMaterialDesignServicesPretoria() {
           })
         }}
       />
-      {/* Service detail - visible on-page content */}
+      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
       <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Investor Relations Material Design in Pretoria</h2>
-        <p>Our investor relations material design services in Pretoria empower companies to communicate effectively with shareholders, analysts, and the investment community. We create compelling IR decks, shareholder updates, and financial presentations that comply with industry regulations and resonate with Pretoria’s business audience.</p>
-        <p>With a focus on clarity, compliance, and visual impact, we help Pretoria-based companies build trust and credibility through expertly designed investor relations materials tailored for both local and international investors.</p>
-        <h3>Why Choose Pretoria for IR Design?</h3>
-        <p>Pretoria is a hub for corporate headquarters and listed companies in South Africa. Our IR design services leverage local market insights and global best practices to ensure your materials stand out in investor communications, AGMs, and results announcements.</p>
-        <p>We understand the needs of Pretoria’s financial sector and can adapt our IR design solutions for JSE-listed companies, private firms, and startups alike.</p>
-        <h4>Custom IR Decks, Reports, and Presentations</h4>
-        <p>Every investor relations project is unique. We offer custom IR deck design, annual and integrated report layouts, and tailored financial presentations for Pretoria clients. Our team integrates your branding, data, and messaging for maximum impact.</p>
-        <p>From IPO roadshows to quarterly results, our Pretoria IR designers deliver professional, compliant, and engaging materials that support your investor relations strategy.</p>
-        <h3>Serving Pretoria’s Corporate Community</h3>
-        <p>We serve a diverse range of Pretoria clients, from blue-chip corporates to innovative startups. Our IR design portfolio includes work for major financial institutions, mining companies, and technology firms in Pretoria and Gauteng.</p>
-        <p>Whether you need a one-off investor presentation or ongoing IR support, our Pretoria team is ready to help you achieve your communication goals.</p>
-        <h2>IR Design Compliance and Best Practices</h2>
-        <p>Compliance is critical in investor relations. We ensure all Pretoria IR materials follow JSE, King IV, and global IR standards, giving your stakeholders confidence in your communications.</p>
-        <p>Our Pretoria IR design team stays up to date with evolving disclosure requirements and industry trends, ensuring your materials are always relevant and effective.</p>
-        <h3>Affordable Investor Relations Design Packages Pretoria</h3>
-        <p>Our investor relations design packages are competitively priced for Pretoria businesses. We offer transparent pricing, fast turnaround, and scalable solutions for projects of any size.</p>
-        <p>Contact us to discuss your IR design needs in Pretoria and discover how we can elevate your investor communications.</p>
-        <h4>Pretoria, Gauteng, and South Africa Coverage</h4>
-        <p>Based in Pretoria, we work with clients across Gauteng and South Africa. Our remote collaboration tools allow us to deliver IR design excellence to companies nationwide.</p>
-        <p>We understand Pretoria’s corporate culture and can adapt our services for local, national, or cross-border investor audiences.</p>
-        <h3>Get Started with Pretoria’s IR Design Experts</h3>
-        <p>Ready to improve your investor relations materials? Our Pretoria team is here to support your next AGM, results announcement, or investor roadshow with world-class design.</p>
-        <p>Talk to us about your investor relations material for a free consultation and see how we can help you communicate with confidence.</p>
+        <h2>What investors look for in your material</h2>
+        <p>Investors and analysts scan for the headline numbers, the strategy and the risks, usually in that order. Good design puts that information where it can be found quickly and keeps the document consistent from the first slide to the last footnote.</p>
+        <ol>
+          <li>Receive the approved content and figures from your finance team.</li>
+          <li>Build a layout that gives key metrics and the strategy story clear priority.</li>
+          <li>Design charts and tables so numbers are easy to compare.</li>
+          <li>Revise against feedback from finance, legal or your company secretary, then deliver.</li>
+        </ol>
+        <h2>Working with your finance team</h2>
+        <ul>
+          <li>Approved financial figures, supplied by you; we design them but do not produce or alter numbers</li>
+          <li>Your results calendar and presentation dates</li>
+          <li>Last period's deck or report, to keep continuity</li>
+          <li>The person who signs off on compliance wording</li>
+        </ul>
+        <h2>Choosing a package</h2>
+        <p>The Basic Investor Deck suits a single presentation. The Comprehensive IR Pack covers a deck plus supporting material for a results cycle. The Premium Shareholder Report is for a full report to shareholders with charts, tables and long-form content.</p>
+        <h2>Related services</h2>
+        <ul>
+          <li><Link href="/pricing/annual-report-design-and-print-pretoria">Annual report design and print</Link></li>
+          <li><Link href="/pricing/presentation-design-services-pretoria">Presentation design</Link></li>
+          <li><Link href="/pricing/infographic-data-visualization-design-pretoria">Infographic and data visualisation</Link></li>
+        </ul>
       </section>
     </div>
   );

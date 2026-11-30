@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import GetInTouchButton from "@/components/GetInTouchButton";
 import GetStartedButton from '@/components/GetStartedButton';
 
@@ -141,32 +142,31 @@ export default function InfographicDataVisualizationDesignPretoria() {
           })
         }}
       />
-      {/* Service detail - visible on-page content */}
+      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
       <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Infographic & Data Visualization Design in Pretoria</h2>
-        <p>Our infographic and data visualization design services in Pretoria help organizations turn complex data into clear, engaging visuals. We create custom infographics, charts, and interactive graphics for reports, presentations, and digital platforms.</p>
-        <p>Pretoria businesses rely on us for professional data visualization that enhances understanding and drives decision-making across South Africa and beyond.</p>
-        <h3>Why Choose Pretoria for Infographic Design?</h3>
-        <p>Pretoria is a center for research, business, and innovation. Our infographic designers understand local and global trends, ensuring your visuals resonate with Pretoria’s diverse audiences.</p>
-        <p>We work with Pretoria companies, NGOs, and educational institutions to create infographics that support marketing, training, and stakeholder communication goals.</p>
-        <h4>Custom Infographics, Dashboards, and Reports</h4>
-        <p>Every data visualization project is unique. We offer custom infographic design, dashboard creation, and report graphics for Pretoria clients. Our team ensures your data is presented accurately and attractively for maximum impact.</p>
-        <p>From annual reports to marketing campaigns, our Pretoria infographic designers deliver visuals that engage, inform, and inspire action.</p>
-        <h3>Serving Pretoria’s Business and Research Community</h3>
-        <p>We serve a diverse range of Pretoria clients, from corporates to universities and non-profits. Our infographic design portfolio includes work for finance, health, education, and tech sectors in Pretoria and Gauteng.</p>
-        <p>Whether you need a one-off infographic or ongoing data visualization support, our Pretoria team is ready to help you communicate your message.</p>
-        <h2>Data Visualization Standards and Best Practices</h2>
-        <p>Accuracy and clarity are critical in data visualization. We ensure all Pretoria infographics follow best practices for design, accessibility, and storytelling.</p>
-        <p>Our Pretoria infographic design team stays current with new tools and trends, ensuring your visuals are always effective and engaging.</p>
-        <h3>Affordable Infographic Design Packages Pretoria</h3>
-        <p>Our infographic design packages are competitively priced for Pretoria organizations. We offer transparent pricing, fast turnaround, and scalable solutions for projects of any size.</p>
-        <p>Contact us to discuss your infographic and data visualization needs in Pretoria and discover how we can bring your data to life.</p>
-        <h4>Pretoria, Gauteng, and South Africa Coverage</h4>
-        <p>Based in Pretoria, we work with clients across Gauteng and South Africa. Our remote collaboration tools allow us to deliver infographic design excellence nationwide.</p>
-        <p>We understand Pretoria’s business and research culture and can adapt our services for local, national, or global audiences.</p>
-        <h3>Get Started with Pretoria’s Infographic Design Experts</h3>
-        <p>Ready to visualize your data? Our Pretoria team is here to support your next report, campaign, or presentation with world-class infographic design.</p>
-        <p>Talk to us about your infographic for a free consultation and see how we can help you communicate visually.</p>
+        <h2>Infographic or data visualisation: which do you need?</h2>
+        <p>An infographic explains a process, comparison or idea with illustration and short text. A data visualisation presents numbers so patterns are obvious at a glance. Many projects need both, and the right choice depends on what the reader should take away.</p>
+        <ol>
+          <li>Agree the single message each graphic must deliver.</li>
+          <li>Storyboard the layout and choose chart types that suit the data.</li>
+          <li>Design a first draft and test that it reads correctly without explanation.</li>
+          <li>Finalise for the places it will appear: print, web, social or a report.</li>
+        </ol>
+        <h2>Preparing your data</h2>
+        <ul>
+          <li>Source figures with units and dates</li>
+          <li>Which comparison matters most, for example year on year</li>
+          <li>Where the graphic will be published and at what size</li>
+          <li>Any brand colours and fonts to follow</li>
+        </ul>
+        <h2>Choosing a package</h2>
+        <p>Infographic Starter is for a single explanatory graphic. The Data Visualization Pack suits a set of related charts built from your figures. Comprehensive Visual Storytelling is for a full narrative, such as a report section or presentation built around the data.</p>
+        <h2>Related services</h2>
+        <ul>
+          <li><Link href="/pricing/annual-report-design-and-print-pretoria">Annual report design and print</Link></li>
+          <li><Link href="/pricing/investor-relations-material-design-services-pretoria">Investor relations material</Link></li>
+          <li><Link href="/pricing/sustainability-esg-report-design-services-pretoria">Sustainability and ESG reports</Link></li>
+        </ul>
       </section>
     </div>
   );

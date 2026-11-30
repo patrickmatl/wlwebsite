@@ -172,7 +172,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you visit our plant to take photographs?',
-      a: 'Not as a matter of course. On-site work outside Gauteng is possible only by arrangement and is quoted separately, with travel included. Many clients use a photographer in the Bay and send us the images, which we lay out and clean up.',
+      a: 'No. We do not visit client sites outside Pretoria. Many clients use a photographer in the Bay and send us the images, which we lay out and clean up.',
     },
     {
       q: 'Will a Gqeberha printer accept your files?',

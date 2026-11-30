@@ -1,13 +1,13 @@
 import type { AreaPage } from '@/data/area-pages';
 
 /**
- * Annual report design, Johannesburg. Served in person from the Pretoria studio
- * (about 45–60 minutes on the N1, no travel charge in Gauteng). Written for the
- * JSE / head-office market. Do not copy this entry for another city.
+ * Annual report design, Johannesburg. Served remotely from the Pretoria studio
+ * (about 45–60 minutes on the N1). The owner confirmed on 2026-11-30 that the
+ * studio is in person only in Pretoria. Written for the JSE / head-office market. Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'annual-report',
-  coverage: 'in-person',
+  coverage: 'remote',
   province: 'Gauteng',
   slug: 'annual-report-design-johannesburg',
   placeName: 'Johannesburg',
@@ -18,11 +18,11 @@ const page: AreaPage = {
   eyebrow: 'Johannesburg · reporting season, from Pretoria',
   h1: 'Annual Report Design for Johannesburg Organisations',
   lead:
-    'WL CreationX lays out integrated reports, annual financial statements, ESG reports and AGM documents for companies and public bodies in Sandton, Rosebank, Parktown and the inner city. Our studio is in Pretoria, about 45 to 60 minutes away on the N1, and we drive in for the meetings where the decisions get made.',
+    'WL CreationX lays out integrated reports, annual financial statements, ESG reports and AGM documents for companies and public bodies in Sandton, Rosebank, Parktown and the inner city. Our studio is in Pretoria, about 45 to 60 minutes away on the N1, and we work with your reporting team by video call, with the studio open to you whenever you want to meet in person.',
   ctaLabel: 'Plan a Johannesburg report',
   quickFacts: [
     { label: 'Sandton from the studio', value: 'About 45–60 min on the N1' },
-    { label: 'Gauteng meetings', value: 'No travel charge' },
+    { label: 'Meetings', value: 'Video call, or at our studio' },
     { label: 'Routine reviews', value: 'By video call' },
   ],
   introHeading: 'Reports that have to survive a long sign-off chain',
@@ -86,7 +86,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Where Johannesburg’s reports are put together',
   districtsIntro:
-    'Reporting teams are concentrated in a handful of business districts. These are the ones we drive to most often for kick-offs and pre-board reviews.',
+    'Reporting teams are concentrated in a handful of business districts. These are the ones we work with most often, remotely, for kick-offs and pre-board reviews.',
   districts: [
     {
       name: 'Sandton',
@@ -140,8 +140,8 @@ const page: AreaPage = {
   processHeading: 'A typical Johannesburg report, from kick-off to release',
   process: [
     {
-      title: 'Kick-off in your boardroom',
-      body: 'We come to Johannesburg for the first meeting with your reporting team to settle the page plan, section owners, the board, audit committee and publication dates, and what must change from last year. A written schedule follows within a few days.',
+      title: 'Kick-off by video call',
+      body: 'We hold the first meeting with your reporting team on video, or at our Pretoria studio if you prefer, to settle the page plan, section owners, the board, audit committee and publication dates, and what must change from last year. A written schedule follows within a few days.',
     },
     {
       title: 'Design system on real spreads',
@@ -153,17 +153,17 @@ const page: AreaPage = {
     },
     {
       title: 'Proof rounds, sign-off and release',
-      body: 'Numbered rounds by marked-up PDF and video call, with an in-person review before the board if you want one. Then the press-ready file, an accessible PDF and online versions, with printing in Pretoria and delivery to your offices if you need hard copies.',
+      body: 'Numbered rounds by marked-up PDF and video call, with a review at our Pretoria studio before the board if you want one. Then the press-ready file, an accessible PDF and online versions, with printing in Pretoria and courier delivery to your offices if you need hard copies.',
     },
   ],
   faqs: [
     {
       q: 'Is there a WL CreationX office in Sandton or anywhere in Johannesburg?',
-      a: 'No. The only studio is at 194 Bancor Ave, Waterkloof Glen, Pretoria. Johannesburg is near enough that we come to you for the kick-off and the reviews that matter, and routine proof rounds happen by video call.',
+      a: 'No. The only studio is at 194 Bancor Ave, Waterkloof Glen, Pretoria. We work with Johannesburg clients remotely: the kick-off, the reviews and the proof rounds all happen by video call, and you are welcome to visit the studio.',
     },
     {
-      q: 'Is there a charge for coming through to Johannesburg?',
-      a: 'No. Meetings anywhere in Gauteng carry no travel charge, so a kick-off in Sandton or a review in Braamfontein costs nothing extra.',
+      q: 'Do I need to travel for meetings?',
+      a: 'No. Meetings are by video call, so there is nothing to travel to. If you would like to meet in person, our studio in Waterkloof Glen, Pretoria, is open on weekdays from eight to five.',
     },
     {
       q: 'Our auditors sign off late. How do you handle the final numbers?',
@@ -184,7 +184,7 @@ const page: AreaPage = {
   ],
   closingHeading: 'Starting this year’s report?',
   closing:
-    'Send us last year’s report, your year-end and your board date. We will book a kick-off at your offices, then send a dated production plan and a fixed quote.',
+    'Send us last year’s report, your year-end and your board date. We will book a kick-off call, then send a dated production plan and a fixed quote.',
 };
 
 export default page;

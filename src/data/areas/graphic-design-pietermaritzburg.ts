@@ -170,7 +170,7 @@ const page: AreaPage = {
     },
     {
       q: 'Would you come to Pietermaritzburg for a meeting or shoot?',
-      a: 'Only by arrangement, and any on-site work outside Gauteng is quoted separately, including travel. Most clients find video calls cover everything the design needs.',
+      a: 'No. We work with Pietermaritzburg clients remotely and do not travel for meetings or shoots. Most clients find video calls cover everything the design needs.',
     },
     {
       q: 'When are you available?',

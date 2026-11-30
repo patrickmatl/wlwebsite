@@ -174,7 +174,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you attend our stakeholder meeting or photograph our site?',
-      a: 'Only by prior arrangement. Work on site outside Gauteng is quoted separately, including travel, and depends on our schedule. Many clients send us their own photographs, and we design around them.',
+      a: 'No. We work with Kimberley clients remotely and do not travel for meetings or shoots. Many clients send us their own photographs, and we design around them.',
     },
     {
       q: 'Can a report be published in more than one language?',

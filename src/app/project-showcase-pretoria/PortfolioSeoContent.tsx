@@ -41,7 +41,7 @@ export const portfolioFaqs: { question: string; answer: string }[] = [
   {
     question: 'Do you only work with businesses in Pretoria?',
     answer:
-      'Our office is in Waterkloof Glen, Pretoria, and we meet clients on-site across Gauteng. We also work remotely with clients throughout South Africa, handling briefs, feedback, and delivery online.',
+      'Our office is in Waterkloof Glen, Pretoria, and we meet clients in person in Pretoria. We also work remotely with clients throughout South Africa, handling briefs, feedback, and delivery online.',
   },
   {
     question: 'How do I get started with WL CreationX?',

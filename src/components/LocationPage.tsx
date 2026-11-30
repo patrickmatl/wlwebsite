@@ -66,8 +66,8 @@ export default function LocationPage({ location, service }: LocationPageProps) {
 
           <p className="mb-8 text-neutral-300 leading-relaxed">
             WL CreationX provides {service.title.toLowerCase()} for {location.city} businesses
-            from our studio in Waterkloof Glen, Pretoria. We work on-site with clients across
-            Gauteng and remotely with clients everywhere else in South Africa — briefs, concepts
+            from our studio in Waterkloof Glen, Pretoria. We meet clients in person in
+            Pretoria and work remotely with clients everywhere else in South Africa — briefs, concepts
             and revisions all run comfortably over video calls and shared review links, and we
             have done so since 2013. See{' '}
             <Link href={pricingHref} className="text-[#FFD700] hover:underline">

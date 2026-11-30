@@ -703,6 +703,11 @@ const WebsiteDesignPage = () => {
         </h2>
         <ul className="space-y-3 text-neutral-300">
           <li>
+            <Link href="/creative-industry-blog-pretoria/website-design-cost-pretoria-2026" className={linkClass}>
+              How much does a website cost in Pretoria? (2026 price guide)
+            </Link>
+          </li>
+          <li>
             <Link href="/creative-industry-blog-pretoria/website-project-checklist-south-africa" className={linkClass}>
               What to prepare before a website build: a checklist for South African businesses
             </Link>
@@ -716,6 +721,12 @@ const WebsiteDesignPage = () => {
             <Link href="/creative-industry-blog-pretoria/what-a-brand-identity-includes" className={linkClass}>
               What a brand identity includes
             </Link>
+          </li>
+          <li>
+            Outside Pretoria? We build websites for{' '}
+            <Link href="/web-design-johannesburg" className={linkClass}>Johannesburg and Sandton</Link>,{' '}
+            <Link href="/web-design-cape-town" className={linkClass}>Cape Town</Link> and{' '}
+            <Link href="/web-design-durban" className={linkClass}>Durban</Link> businesses.
           </li>
           <li>
             Need a logo before the website? See our{' '}

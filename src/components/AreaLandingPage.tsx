@@ -7,6 +7,7 @@ import {
   ANNUAL_REPORT_AREAS,
   IN_PERSON_AREAS,
   REMOTE_AREAS,
+  WEB_DESIGN_AREAS,
   type AreaPage,
 } from '@/data/area-pages';
 
@@ -76,7 +77,8 @@ function areaJsonLd(area: AreaPage) {
       '@type': 'Service',
       '@id': `${url}#service`,
       name: area.h1,
-      serviceType: area.kind === 'annual-report' ? 'Annual report design' : 'Graphic design',
+      serviceType:
+        area.kind === 'annual-report' ? 'Annual report design' : area.kind === 'web-design' ? 'Web design' : 'Graphic design',
       description: area.metaDescription,
       // The provider is the one real studio. There is no office in this area
       // and the schema must not imply one.
@@ -112,8 +114,23 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
   const sibling = (area.kind === 'annual-report' ? [...IN_PERSON_AREAS, ...REMOTE_AREAS] : ANNUAL_REPORT_AREAS).find(
     (a) => a.placeName === area.placeName,
   );
+  // The graphic design page and the web design page for the same city, if any.
+  const graphicSibling = [...IN_PERSON_AREAS, ...REMOTE_AREAS].find((a) => a.placeName === area.placeName);
+  const webSibling = WEB_DESIGN_AREAS.find((a) => a.placeName === area.placeName);
   const linkGroups: { heading: string; links: { href: string; label: string }[] }[] =
-    area.kind === 'annual-report'
+    area.kind === 'web-design'
+      ? [
+          {
+            heading: 'Web design in other cities',
+            links: [
+              { href: '/pricing/website-design-pretoria', label: 'Website design in Pretoria' },
+              ...WEB_DESIGN_AREAS.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
+              ...(graphicSibling ? [{ href: `/${graphicSibling.slug}`, label: graphicSibling.linkLabel }] : []),
+              { href: '/service-areas-pretoria', label: 'All service areas' },
+            ],
+          },
+        ]
+      : area.kind === 'annual-report'
       ? [
           {
             heading: 'Annual report design in other cities',
@@ -137,12 +154,18 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             links: [
               ...REMOTE_AREAS.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
               ...(sibling ? [{ href: `/${sibling.slug}`, label: sibling.linkLabel }] : []),
+              ...(webSibling ? [{ href: `/${webSibling.slug}`, label: webSibling.linkLabel }] : []),
               { href: '/service-areas-pretoria', label: 'All service areas' },
             ],
           },
         ];
   const reading =
-    area.kind === 'annual-report'
+    area.kind === 'web-design'
+      ? [
+          { href: '/creative-industry-blog-pretoria/website-design-cost-pretoria-2026', label: 'How much a website costs in 2026' },
+          { href: '/creative-industry-blog-pretoria/website-project-checklist-south-africa', label: 'What to prepare before a website build' },
+        ]
+      : area.kind === 'annual-report'
       ? [
           { href: '/pricing/sustainability-esg-report-design-services-pretoria', label: 'Sustainability and ESG report design' },
           { href: '/pricing/investor-relations-material-design-services-pretoria', label: 'Investor relations material' },

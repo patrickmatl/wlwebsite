@@ -166,7 +166,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you come down for a photo shoot or an event?',
-      a: 'Only by arrangement, and it is quoted separately with travel included. Most Cape Town clients find it simpler to book a local photographer and have us design with the images.',
+      a: 'No. We do not travel for shoots or events outside Pretoria. Most Cape Town clients book a local photographer and have us design with the images.',
     },
     {
       q: 'Will our labels be printed by you or by our own printer?',
@@ -178,7 +178,7 @@ const page: AreaPage = {
     },
     {
       q: 'Do Cape Town clients pay a different rate?',
-      a: 'No. You pay the same published rates as a client in Pretoria. The only extra costs that can come up are courier charges for print we send, and travel if you book on-site work.',
+      a: 'No. You pay the same published rates as a client in Pretoria. The only extra cost that can come up is courier charges for print we send.',
     },
     {
       q: 'Can you finish our material before the summer season?',

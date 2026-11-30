@@ -9,7 +9,7 @@ interface LocationSchemaProps {
 /**
  * Emits one honest schema.org Service node for a service-area page.
  * WL CreationX has a single office in Pretoria and serves other cities
- * from there (on-site in Gauteng, remote nationwide). The schema shape
+ * from there (in person in Pretoria, remote nationwide). The schema shape
  * reflects that: one real Pretoria provider (LOCAL_BUSINESS) with the
  * city as areaServed — never a fabricated local branch, address, phone,
  * rating, or review.
@@ -22,7 +22,7 @@ export default function LocationSchema({ location, baseUrl = 'https://wlcreation
     '@type': 'Service',
     '@id': `${pageUrl}#service`,
     name: `Graphic Design & Creative Services in ${location.city}`,
-    description: `Graphic design, website design, branding and packaging design for ${location.city} businesses, delivered by WL CreationX from our Pretoria studio — on-site across Gauteng and remotely nationwide.`,
+    description: `Graphic design, website design, branding and packaging design for ${location.city} businesses, delivered by WL CreationX from our Pretoria studio — in person in Pretoria and remotely nationwide.`,
     serviceType: 'Graphic design and creative services',
     url: pageUrl,
     provider: LOCAL_BUSINESS,

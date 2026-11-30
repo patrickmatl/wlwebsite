@@ -12,11 +12,14 @@
  * entry below.
  *
  * Rules:
- *  - `coverage: 'in-person'` only for areas the studio genuinely visits. The
- *    owner confirmed the Gauteng areas on 2026-11-27. Other major cities are
- *    `coverage: 'remote'` (owner asked for them on 2026-11-27): those pages must
- *    say plainly that the work is done from Pretoria by video call, email and
- *    courier, and must never promise visits.
+ *  - `coverage: 'in-person'` only for areas the studio genuinely visits. On
+ *    2026-11-30 the owner confirmed the studio is in person ONLY in Pretoria
+ *    (the Pretoria metro: Centurion and Pretoria East stay in-person) and
+ *    remote everywhere else, including Johannesburg, Sandton, Midrand and the
+ *    East Rand. Every other page is `coverage: 'remote'`: it must say plainly
+ *    that the work is done from Pretoria by video call, email and courier, may
+ *    invite people to the Pretoria studio, and must never promise visits to
+ *    their premises, on-site shoots or "no travel charge".
  *  - Never claim an office, phone number or staff member in the area. There is
  *    one studio, in Waterkloof Glen.
  *  - New entries live one per file in src/data/areas/ and are listed below.
@@ -43,11 +46,18 @@ import graphicDesignKimberley from './areas/graphic-design-kimberley';
 import annualReportDesignJohannesburg from './areas/annual-report-design-johannesburg';
 import annualReportDesignCapeTown from './areas/annual-report-design-cape-town';
 import annualReportDesignDurban from './areas/annual-report-design-durban';
+import webDesignCapeTown from './areas/web-design-cape-town';
+import webDesignJohannesburg from './areas/web-design-johannesburg';
+import webDesignDurban from './areas/web-design-durban';
+import webDesignBloemfontein from './areas/web-design-bloemfontein';
+import webDesignPortElizabeth from './areas/web-design-port-elizabeth';
+import webDesignEastRand from './areas/web-design-east-rand';
+import webDesignNorthWest from './areas/web-design-north-west';
 
 export type AreaPage = {
   slug: string;
   /** Which service the page is about. Drives schema serviceType and cross-links. */
-  kind: 'graphic-design' | 'annual-report';
+  kind: 'graphic-design' | 'annual-report' | 'web-design';
   /** Whether the studio meets clients there in person or works remotely. */
   coverage: 'in-person' | 'remote';
   /** Province, used in schema areaServed. */
@@ -441,17 +451,17 @@ const pretoriaEast: AreaPage = {
 const midrand: AreaPage = {
   slug: 'graphic-design-midrand',
   kind: 'graphic-design',
-  coverage: 'in-person',
+  coverage: 'remote',
   province: 'Gauteng',
   placeName: 'Midrand',
   linkLabel: 'Graphic design in Midrand',
   metaTitle: 'Graphic Design Company Midrand | WL CreationX',
   metaDescription:
-    'Exhibition and event branding, presentations, corporate video and websites for Midrand companies in Waterfall, Kyalami and Halfway House. Published prices.',
+    'Exhibition and event branding, presentations and websites for Midrand companies in Waterfall, Kyalami and Halfway House. Published prices.',
   eyebrow: 'Midrand · halfway between Pretoria and Joburg',
   h1: 'Graphic Design Company in Midrand',
   lead:
-    'Midrand runs on head offices, warehouses and the exhibitions at Gallagher. WL CreationX designs exhibition stands, event branding, presentations, corporate video and websites for Midrand companies, from our Pretoria studio about 35 minutes up the N1.',
+    'Midrand runs on head offices, warehouses and the exhibitions at Gallagher. WL CreationX designs exhibition stands, event branding, presentations and websites for Midrand companies, from our Pretoria studio about 35 minutes up the N1, working with you remotely.',
   ctaLabel: 'Get a Midrand quote',
   quickFacts: [
     { label: 'From our studio', value: 'About 35 min via the N1' },
@@ -462,7 +472,7 @@ const midrand: AreaPage = {
   intro: [
     'A lot of Midrand design work has a fixed date attached. The exhibition opens at Gallagher on Tuesday, the conference at Kyalami starts at eight, the new head office in Waterfall has staff arriving on the first of the month. Missing that date is not an option, so we plan every Midrand event job backwards from build-up day and tell you at the start what we need from you and when.',
     'The other half of the work is corporate. Midrand is full of national and regional head offices, and their marketing, HR and investor teams need presentations, internal campaigns and video that look the same whether they are shown in a boardroom in Waterfall or a branch in Polokwane.',
-    'We have been doing this from Pretoria since 2013. Our prices are published, our team is in-house, and we come to Midrand for briefings, site checks and shoots at no travel charge.',
+    'We have been doing this from Pretoria since 2013. Our prices are published, our team is in-house, and we work with Midrand clients remotely, with the studio about 35 minutes away if you would like to meet.',
   ],
   servicesHeading: 'Services Midrand companies use most',
   servicesIntro:
@@ -483,14 +493,6 @@ const midrand: AreaPage = {
         'PowerPoint templates and pitch decks that your team can edit without breaking. Useful for sales teams presenting all over the country from a Midrand base.',
       href: '/pricing/presentation-design-services-pretoria',
       linkLabel: 'Presentation design services',
-    },
-    {
-      title: 'Corporate and event video',
-      priceId: 'video-event',
-      body:
-        'Event coverage, conference highlights and brand films, shot and edited in-house. We often film the same event we designed the branding for, so everything matches.',
-      href: '/videography-services-pretoria',
-      linkLabel: 'Videography services',
     },
     {
       title: 'Internal communications',
@@ -519,7 +521,7 @@ const midrand: AreaPage = {
   ],
   districtsHeading: 'Parts of Midrand we work in',
   districtsIntro:
-    'Midrand is spread out, so it helps to know where you are. These are the areas we travel to most.',
+    'Midrand is spread out, so it helps to know where you are. These are the areas we work with most.',
   districts: [
     {
       name: 'Waterfall City',
@@ -573,8 +575,8 @@ const midrand: AreaPage = {
   processHeading: 'How we run a Midrand event job',
   process: [
     {
-      title: 'Briefing on site or by call',
-      body: 'We meet at your offices or the venue, or start with a call. We collect the organiser’s manual and the stand builder’s templates on day one.',
+      title: 'Briefing by call',
+      body: 'We start with a video call, or you visit our Pretoria studio if you prefer. We collect the organiser’s manual and the stand builder’s templates on day one.',
     },
     {
       title: 'A dated schedule',
@@ -586,13 +588,13 @@ const midrand: AreaPage = {
     },
     {
       title: 'On the day',
-      body: 'If you have booked video or photography, we film the event, and you can have short edits for social media within days.',
+      body: 'Finished files go to your stand builder, printer or venue in the formats they need, and we stay reachable on the day by phone and WhatsApp.',
     },
   ],
   faqs: [
     {
       q: 'Are you based in Midrand?',
-      a: 'No. Our only studio is in Waterkloof Glen, Pretoria, about 35 minutes from Midrand on the N1. We come to Midrand for briefings, venue checks and shoots at no travel charge.',
+      a: 'No. Our only studio is in Waterkloof Glen, Pretoria, about 35 minutes from Midrand on the N1. We work with Midrand clients remotely, and you are welcome to visit the studio.',
     },
     {
       q: 'How far ahead should we brief you for an exhibition at Gallagher?',
@@ -603,8 +605,8 @@ const midrand: AreaPage = {
       a: 'Yes. Send us their templates and we will supply artwork to their exact sizes and file requirements, and deal with them directly if you prefer.',
     },
     {
-      q: 'Can you film the event as well as brand it?',
-      a: 'Yes. We offer event coverage and highlight videos, shot and edited in-house, so the footage matches the branding.',
+      q: 'Do you cover events on the day?',
+      a: 'Our event work is design: branding, stands and print-ready files for your stand builder or printer. For photography or video on the day, book a local crew and we can brief them on the look.',
     },
     {
       q: 'Do you design presentations our team can edit?',
@@ -619,28 +621,28 @@ const midrand: AreaPage = {
 const johannesburg: AreaPage = {
   slug: 'graphic-design-johannesburg',
   kind: 'graphic-design',
-  coverage: 'in-person',
+  coverage: 'remote',
   province: 'Gauteng',
   placeName: 'Johannesburg',
   linkLabel: 'Graphic design in Johannesburg & Sandton',
   metaTitle: 'Graphic Design Johannesburg & Sandton | WL CreationX',
   metaDescription:
-    'Annual reports, ESG reports, investor decks, corporate video and brand identity for Johannesburg and Sandton companies. In-house team, published prices.',
-  eyebrow: 'Johannesburg & Sandton · on-site from Pretoria',
+    'Annual reports, ESG reports, investor decks and brand identity for Johannesburg and Sandton companies. In-house team, published prices.',
+  eyebrow: 'Johannesburg & Sandton · designed in Pretoria',
   h1: 'Graphic Design for Johannesburg & Sandton Businesses',
   lead:
-    'WL CreationX designs annual reports, ESG reports, investor presentations, corporate video and brand identities for companies in Sandton, Rosebank, Rivonia and the northern suburbs. We are a Pretoria studio, we come to your offices for kick-offs and shoots, and our prices are published.',
+    'WL CreationX designs annual reports, ESG reports, investor presentations and brand identities for companies in Sandton, Rosebank, Rivonia and the northern suburbs. We are a Pretoria studio, we work with you remotely by video call, and our prices are published.',
   ctaLabel: 'Request a Johannesburg quote',
   quickFacts: [
     { label: 'Sandton from our studio', value: 'About 45–60 min via the N1' },
-    { label: 'Kick-off', value: 'On-site at your offices' },
+    { label: 'Meetings', value: 'Video call, or at our studio' },
     { label: 'Annual report design', value: 'Priced per page band' },
   ],
   introHeading: 'Corporate reporting and brand work, without agency overheads',
   intro: [
     'Sandton is home to the JSE and a large share of the country’s listed and large private companies. The design they need most is not the flashy kind. It is reporting: integrated annual reports, sustainability and ESG reports, results presentations and investor packs that are accurate, easy to read and on time for the board.',
     'That work is a large part of what we do. We lay out long reports with consistent typography and clear infographics, handle the rounds of changes that come from finance, legal and the auditors, and keep track of versions so nothing old slips into the final file. Our published rates for report design start below what many Johannesburg agencies charge for a concept.',
-    'We are based in Pretoria and do not pretend otherwise. For Johannesburg clients that means kick-off meetings and shoots at your offices, reviews over video call, and a direct line to the designer instead of an account manager.',
+    'We are based in Pretoria and do not pretend otherwise. For Johannesburg clients that means kick-offs and reviews over video call, a visit to our studio whenever you want one, and a direct line to the designer instead of an account manager.',
   ],
   servicesHeading: 'Services for Johannesburg companies',
   servicesIntro:
@@ -671,14 +673,6 @@ const johannesburg: AreaPage = {
       linkLabel: 'Investor relations design',
     },
     {
-      title: 'Corporate video',
-      priceId: 'video-corporate',
-      body:
-        'Full-day shoots with two cameras, scripting, motion graphics and social cut-downs. CEO messages, company profiles and results videos filmed at your offices.',
-      href: '/pricing/corporate-video-pretoria',
-      linkLabel: 'Corporate video pricing',
-    },
-    {
       title: 'Brand identity and guidelines',
       priceId: 'ci-3',
       body:
@@ -695,9 +689,9 @@ const johannesburg: AreaPage = {
       linkLabel: 'Presentation design services',
     },
   ],
-  districtsHeading: 'Johannesburg areas we visit',
+  districtsHeading: 'Johannesburg areas we work with',
   districtsIntro:
-    'We travel to the northern business districts for kick-offs, reviews and shoots. Remote work covers the rest of the city.',
+    'We work with companies across the northern business districts and the rest of the city, remotely.',
   districts: [
     {
       name: 'Sandton CBD',
@@ -721,7 +715,7 @@ const johannesburg: AreaPage = {
     },
     {
       name: 'Braamfontein & the inner city',
-      note: 'Universities, NGOs and creative businesses, mostly served remotely with visits for shoots.',
+      note: 'Universities, NGOs and creative businesses, served remotely.',
     },
   ],
   industriesHeading: 'What matters to Johannesburg’s corporate clients',
@@ -751,8 +745,8 @@ const johannesburg: AreaPage = {
   processHeading: 'How we work with a Johannesburg team',
   process: [
     {
-      title: 'Kick-off at your offices',
-      body: 'We come to Sandton, Rosebank or wherever you are for the first meeting, collect the brief and agree the schedule against your board or publication dates.',
+      title: 'Kick-off by video call',
+      body: 'We hold the first meeting on video, or at our Pretoria studio if you prefer, collect the brief and agree the schedule against your board or publication dates.',
     },
     {
       title: 'Reviews by video call',
@@ -770,7 +764,7 @@ const johannesburg: AreaPage = {
   faqs: [
     {
       q: 'You are in Pretoria. Can you really service a Sandton client?',
-      a: 'Yes. Sandton is about 45 to 60 minutes from our studio on the N1. We come in for kick-offs, important reviews and shoots, and handle the day-to-day reviews by video call, which most corporate teams prefer anyway.',
+      a: 'Yes. Sandton is about 45 to 60 minutes from our studio on the N1. We work with Sandton clients remotely by video call, which most corporate teams prefer, and you are welcome to visit the studio whenever you want to meet.',
     },
     {
       q: 'How long does an annual report take to design?',
@@ -785,8 +779,8 @@ const johannesburg: AreaPage = {
       a: 'Yes. Most corporate work is within an existing identity. Send the guidelines and any previous reports and we will work within them.',
     },
     {
-      q: 'Do you charge travel for meetings in Johannesburg?',
-      a: 'No. Meetings and shoots in Gauteng, including Johannesburg and Sandton, carry no travel charge.',
+      q: 'Do I need to travel for meetings?',
+      a: 'No. Meetings are by video call, so there is nothing to travel to. If you would like to meet in person, our studio in Waterkloof Glen, Pretoria, is open on weekdays from eight to five.',
     },
     {
       q: 'Is there a Johannesburg office?',
@@ -795,7 +789,7 @@ const johannesburg: AreaPage = {
   ],
   closingHeading: 'Planning a report or a launch?',
   closing:
-    'Send us the publication date and what you have so far. We will come back with a schedule, a fixed quote, and a time to meet at your offices.',
+    'Send us the publication date and what you have so far. We will come back with a schedule, a fixed quote, and a time for a video call.',
 };
 
 /** Every area landing page, in the order they are listed in navigation. */
@@ -820,12 +814,21 @@ export const AREA_PAGES: AreaPage[] = [
   annualReportDesignJohannesburg,
   annualReportDesignCapeTown,
   annualReportDesignDurban,
+  // Web design (the highest-demand service by city)
+  webDesignJohannesburg,
+  webDesignCapeTown,
+  webDesignDurban,
+  webDesignEastRand,
+  webDesignPortElizabeth,
+  webDesignBloemfontein,
+  webDesignNorthWest,
 ];
 
 export const GRAPHIC_DESIGN_AREAS = AREA_PAGES.filter((a) => a.kind === 'graphic-design');
 export const IN_PERSON_AREAS = GRAPHIC_DESIGN_AREAS.filter((a) => a.coverage === 'in-person');
 export const REMOTE_AREAS = GRAPHIC_DESIGN_AREAS.filter((a) => a.coverage === 'remote');
 export const ANNUAL_REPORT_AREAS = AREA_PAGES.filter((a) => a.kind === 'annual-report');
+export const WEB_DESIGN_AREAS = AREA_PAGES.filter((a) => a.kind === 'web-design');
 
 export function getAreaPage(slug: string): AreaPage {
   const page = AREA_PAGES.find((a) => a.slug === slug);

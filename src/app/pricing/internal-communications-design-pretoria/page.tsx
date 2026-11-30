@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import GetInTouchButton from "@/components/GetInTouchButton";
 import GetStartedButton from '@/components/GetStartedButton';
 
@@ -140,32 +141,31 @@ export default function InternalCommunicationsDesignPretoria() {
           })
         }}
       />
-      {/* Service detail - visible on-page content */}
+      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
       <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Internal Communications Design in Pretoria</h2>
-        <p>Our internal communications design services in Pretoria help organizations engage employees, share information, and build a strong company culture. We create newsletters, bulletins, onboarding packs, and digital campaigns tailored to Pretoria’s business landscape.</p>
-        <p>Pretoria companies trust us for professional internal communications design that drives engagement and supports organizational objectives across South Africa.</p>
-        <h3>Why Choose Pretoria for Internal Comms Design?</h3>
-        <p>Pretoria is home to leading corporates, government agencies, and NGOs. Our internal comms designers understand Pretoria’s unique workplace dynamics and craft materials that resonate with diverse employee audiences.</p>
-        <p>We help Pretoria organizations improve employee engagement and retention through clear, branded communications aligned with local and global best practices.</p>
-        <h4>Custom Newsletters, Campaigns, and Onboarding Packs</h4>
-        <p>Every internal communications project is unique. We offer custom newsletter design, employee campaign materials, and onboarding documentation for Pretoria clients. Our team ensures your content is visually appealing and easy to understand.</p>
-        <p>From HR campaigns to executive communications, our Pretoria internal comms designers deliver materials that inform, motivate, and inspire action.</p>
-        <h3>Serving Pretoria’s Business Community</h3>
-        <p>We serve a diverse range of Pretoria clients, from corporates to educational institutions and non-profits. Our internal communications design portfolio includes work for finance, health, education, and tech sectors in Pretoria and Gauteng.</p>
-        <p>Whether you need a one-off internal campaign or ongoing communications support, our Pretoria team is ready to help you connect with your workforce.</p>
-        <h2>Internal Comms Standards and Best Practices</h2>
-        <p>Clarity and consistency are critical in internal communications. We ensure all Pretoria materials follow best practices for design, accessibility, and employee engagement.</p>
-        <p>Our Pretoria internal comms design team stays current with new tools and trends, ensuring your materials are always effective and relevant.</p>
-        <h3>Affordable Internal Communications Design Packages Pretoria</h3>
-        <p>Our internal communications design packages are competitively priced for Pretoria organizations. We offer transparent pricing, fast turnaround, and scalable solutions for projects of any size.</p>
-        <p>Contact us to discuss your internal communications needs in Pretoria and discover how we can help you build a stronger organization.</p>
-        <h4>Pretoria, Gauteng, and South Africa Coverage</h4>
-        <p>Based in Pretoria, we work with clients across Gauteng and South Africa. Our remote collaboration tools allow us to deliver internal communications design excellence nationwide.</p>
-        <p>We understand Pretoria’s business culture and can adapt our services for local, national, or global audiences.</p>
-        <h3>Get Started with Pretoria’s Internal Communications Design Experts</h3>
-        <p>Ready to improve your internal communications? Our Pretoria team is here to support your next campaign, onboarding, or newsletter with world-class design.</p>
-        <p>Talk to us about your internal communications for a free consultation and see how we can help you engage your employees.</p>
+        <h2>What good internal communications design does</h2>
+        <p>Staff read internal material between other tasks, so layout has to do the work: a clear hierarchy, short blocks and a consistent look that people recognise as official.</p>
+        <ol>
+          <li>Review what you send today and where it gets ignored or misread.</li>
+          <li>Agree a visual system for memos, newsletters and campaigns so every piece looks related.</li>
+          <li>Design the first pieces and adjust after your review.</li>
+          <li>Hand over files in the formats your communications team can maintain.</li>
+        </ol>
+        <h2>What to prepare</h2>
+        <ul>
+          <li>Your audience groups, such as head office, branches or factory floor</li>
+          <li>The channels you use: email, intranet, print or screens</li>
+          <li>Tone of voice and any existing style guide</li>
+          <li>Who approves content before it goes out</li>
+        </ul>
+        <h2>Choosing a package</h2>
+        <p>The Internal Memo Design package suits one-off official notices. The Staff Newsletter package is for a recurring publication that needs a reusable layout. The Internal Campaign Pack covers a themed push, such as a policy launch or change programme, across several channels.</p>
+        <h2>Related services</h2>
+        <ul>
+          <li><Link href="/pricing/event-branding-design-pretoria">Event branding design</Link></li>
+          <li><Link href="/pricing/presentation-design-services-pretoria">Presentation design</Link></li>
+          <li><Link href="/pricing/interactive-digital-publication-interactive-pdf-design-pretoria">Interactive PDF and digital publications</Link></li>
+        </ul>
       </section>
     </div>
   );
