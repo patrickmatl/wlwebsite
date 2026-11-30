@@ -273,7 +273,7 @@ const FURTHER_READING = [
   {
     href: '/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026',
     title: 'How much does a logo cost in South Africa?',
-    text: 'Our 2026 logo prices, what changes the cost, and the questions to ask before you pay.',
+    text: 'Our 2027 logo prices, what changes the cost, and the questions to ask before you pay.',
   },
   {
     href: GUIDE_FORMATS,
@@ -288,7 +288,7 @@ const FURTHER_READING = [
   {
     href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026',
     title: 'How much graphic design costs in Pretoria',
-    text: 'Our 2026 prices for logos, identities, print and more, and what drives the cost.',
+    text: 'Our 2027 prices for logos, identities, print and more, and what drives the cost.',
   },
   {
     href: '/creative-industry-blog-pretoria/how-to-choose-graphic-design-company-pretoria',

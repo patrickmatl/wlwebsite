@@ -76,12 +76,12 @@ ${WEB}
 
 ## Guides
 
-- [Graphic design cost in Pretoria (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026)
+- [Graphic design cost in Pretoria (2027)](${BUSINESS.url}/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026)
 - [Corporate video production cost in Pretoria](${BUSINESS.url}/creative-industry-blog-pretoria/corporate-video-production-cost-pretoria)
 - [How to choose a graphic design company in Pretoria](${BUSINESS.url}/creative-industry-blog-pretoria/how-to-choose-graphic-design-company-pretoria)
 - [Logo file formats explained](${BUSINESS.url}/creative-industry-blog-pretoria/logo-file-formats-explained)
 - [What a brand identity includes](${BUSINESS.url}/creative-industry-blog-pretoria/what-a-brand-identity-includes)
-- [Website design cost in Pretoria (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/website-design-cost-pretoria-2026)
+- [Website design cost in Pretoria (2027)](${BUSINESS.url}/creative-industry-blog-pretoria/website-design-cost-pretoria-2026)
 - [How to choose a web design company in Pretoria](${BUSINESS.url}/creative-industry-blog-pretoria/how-to-choose-a-web-design-company-pretoria)
 - [Web design for small business in South Africa](${BUSINESS.url}/creative-industry-blog-pretoria/web-design-for-small-business-south-africa)
 - [Types of websites and which your business needs](${BUSINESS.url}/creative-industry-blog-pretoria/types-of-websites-which-does-your-business-need)
@@ -97,7 +97,7 @@ ${WEB}
 - [Business photography cost in Pretoria](${BUSINESS.url}/creative-industry-blog-pretoria/business-photography-cost-pretoria)
 - [Corporate branding in South Africa](${BUSINESS.url}/creative-industry-blog-pretoria/corporate-branding-south-africa)
 - [Company profile design in Pretoria](${BUSINESS.url}/company-profile-design-pretoria)
-- [Logo design cost in South Africa (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026)
+- [Logo design cost in South Africa (2027)](${BUSINESS.url}/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026)
 - [What to include in a company profile](${BUSINESS.url}/creative-industry-blog-pretoria/what-to-include-in-a-company-profile-south-africa)
 - [What to prepare before a website build](${BUSINESS.url}/creative-industry-blog-pretoria/website-project-checklist-south-africa)
 - [Packaging design checklist for South African products](${BUSINESS.url}/creative-industry-blog-pretoria/packaging-design-checklist-south-africa)

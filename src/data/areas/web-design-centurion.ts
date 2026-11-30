@@ -78,7 +78,7 @@ const page: AreaPage = {
     { href: "/web-design-midrand", label: "Midrand" },
     { href: "/web-design-johannesburg", label: "Johannesburg and Sandton" },
     { href: "/pricing/ecommerce-pretoria", label: "E-commerce packages" },
-    { href: "/creative-industry-blog-pretoria/website-design-cost-pretoria-2026", label: "What a website costs in 2026" },
+    { href: "/creative-industry-blog-pretoria/website-design-cost-pretoria-2026", label: "What a website costs in 2027" },
   ],
 };
 

@@ -704,7 +704,7 @@ const WebsiteDesignPage = () => {
         <ul className="space-y-3 text-neutral-300">
           <li>
             <Link href="/creative-industry-blog-pretoria/how-to-choose-a-web-design-company-pretoria" className={linkClass}>
-              How to choose a web design company in Pretoria: a 2026 checklist
+              How to choose a web design company in Pretoria: a 2027 checklist
             </Link>
           </li>
           <li>
@@ -714,7 +714,7 @@ const WebsiteDesignPage = () => {
           </li>
           <li>
             <Link href="/creative-industry-blog-pretoria/website-design-cost-pretoria-2026" className={linkClass}>
-              How much does a website cost in Pretoria? (2026 price guide)
+              How much does a website cost in Pretoria? (2027 price guide)
             </Link>
           </li>
           <li>

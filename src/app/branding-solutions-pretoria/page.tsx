@@ -127,7 +127,7 @@ const FURTHER_READING = [
   {
     href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026',
     title: 'Graphic design cost in Pretoria',
-    note: 'Our actual 2026 rates for logos, corporate identity, print and marketing material.',
+    note: 'Our actual 2027 rates for logos, corporate identity, print and marketing material.',
   },
 ];
 

@@ -208,11 +208,11 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
     area.kind === 'company-profile'
       ? [
           { href: '/creative-industry-blog-pretoria/what-to-include-in-a-company-profile-south-africa', label: 'What to include in a company profile' },
-          { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2026' },
+          { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2027' },
         ]
       : area.kind === 'web-design'
       ? [
-          { href: '/creative-industry-blog-pretoria/website-design-cost-pretoria-2026', label: 'How much a website costs in 2026' },
+          { href: '/creative-industry-blog-pretoria/website-design-cost-pretoria-2026', label: 'How much a website costs in 2027' },
           { href: '/creative-industry-blog-pretoria/website-project-checklist-south-africa', label: 'What to prepare before a website build' },
         ]
       : area.kind === 'annual-report'
@@ -221,7 +221,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           { href: '/pricing/investor-relations-material-design-services-pretoria', label: 'Investor relations material' },
         ]
       : [
-          { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2026' },
+          { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2027' },
           {
             href: '/creative-industry-blog-pretoria/how-to-choose-graphic-design-company-pretoria',
             label: 'How to choose a design company: 9 checks',

@@ -281,7 +281,7 @@ const PackagingDesignPage = () => {
     { href: GUIDE_URL, label: 'Packaging design checklist for South African products' },
     { href: '/creative-industry-blog-pretoria/logo-file-formats-explained', label: 'Logo file formats explained' },
     { href: '/creative-industry-blog-pretoria/what-a-brand-identity-includes', label: 'What a brand identity includes' },
-    { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'Graphic design cost in Pretoria: 2026 price guide' },
+    { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'Graphic design cost in Pretoria: 2027 price guide' },
     { href: '/branding-solutions-pretoria', label: 'Branding solutions in Pretoria' },
     { href: '/pricing/print-design-pretoria', label: 'Print design pricing' },
     { href: '/pricing/product-photography-pretoria', label: 'Product photography pricing' },
@@ -415,7 +415,7 @@ const PackagingDesignPage = () => {
         </ul>
         <p className="text-neutral-400 leading-relaxed">
           For a wider view of design prices in Pretoria, see our{' '}
-          <Link href="/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026" className="text-[#FFD700] hover:underline">graphic design cost guide for 2026</Link>.
+          <Link href="/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026" className="text-[#FFD700] hover:underline">graphic design cost guide for 2027</Link>.
         </p>
       </section>
 
