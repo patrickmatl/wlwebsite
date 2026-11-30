@@ -22,7 +22,7 @@ const GraphicDesignPage = () => {
         "Social Media Profile Kit",
         "Basic Brand Guidelines",
         "2 Revision Rounds",
-        "Source Files Included",
+        "Final Print-Ready Files",
         "5-7 Day Delivery",
         "Email Support"
       ],
@@ -40,7 +40,7 @@ const GraphicDesignPage = () => {
         "Comprehensive Brand Guidelines",
         "Email Signature Design",
         "3 Revision Rounds",
-        "Source Files Included",
+        "Final Print-Ready Files",
         "Priority Support",
         "3-5 Day Delivery",
         "1 Month Free Design Support"
@@ -60,7 +60,7 @@ const GraphicDesignPage = () => {
         "Website Graphics",
         "Advanced Brand Guidelines",
         "Unlimited Revisions",
-        "Source Files Included",
+        "Final Print-Ready Files",
         "24/7 Priority Support",
         "2-3 Day Delivery",
         "3 Months Free Design Support"
@@ -74,7 +74,7 @@ const GraphicDesignPage = () => {
     {
       name: "Logo Design",
       price: "From R2,080",
-      features: ["2 Concepts", "2 Revisions", "Source Files", "Brand Colours & Fonts Documented"]
+      features: ["2 Concepts", "2 Revisions", "Final Files", "Brand Colours & Fonts Documented"]
     },
     {
       name: "Social Media Graphics",
@@ -190,7 +190,7 @@ const GraphicDesignPage = () => {
               "name": "Do you provide source files?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, all final designs include editable source files for Pretoria clients."
+                "text": "Final files are supplied ready for print and digital use. Native working files (editable source files) are not included in our prices and can be quoted separately."
               }
             },
             {
@@ -345,7 +345,7 @@ const GraphicDesignPage = () => {
         <div><h4>Can you design for print and digital?</h4><p>Yes, we design for both print (business cards, flyers, packaging) and digital (social media, web graphics) for Pretoria businesses. Our team understands the unique requirements of each medium and ensures your designs look great everywhere.</p><p>We provide print-ready files and digital assets, so Pretoria clients can launch campaigns with confidence and consistency.</p></div>
         <div><h4>How long does a design project take?</h4><p>Most Pretoria design projects are completed within 3–10 days, depending on complexity and revisions. We provide clear timelines and regular updates, so you always know what to expect.</p><p>For urgent needs, we offer expedited services to help Pretoria businesses meet tight deadlines without sacrificing quality.</p></div>
         <div><h4>How many revisions are included?</h4><p>Revision rounds vary by package, but all Pretoria clients receive at least 2–3 rounds to ensure satisfaction. We believe in a collaborative process and work with you until the design meets your expectations.</p><p>Additional revisions can be arranged if needed, providing flexibility and peace of mind for Pretoria businesses.</p></div>
-        <div><h4>Do you provide source files?</h4><p>Yes, all final designs include editable source files for Pretoria clients. We use industry-standard formats, making it easy for you to update or repurpose designs in the future.</p><p>Having access to source files gives Pretoria businesses full control over their brand assets and ensures long-term value from every project.</p></div>
+        <div><h4>Do you provide source files?</h4><p>Final files are supplied ready for print and digital use. Native working files (editable source files) are not included in our prices and can be quoted separately.</p><p>Ask for native files when you request a quote if you plan to edit the artwork yourself or hand it to another designer.</p></div>
         <div><h4>Can you work with my existing brand?</h4><p>Yes, we can refresh or extend your current Pretoria brand identity to keep it modern and consistent. Our team respects your existing brand equity while introducing creative updates that align with your goals.</p><p>Updating your brand is a cost-effective way for Pretoria businesses to stay relevant and competitive in a dynamic market.</p></div>
         <div><h4>Which areas of Pretoria do you serve?</h4><p>We serve all of Pretoria and surrounding regions, including Centurion, Hatfield, Brooklyn, Pretoria East, and more. Our digital-first approach allows us to work with clients remotely or in person, providing the same high level of service wherever you are.</p><p>No matter your location in Pretoria, WL CreationX is ready to help you achieve your graphic design goals and elevate your brand presence.</p></div>
       </section>

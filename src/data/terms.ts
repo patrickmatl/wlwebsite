@@ -35,7 +35,7 @@ export const QUOTE_TERMS = [
   '4) Work is scheduled once the 50% deposit is paid; the balance is due on handover of the final artwork.',
   '5) Two revision rounds are included; further rounds are quoted before we start them.',
   '6) If you cancel after paying, we keep the value of work already done plus a 20% cancellation fee for the booking slot we held — together never more than you have paid — and refund the rest promptly.',
-  '7) On final payment we assign copyright in the final artwork to you and hand over the editable working files; until then the work remains ours and may not be used.',
+  '7) On final payment we assign copyright in the final artwork to you and hand over the final artwork files (native working files are not included and can be quoted separately); until then the work remains ours and may not be used.',
   '8) Content you supply (logos, photos, text) must be yours to use; any third-party claim about supplied content is your responsibility, not ours.',
   '9) We may show the finished work in our portfolio unless you ask us not to.',
   '10) All prices are in Rand; we are not a registered VAT vendor, so no VAT is charged.',
@@ -47,7 +47,7 @@ export const PROFORMA_TERMS = [
   'Your 50% deposit books this job into our schedule; the balance is due on handover of the final artwork.',
   'Two revision rounds are included; extra rounds are quoted before we start.',
   'If you cancel after paying, we keep the value of work already done plus a 20% cancellation fee — together never more than you have paid — and refund the rest promptly.',
-  'On final payment we assign copyright in the final artwork to you and hand over the editable working files; until then the work remains ours and may not be used.',
+  'On final payment we assign copyright in the final artwork to you and hand over the final artwork files (native working files are not included and can be quoted separately); until then the work remains ours and may not be used.',
   'All amounts are in Rand; WL CreationX is not a registered VAT vendor, so no VAT is charged.',
 ].join(' ');
 

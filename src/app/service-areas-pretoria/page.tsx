@@ -293,7 +293,7 @@ export default function ServiceAreasPage() {
               or Durban client can either be produced in Gauteng and couriered, or the
               print-ready files can go to a printer local to you. The second is usually faster
               and cheaper on a large run, and we will say so rather than quietly adding freight
-              to the quote. On final payment the artwork is yours, in editable working files,
+              to the quote. On final payment the artwork is yours, as final print-ready files,
               so a local printer can be handed exactly what they need.
             </p>
           </section>

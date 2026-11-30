@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Internal Communications Design Pretoria',
-  description: 'Internal communications design in Pretoria from R1,800. Branded staff newsletters, memos and campaign packs delivered in editable, print-ready formats.',
+  description: 'Internal communications design in Pretoria from R1,800. Branded staff newsletters, memos and campaign packs delivered in print-ready formats.',
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/internal-communications-design-pretoria' },
   openGraph: {
     title: 'Internal Communications Design Pretoria',
-    description: 'Internal communications design in Pretoria from R1,800. Branded staff newsletters, memos and campaign packs delivered in editable, print-ready formats.',
+    description: 'Internal communications design in Pretoria from R1,800. Branded staff newsletters, memos and campaign packs delivered in print-ready formats.',
     url: 'https://wlcreationx.co.za/pricing/internal-communications-design-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

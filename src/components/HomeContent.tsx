@@ -181,8 +181,8 @@ export default function HomeContent() {
           <ul className="mb-4 space-y-2 list-disc pl-5 marker:text-[#FFD700] text-neutral-300 text-base leading-relaxed">
             <li>Two rounds of changes built into the quoted price, not billed after.</li>
             <li>
-              The artwork is yours on final payment, handed over in editable working
-              files — you are never locked into us to make a change later.
+              The artwork is yours on final payment, delivered as final print-ready and
+              web-ready files. Native working files can be quoted separately.
             </li>
             <li>Brand colours, codes and fonts documented with the handover.</li>
             <li>

@@ -173,8 +173,8 @@ const fileFormats = [
     body: "Individual charts and infographics exported for your website, social media and the results presentation, so the same figures look the same everywhere.",
   },
   {
-    title: "Editable source files",
-    body: "Packaged layout files with linked images and a font list, supplied on request. Agree this at quote stage, because font and stock image licences can limit what may be handed over.",
+    title: "Native layout files (quoted separately)",
+    body: "Packaged layout files with linked images and a font list, not included in the price and quoted separately. Agree this at quote stage, because font and stock image licences can limit what may be handed over.",
   },
 ];
 

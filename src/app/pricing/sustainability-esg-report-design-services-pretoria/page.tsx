@@ -24,7 +24,7 @@ const pricing = [
       "Up to 24 pages",
       "Custom infographics & data visuals",
       "2 revision rounds",
-      "Editable & print-ready files"
+      "Print-ready files"
     ]
   },
   {
@@ -48,7 +48,7 @@ const faqs = [
   { q: "Do you ensure compliance with GRI, JSE, or global standards?", a: "Yes, we design reports aligned with GRI, JSE, SASB, and other global ESG frameworks." },
   { q: "Can you help with copywriting for sustainability reports?", a: "We offer copywriting and content refinement for sustainability and ESG reports as an add-on service." },
   { q: "How long does it take to design an ESG report?", a: "Turnaround is typically 2–4 weeks depending on scope and complexity. Rush delivery is available on request." },
-  { q: "Will my report be editable after delivery?", a: "Yes, we deliver editable files in InDesign, Word, or PDF formats as required." },
+  { q: "Will my report be editable after delivery?", a: "We deliver final print-ready and web-ready files. Native working files are not included in the price and can be quoted separately." },
   { q: "Can you incorporate our company branding?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
   { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
   { q: "Is my data confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
@@ -65,7 +65,7 @@ const faqs = [
   { q: "What payment methods do you accept?", a: "We accept EFT, credit card, and other common payment options." },
   { q: "Do you offer discounts for recurring or bulk projects?", a: "Yes, contact us for custom pricing on recurring or large-scale reporting projects." },
   { q: "Can you assist with report printing?", a: "We can provide print-ready files and coordinate with printers if required." },
-  { q: "Do you provide editable graphics and charts?", a: "Yes, all graphics and charts are delivered in editable formats where possible." },
+  { q: "Do you provide editable graphics and charts?", a: "Charts and graphics are delivered in the final files. Native editable versions are not included in the price and can be quoted separately." },
   { q: "How do I start a project with you?", a: "Contact us via the form or Get In Touch button to discuss your report design needs." },
   { q: "Are your services available outside Pretoria?", a: "Yes, we serve clients across South Africa and internationally via remote collaboration." },
   { q: "Can you design sustainability reports for NGOs and non-profits?", a: "Yes, we offer tailored services for NGOs and non-profit organizations." },

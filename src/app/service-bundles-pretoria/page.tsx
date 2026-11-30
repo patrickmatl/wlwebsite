@@ -17,7 +17,7 @@ const PackagesPage = () => {
         "2 Initial Concepts",
         "2 Revision Rounds",
         "High Resolution Files",
-        "Basic Source Files",
+        "Final Files",
         "3-5 Day Delivery"
       ],
       popular: false
@@ -30,7 +30,7 @@ const PackagesPage = () => {
         "4 Initial Concepts",
         "2 Revision Rounds",
         "High Resolution Files",
-        "Source Files (AI, EPS, PDF)",
+        "Final Files (print and web formats)",
         "Social Media Formats",
         "2-3 Day Delivery"
       ],
@@ -44,7 +44,7 @@ const PackagesPage = () => {
         "6 Initial Concepts",
         "2 Revision Rounds",
         "All File Formats",
-        "Source Files (All Formats)",
+        "Final Files (all formats)",
         "Social Media Kit",
         "Business Card Design",
         "24-48 Hour Delivery"

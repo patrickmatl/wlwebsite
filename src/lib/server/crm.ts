@@ -1899,7 +1899,7 @@ export async function createProject(input: CreateProjectInput, actor = 'studio')
  * What a client actually wants to know is which part of the work is happening
  * now, so the stages below are the studio's own process — the same one set out
  * on the site and in the terms: a deposit books the slot, two rounds of changes
- * are included, and the artwork and editable files transfer on final payment.
+ * are included, and the artwork transfers on final payment (native working files are quoted separately).
  *
  * They are ordinary rows once created. Rename them, delete the ones that do not
  * apply, or add stages a particular job needs; a print run wants a proof and a
@@ -1912,7 +1912,7 @@ export const PROJECT_STAGES = [
   'First concepts with you',
   'Changes from your feedback',
   'Final artwork prepared',
-  'Handover — editable files and ownership',
+  'Handover — final files and ownership',
 ] as const;
 
 /**

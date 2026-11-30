@@ -23,7 +23,7 @@ const pricing = [
       "Event logo, signage, lanyards, digital banners",
       "Custom graphics & templates",
       "2 revision rounds",
-      "Editable & print-ready files"
+      "Print-ready files"
     ]
   },
   {
@@ -33,7 +33,7 @@ const pricing = [
       "Comprehensive event branding (all touchpoints)",
       "Advanced environmental graphics",
       "Unlimited revisions (within scope)",
-      "All source files included"
+      "All final files included"
     ]
   }
 ];
@@ -46,7 +46,7 @@ const faqs = [
   { q: "What is included in your event branding packages?", a: "Packages include logo, theme, signage, digital and print materials, and revision rounds. See our pricing for details." },
   { q: "How long does it take to design event branding?", a: "Turnaround is typically 5–14 days depending on scope and complexity. Rush delivery is available on request." },
   { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
-  { q: "Will my event branding be editable after delivery?", a: "Yes, we deliver editable files in Illustrator, InDesign, or other formats as required." },
+  { q: "Will my event branding be editable after delivery?", a: "We deliver final print-ready files with the sizes and specs your printer or venue needs. Native working files are not included in the price and can be quoted separately." },
   { q: "Can you incorporate our company branding into event materials?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
   { q: "Do you design for both in-person and virtual events?", a: "Yes, we provide branding for both physical and virtual/hybrid events." },
   { q: "Is my event information confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
@@ -123,7 +123,7 @@ export default function EventBrandingDesignPretoria() {
           <li>Brief: event name, date, venue, audience and any corporate identity the event must sit inside.</li>
           <li>Identity: an event logo and visual theme, built on your brand or as a standalone look for the event.</li>
           <li>Roll-out: the identity applied to signage, lanyards, banners, social posts and screen graphics.</li>
-          <li>Handover: print-ready and editable files, with sizes and specs the printer or venue will ask for.</li>
+          <li>Handover: print-ready files, with sizes and specs the printer or venue will ask for.</li>
         </ol>
         <h2>What to have ready before the brief</h2>
         <ul>

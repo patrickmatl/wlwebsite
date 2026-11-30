@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'What files do I get at the end?',
-    a: 'A print-ready PDF built to your printer\'s specification (usually PDF/X with bleed and the dieline on its own layer), the open vector source files, and JPG or PNG mockups for your website and social media. Once the project is paid, the final artwork is yours to use and reprint.',
+    a: 'A print-ready PDF built to your printer\'s specification (usually PDF/X with bleed and the dieline on its own layer), and JPG or PNG mockups for your website and social media. Once the project is paid, the final artwork is yours to use and reprint.',
   },
   {
     q: 'How many revisions are included?',
@@ -248,7 +248,7 @@ const PackagingDesignPage = () => {
     { title: 'Print-ready artwork', text: 'Final files built to the printer\'s specification: correct colour mode, bleed, outlined text, and separate layers for the dieline, white ink, varnish or foil where your job uses them.' },
     { title: 'Mockups', text: 'A 3D mockup of the finished pack for approvals, investors, retailer presentations and your online shop before the first print run lands.' },
     { title: 'Two revision rounds', text: 'Two consolidated rounds of changes are included. We make the changes, show you the result and check the details again before anything goes to print.' },
-    { title: 'Files you own', text: 'Once the project is paid, the artwork and the open source files are yours. Reprint with any printer and add variants later without starting again.' },
+    { title: 'Files you own', text: 'Once the project is paid, the final artwork is yours. Reprint with any printer. Native working files, for adding variants yourself, are not included in the price and can be quoted separately.' },
   ];
 
   const packagingTypes = [
@@ -518,7 +518,7 @@ const PackagingDesignPage = () => {
         </p>
         <ul className="space-y-3 text-neutral-300">
           <li className="flex items-start"><FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" /><span><strong className="text-white">Print-ready PDF</strong>, usually a PDF/X standard (PDF/X-1a or PDF/X-4, whichever your printer asks for), so fonts, colours and image resolution are locked in.</span></li>
-          <li className="flex items-start"><FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" /><span><strong className="text-white">Vector source files</strong> with text kept editable in the master and outlined in the print file, so you can update a variant or ingredient line later.</span></li>
+          <li className="flex items-start"><FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" /><span><strong className="text-white">Print-ready files</strong> with the dieline on its own layer and text outlined. Native working files, for updating a variant or ingredient line yourself, are not included and can be quoted separately.</span></li>
           <li className="flex items-start"><FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" /><span><strong className="text-white">CMYK or Pantone colour</strong>: CMYK for full-colour work, named Pantone spot colours where a brand colour must match exactly across runs and printers.</span></li>
           <li className="flex items-start"><FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" /><span><strong className="text-white">Bleed and safe zones</strong> to the printer&apos;s figures, commonly around 3 mm of bleed, with important text kept clear of cuts and folds.</span></li>
           <li className="flex items-start"><FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" /><span><strong className="text-white">The dieline on its own layer</strong>, set as a named spot colour that does not print, with white ink, varnish, foil or embossing on separate layers when used.</span></li>
