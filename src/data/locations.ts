@@ -3,8 +3,9 @@ import { BUSINESS, FULL_ADDRESS } from '@/data/business';
 
 /**
  * City pages describe ONE business: the WL CreationX studio in Waterkloof Glen,
- * Pretoria. Every city other than Pretoria is served from that studio — on-site
- * across Gauteng, remotely for the rest of South Africa. There are no branch
+ * Pretoria. Every city other than Pretoria is served from that studio, remotely
+ * as standard, with on-site work by arrangement (travel has a cost that is quoted
+ * and agreed with the client first). There are no branch
  * offices, no per-city phone numbers or emails, and no testimonials on these
  * pages. Keep it that way.
  */
@@ -31,7 +32,7 @@ const SHARED_KEY_POINTS = [
   'One studio in Waterkloof Glen, Pretoria — no branch offices, no middlemen',
   'Designing for South African businesses since 2013',
   'Graphic design, web design, branding and packaging under one roof',
-  'On-site consultations across Gauteng; video calls for the rest of the country',
+  'Video calls as standard; on-site visits outside Pretoria by arrangement, with travel quoted up front',
   'Print jobs produced in Pretoria and couriered nationwide',
   'Direct communication with the people doing the work',
 ];
@@ -40,7 +41,7 @@ const SHARED_BENEFITS = [
   {
     title: 'One Studio, Nationwide Reach',
     description:
-      'All work is produced by our Pretoria team, whether we meet you in person in Gauteng or over a video call anywhere in South Africa.',
+      'All work is produced by our Pretoria team, whether we meet you in person at our Pretoria studio or over a video call anywhere in South Africa.',
   },
   {
     title: 'A Decade of Practice',
@@ -91,7 +92,7 @@ const createLocation = (profile: CityProfile): Location => {
       ? ['Centurion', 'Midrand', 'Irene', 'Silver Lakes']
       : [`Greater ${city} area (remote and courier delivery)`],
     metaTitle: `Design Services ${city} | WL CreationX`,
-    metaDescription: `Graphic design, web design, branding and packaging for ${city} businesses — delivered by WL CreationX from our Pretoria studio, on-site in Gauteng and remotely nationwide.`,
+    metaDescription: `Graphic design, web design, branding and packaging for ${city} businesses — delivered by WL CreationX from our Pretoria studio, remotely, with on-site work by arrangement.`,
     content: {
       h1: `Design Services for ${city} Businesses`,
       h2: {
@@ -302,17 +303,17 @@ export const locations: Location[] = [
       'Melville',
     ],
     serviceModel:
-      'Johannesburg is served on-site from our Pretoria studio: we travel down the N1 for briefings and reviews, and handle the day-to-day work remotely.',
+      'Johannesburg is served remotely from our Pretoria studio, with on-site visits down the N1 by arrangement; travel has a cost that we quote and agree first.',
     intro:
-      'WL CreationX serves Johannesburg businesses from our studio in Waterkloof Glen, Pretoria — under an hour away on the N1. We regularly travel to Sandton, Rosebank, Midrand and surrounding areas for briefings, brand workshops and artwork sign-offs, while design and development work happens at our Pretoria studio. To be clear: we do not have a Johannesburg office; you get a Gauteng team that comes to you when it matters and works efficiently in between.',
+      'WL CreationX serves Johannesburg businesses from our studio in Waterkloof Glen, Pretoria — under an hour away on the N1. Most work runs remotely, and where a project benefits from us being in the room, such as a brand workshop or an artwork sign-off, we can travel to Sandton, Rosebank, Midrand and surrounding areas by arrangement. Travel has a cost, which we quote and agree with you before anything is booked. To be clear: we do not have a Johannesburg office, and the design and development work happens at our Pretoria studio.',
     aboutParagraphs: [
-      'We have worked with Johannesburg businesses for years without ever pretending to have an office there. Our studio is in Pretoria, and the short trip between the cities means on-site meetings in Sandton, Rosebank or Midrand are easy to arrange around the milestones that benefit from them — kick-off briefings, concept presentations and final sign-offs.',
+      'We have worked with Johannesburg businesses for years without ever pretending to have an office there. Our studio is in Pretoria, and the short trip between the cities means that, where a milestone benefits from an on-site meeting in Sandton, Rosebank or Midrand, such as a kick-off briefing or a final sign-off, we can arrange it, with the travel cost quoted and agreed first.',
       'Between meetings, projects run exactly as they do for our Pretoria clients: the same designers, the same process, with progress shared by email and video call. Printed work is produced in Pretoria and delivered to your Johannesburg premises by courier or by hand.',
     ],
     cityFaq: {
       question: 'Do you have an office in Johannesburg?',
       answer:
-        'No — our only studio is in Waterkloof Glen, Pretoria. Because Johannesburg is close by, we travel to you for briefings, presentations and sign-offs anywhere in the greater Johannesburg area, and run the rest of the project from Pretoria.',
+        'No — our only studio is in Waterkloof Glen, Pretoria. We run Johannesburg projects remotely as standard. Because Johannesburg is close by, we can travel to you for a briefing or sign-off by arrangement; travel has a cost, which we quote and agree with you first.',
     },
   }),
   createLocation({

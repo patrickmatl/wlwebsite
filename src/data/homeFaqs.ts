@@ -14,7 +14,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: 'Do you serve Pretoria East, Hatfield, and Centurion?',
     answer:
-      'Yes — we serve all Pretoria suburbs and Gauteng, including Pretoria East, Hatfield, Centurion, Brooklyn, Menlyn, and more.'
+      'Yes — we serve all Pretoria suburbs, including Pretoria East, Hatfield, Centurion, Brooklyn, Menlyn, and more. Businesses elsewhere in Gauteng and South Africa work with us remotely, and we can travel by arrangement when a project needs it; travel has a cost, which we agree with you first.'
   },
   {
     question: 'How long does a typical project take?',

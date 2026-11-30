@@ -84,7 +84,7 @@ const faqs: { q: string; a: string }[] = [
   { q: 'Do you provide online galleries for Pretoria clients?', a: 'Yes, all Pretoria clients receive a secure online gallery for easy viewing and downloads.' },
   { q: 'Are outfit changes allowed during Pretoria shoots?', a: 'Yes, outfit changes are included in most Pretoria photography packages.' },
   { q: 'Do you offer product photography in Pretoria?', a: 'Yes, we shoot product images for Pretoria e-commerce and marketing.' },
-  { q: 'Can you travel outside Pretoria for shoots?', a: 'Yes, our team can travel throughout Gauteng for your photography needs.' },
+  { q: 'Can you travel outside Pretoria for shoots?', a: 'Yes, by arrangement. Shoots outside Pretoria involve travel, which has a cost that we quote and agree with you before anything is booked. Clients elsewhere can also send us their own photographs for retouching and design.' },
   { q: 'Do you offer urgent or rush photography in Pretoria?', a: 'Rush and urgent bookings are available for Pretoria clients, subject to availability.' },
   { q: 'Are Pretoria photography services available for businesses?', a: 'Yes, we serve Pretoria businesses of all sizes with custom packages.' },
   { q: 'How do I book a Pretoria photography session?', a: 'Contact us via our website or phone to book your Pretoria shoot.' },
@@ -189,7 +189,7 @@ export default function PhotographyPage() {
         <div><h4>Do you provide online galleries for Pretoria clients?</h4><p>Yes, all Pretoria clients receive a secure online gallery for easy viewing and downloads.</p></div>
         <div><h4>Are outfit changes allowed during Pretoria shoots?</h4><p>Yes, outfit changes are included in most Pretoria photography packages.</p></div>
         <div><h4>Do you offer product photography in Pretoria?</h4><p>Yes, we shoot product images for Pretoria e-commerce and marketing.</p></div>
-        <div><h4>Can you travel outside Pretoria for shoots?</h4><p>Yes, our team can travel throughout Gauteng for your photography needs.</p></div>
+        <div><h4>Can you travel outside Pretoria for shoots?</h4><p>Yes, by arrangement. Shoots outside Pretoria involve travel, which has a cost that we quote and agree with you before anything is booked. Clients elsewhere can also send us their own photographs for retouching and design.</p></div>
         <div><h4>Do you offer urgent or rush photography in Pretoria?</h4><p>Rush and urgent bookings are available for Pretoria clients, subject to availability.</p></div>
         <div><h4>Are Pretoria photography services available for businesses?</h4><p>Yes, we serve Pretoria businesses of all sizes with custom packages.</p></div>
         <div><h4>How do I book a Pretoria photography session?</h4><p>Contact us via our website or phone to book your Pretoria shoot.</p></div>

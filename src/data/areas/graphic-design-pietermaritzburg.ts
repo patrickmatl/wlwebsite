@@ -170,7 +170,7 @@ const page: AreaPage = {
     },
     {
       q: 'Would you come to Pietermaritzburg for a meeting or shoot?',
-      a: 'No. We work with Pietermaritzburg clients remotely and do not travel for meetings or shoots. Most clients find video calls cover everything the design needs.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first. Most clients find video calls cover everything the design needs.',
     },
     {
       q: 'When are you available?',

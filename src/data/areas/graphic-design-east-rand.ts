@@ -63,6 +63,22 @@ const page: AreaPage = {
       linkLabel: 'Company profile pricing',
     },
     {
+      title: 'Factory and team photography',
+      priceId: 'photo-corporate',
+      body:
+        'A shoot at your premises covering the production line, the warehouse, the vehicles and the people who run them. The pictures feed the catalogue, the profile and the website, so everything shows the same operation. Travel from Pretoria has a cost, which we quote and agree with you before booking.',
+      href: '/photography-services-pretoria',
+      linkLabel: 'Photography services',
+    },
+    {
+      title: 'Corporate video',
+      priceId: 'video-corporate',
+      body:
+        'A short film of your plant or depot for the website, trade shows and new-staff induction. Useful when the process is impressive but hard to explain in words. Travel from Pretoria has a cost, which we quote and agree with you before booking.',
+      href: '/videography-services-pretoria',
+      linkLabel: 'Videography services',
+    },
+    {
       title: 'Websites for B2B suppliers',
       priceId: 'website-9',
       body:
@@ -158,7 +174,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you work with our own product photos?',
-      a: 'Yes. Send us the photos you have, or ask a local photographer for the key shots, and we use the same images across the catalogue, profile and website.',
+      a: 'Yes. Send us the photos you have, or ask us about a shoot at your premises, which we can arrange with travel quoted and agreed in advance. We use the same images across the catalogue, profile and website.',
     },
     {
       q: 'Do you design for trucks and trailers, not just bakkies?',

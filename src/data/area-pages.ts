@@ -12,14 +12,16 @@
  * entry below.
  *
  * Rules:
- *  - `coverage: 'in-person'` only for areas the studio genuinely visits. On
- *    2026-11-30 the owner confirmed the studio is in person ONLY in Pretoria
- *    (the Pretoria metro: Centurion and Pretoria East stay in-person) and
- *    remote everywhere else, including Johannesburg, Sandton, Midrand and the
- *    East Rand. Every other page is `coverage: 'remote'`: it must say plainly
- *    that the work is done from Pretoria by video call, email and courier, may
- *    invite people to the Pretoria studio, and must never promise visits to
- *    their premises, on-site shoots or "no travel charge".
+ *  - `coverage: 'in-person'` only for areas the studio genuinely visits as a
+ *    matter of course. On 2026-11-30 the owner confirmed: the studio is in
+ *    person at its Pretoria offices (the Pretoria metro: Centurion and Pretoria
+ *    East stay in-person) and every other area is `coverage: 'remote'`. For a
+ *    remote area the page must say plainly that the work is done from Pretoria
+ *    by video call, email and courier, may invite people to the Pretoria
+ *    studio, and may say that on-site work (a shoot, a drone flight, an
+ *    important meeting) is possible BY ARRANGEMENT because travel has a cost
+ *    that is quoted and agreed with the client first. It must never promise
+ *    visits as a matter of course, or "no travel charge", outside Pretoria.
  *  - Never claim an office, phone number or staff member in the area. There is
  *    one studio, in Waterkloof Glen.
  *  - New entries live one per file in src/data/areas/ and are listed below.
@@ -250,7 +252,7 @@ const centurion: AreaPage = {
     },
     {
       q: 'Do you charge for travelling to Centurion?',
-      a: 'No. Meetings and shoots anywhere in Gauteng, including Centurion, carry no travel charge.',
+      a: 'No. Meetings and shoots in Centurion, as part of the Pretoria area, carry no travel charge.',
     },
     {
       q: 'How quickly can you turn around a logo for a tender deadline?',
@@ -518,6 +520,14 @@ const midrand: AreaPage = {
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Print design pricing',
     },
+    {
+      title: 'Event coverage and highlight videos',
+      priceId: 'video-event',
+      body:
+        'Event coverage, conference highlights and brand films, shot and edited in-house. We often film the same event we designed the branding for, so everything matches. Travel to Midrand has a cost, which we quote and agree with you before booking.',
+      href: '/videography-services-pretoria',
+      linkLabel: 'Videography services',
+    },
   ],
   districtsHeading: 'Parts of Midrand we work in',
   districtsIntro:
@@ -605,8 +615,8 @@ const midrand: AreaPage = {
       a: 'Yes. Send us their templates and we will supply artwork to their exact sizes and file requirements, and deal with them directly if you prefer.',
     },
     {
-      q: 'Do you cover events on the day?',
-      a: 'Our event work is design: branding, stands and print-ready files for your stand builder or printer. For photography or video on the day, book a local crew and we can brief them on the look.',
+      q: 'Can you film the event as well as brand it?',
+      a: 'Yes, by arrangement. We offer event coverage and highlight videos, shot and edited in-house so the footage matches the branding. Travel to Midrand has a cost, which we quote and agree with you first.',
     },
     {
       q: 'Do you design presentations our team can edit?',
@@ -671,6 +681,14 @@ const johannesburg: AreaPage = {
         'Results presentations, investor decks and fact sheets with charts that match your report and a template your IR team can update each period.',
       href: '/pricing/investor-relations-material-design-services-pretoria',
       linkLabel: 'Investor relations design',
+    },
+    {
+      title: 'Corporate video',
+      priceId: 'video-corporate',
+      body:
+        'Full-day shoots with two cameras, scripting, motion graphics and social cut-downs. CEO messages, company profiles and results videos filmed at your offices. Travel to Johannesburg has a cost, which we quote and agree with you before booking.',
+      href: '/pricing/corporate-video-pretoria',
+      linkLabel: 'Corporate video pricing',
     },
     {
       title: 'Brand identity and guidelines',

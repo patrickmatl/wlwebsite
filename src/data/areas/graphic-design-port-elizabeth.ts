@@ -172,7 +172,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you visit our plant to take photographs?',
-      a: 'No. We do not visit client sites outside Pretoria. Many clients use a photographer in the Bay and send us the images, which we lay out and clean up.',
+      a: 'Not as a matter of course. A visit is possible by arrangement, and travel has a cost that we quote and agree with you first. Many clients use a photographer in the Bay and send us the images, which we lay out and clean up.',
     },
     {
       q: 'Will a Gqeberha printer accept your files?',
