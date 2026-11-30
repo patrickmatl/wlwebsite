@@ -64,11 +64,17 @@ import webDesignPretoriaEast from './areas/web-design-pretoria-east';
 import webDesignMidrand from './areas/web-design-midrand';
 import companyProfileDesignPretoria from './areas/company-profile-design-pretoria';
 import webDesignVaal from './areas/web-design-vaal';
+import bookLayoutDesignPretoria from './areas/book-layout-design-pretoria';
+import bookLayoutDesignCapeTown from './areas/book-layout-design-cape-town';
+import bookLayoutDesignJohannesburg from './areas/book-layout-design-johannesburg';
+import manuscriptEditingPretoria from './areas/manuscript-editing-and-proofreading-pretoria';
+import manuscriptEditingCapeTown from './areas/manuscript-editing-cape-town';
+import manuscriptEditingJohannesburg from './areas/manuscript-editing-johannesburg';
 
 export type AreaPage = {
   slug: string;
   /** Which service the page is about. Drives schema serviceType and cross-links. */
-  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile';
+  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile' | 'book-layout' | 'editing';
   /** Whether the studio meets clients there in person or works remotely. */
   coverage: 'in-person' | 'remote';
   /** Province, used in schema areaServed. */
@@ -863,6 +869,13 @@ export const AREA_PAGES: AreaPage[] = [
   webDesignVaal,
   // Company profile design (service page)
   companyProfileDesignPretoria,
+  // Book layout and manuscript editing (publishing services)
+  bookLayoutDesignPretoria,
+  bookLayoutDesignCapeTown,
+  bookLayoutDesignJohannesburg,
+  manuscriptEditingPretoria,
+  manuscriptEditingCapeTown,
+  manuscriptEditingJohannesburg,
 ];
 
 export const GRAPHIC_DESIGN_AREAS = AREA_PAGES.filter((a) => a.kind === 'graphic-design');
