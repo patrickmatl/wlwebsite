@@ -703,8 +703,18 @@ const WebsiteDesignPage = () => {
         </h2>
         <ul className="space-y-3 text-neutral-300">
           <li>
+            <Link href="/creative-industry-blog-pretoria/how-to-choose-a-web-design-company-pretoria" className={linkClass}>
+              How to choose a web design company in Pretoria: a 2027 checklist
+            </Link>
+          </li>
+          <li>
+            <Link href="/creative-industry-blog-pretoria/web-design-for-small-business-south-africa" className={linkClass}>
+              Web design for small business in South Africa: what you need and what it costs
+            </Link>
+          </li>
+          <li>
             <Link href="/creative-industry-blog-pretoria/website-design-cost-pretoria-2026" className={linkClass}>
-              How much does a website cost in Pretoria? (2026 price guide)
+              How much does a website cost in Pretoria? (2027 price guide)
             </Link>
           </li>
           <li>

@@ -3,7 +3,7 @@ import './globals.css';
 import { Metadata } from 'next';
 import { sharedViewport } from './shared-metadata';
 import ClientRootWrapper from '@/components/ClientRootWrapper';
-import { IN_PERSON_AREAS } from '@/data/area-pages';
+import { IN_PERSON_AREAS, WEB_DESIGN_AREAS } from '@/data/area-pages';
 import Breadcrumb from '@/components/Navigation/Breadcrumb';
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 import DeferredUI from '@/components/DeferredUI';
@@ -120,7 +120,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: websiteJsonLd }}
         />
-        <ClientRootWrapper areaLinks={IN_PERSON_AREAS.map((a) => ({ href: `/${a.slug}`, label: a.linkLabel }))}>
+        <ClientRootWrapper areaLinks={[...IN_PERSON_AREAS, ...WEB_DESIGN_AREAS.filter((a) => a.coverage === 'in-person')].map((a) => ({ href: `/${a.slug}`, label: a.linkLabel }))}>
           <BreadcrumbJsonLd />
           <main className="flex min-h-[100svh] flex-col bg-[#0A0A0A] text-white">
             {/* No Suspense here: a boundary around every page lets the shell

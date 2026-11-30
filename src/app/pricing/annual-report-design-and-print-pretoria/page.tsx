@@ -538,7 +538,7 @@ export default function AnnualReportDesignPrintPretoria() {
           </li>
           <li>
             <Link href="/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026" className={linkClass}>How much does graphic design cost in Pretoria?</Link>{' '}
-            — our 2026 price guide across logos, identities, print and more.
+            — our 2027 price guide across logos, identities, print and more.
           </li>
         </ul>
       </section>
