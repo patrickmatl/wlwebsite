@@ -82,6 +82,7 @@ export const CLUSTERS: Cluster[] = [
       { slug: 'flyer-design-tips-south-africa', label: 'Flyer design tips' },
       { slug: 'brochure-vs-company-profile-which-do-you-need', label: 'Brochure vs company profile' },
       { slug: 'how-to-prepare-files-for-print-south-africa', label: 'How to prepare artwork for print' },
+      { slug: 'book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },
       { slug: 'packaging-design-cost-south-africa', label: 'Packaging design cost' },
       { slug: 'packaging-design-checklist-south-africa', label: 'Packaging design checklist' },
       { slug: 'company-profile-design-cost-south-africa', label: 'Company profile design cost' },
@@ -175,6 +176,27 @@ export const CLUSTERS: Cluster[] = [
     ],
   },
   {
+    id: 'publishing',
+    label: 'Books, editing and publishing',
+    hubs: [
+      { href: '/book-layout-design-pretoria', label: 'Book layout and typesetting' },
+      { href: '/manuscript-editing-and-proofreading-pretoria', label: 'Manuscript editing and proofreading' },
+      { href: '/book-layout-design-cape-town', label: 'Book layout in Cape Town' },
+      { href: '/book-layout-design-johannesburg', label: 'Book layout in Johannesburg' },
+      { href: '/manuscript-editing-cape-town', label: 'Editing in Cape Town' },
+      { href: '/manuscript-editing-johannesburg', label: 'Editing in Johannesburg' },
+      { href: '/pricing/copy-editing-services-pretoria-johannesburg', label: 'Copy editing prices' },
+      { href: '/pricing/copywriting-services-pretoria-johannesburg', label: 'Copywriting prices' },
+    ],
+    guides: [
+      { slug: 'book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },
+      { slug: 'how-to-prepare-a-manuscript-for-layout', label: 'How to prepare a manuscript for layout' },
+      { slug: 'copy-editing-vs-proofreading-explained', label: 'Copy editing vs proofreading' },
+      { slug: 'self-publishing-in-south-africa-guide', label: 'Self-publishing in South Africa' },
+      { slug: 'how-to-prepare-files-for-print-south-africa', label: 'How to prepare artwork for print' },
+    ],
+  },
+  {
     id: 'industries',
     label: 'Design for your industry',
     hubs: [
@@ -244,8 +266,8 @@ export function clusterIdsForPath(path: string): string[] {
     '/pricing/content-marketing-pretoria': ['social'],
     '/pricing/email-marketing-pretoria': ['social'],
     '/pricing/social-media-pretoria': ['social'],
-    '/pricing/copywriting-services-pretoria-johannesburg': ['web', 'social'],
-    '/pricing/copy-editing-services-pretoria-johannesburg': ['reports', 'print'],
+    '/pricing/copywriting-services-pretoria-johannesburg': ['web', 'social', 'publishing'],
+    '/pricing/copy-editing-services-pretoria-johannesburg': ['publishing', 'reports'],
     '/pricing/transcription-services-pretoria-johannesburg': ['media', 'reports'],
     '/pricing/event-branding-design-pretoria': ['industries', 'social'],
     '/pricing/internal-communications-design-pretoria': ['reports', 'print'],
@@ -263,6 +285,7 @@ export function clusterIdsForPath(path: string): string[] {
   if (exact[p]) return exact[p];
 
   // Area pages: one written page per city and service.
+  if (p.startsWith('/book-layout-design-') || p.startsWith('/manuscript-editing-')) return ['publishing', 'print'];
   if (p.startsWith('/web-design-')) return ['web'];
   if (p.startsWith('/annual-report-design-')) return ['reports'];
   if (p.startsWith('/graphic-design-')) return ['design-buying', 'logo-brand'];

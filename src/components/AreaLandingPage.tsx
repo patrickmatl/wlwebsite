@@ -4,6 +4,7 @@ import { BUSINESS, FULL_ADDRESS } from '@/data/business';
 import { findPriceItem, formatPrice } from '@/data/pricing';
 import { GoogleRatingBadge } from '@/components/GoogleReviews';
 import {
+  AREA_PAGES,
   ANNUAL_REPORT_AREAS,
   IN_PERSON_AREAS,
   REMOTE_AREAS,
@@ -88,7 +89,11 @@ function areaJsonLd(area: AreaPage) {
             ? 'Web design'
             : area.kind === 'company-profile'
               ? 'Company profile design'
-              : 'Graphic design',
+              : area.kind === 'book-layout'
+                ? 'Book layout and typesetting'
+                : area.kind === 'editing'
+                  ? 'Copy editing and proofreading'
+                  : 'Graphic design',
       description: area.metaDescription,
       // The provider is the one real studio. There is no office in this area
       // and the schema must not imply one.
@@ -149,8 +154,21 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
   // The graphic design page and the web design page for the same city, if any.
   const graphicSibling = [...IN_PERSON_AREAS, ...REMOTE_AREAS].find((a) => a.placeName === area.placeName);
   const webSibling = WEB_DESIGN_AREAS.find((a) => a.placeName === area.placeName);
+  const publishing = AREA_PAGES.filter((a) => a.kind === 'book-layout' || a.kind === 'editing');
   const linkGroups: { heading: string; links: { href: string; label: string }[] }[] =
-    area.kind === 'company-profile'
+    area.kind === 'book-layout' || area.kind === 'editing'
+      ? [
+          {
+            heading: 'Book layout and editing',
+            links: [
+              ...publishing.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
+              { href: '/pricing/copy-editing-services-pretoria-johannesburg', label: 'Copy editing prices' },
+              { href: '/pricing/print-design-pretoria', label: 'Print design prices' },
+              { href: '/service-areas-pretoria', label: 'All service areas' },
+            ],
+          },
+        ]
+      : area.kind === 'company-profile'
       ? [
           {
             heading: 'More design services',
@@ -205,7 +223,12 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           },
         ];
   const reading =
-    area.kind === 'company-profile'
+    area.kind === 'book-layout' || area.kind === 'editing'
+      ? [
+          { href: '/creative-industry-blog-pretoria/self-publishing-in-south-africa-guide', label: 'Self-publishing in South Africa' },
+          { href: '/creative-industry-blog-pretoria/book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },
+        ]
+      : area.kind === 'company-profile'
       ? [
           { href: '/creative-industry-blog-pretoria/what-to-include-in-a-company-profile-south-africa', label: 'What to include in a company profile' },
           { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2027' },
