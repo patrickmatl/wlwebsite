@@ -512,8 +512,12 @@ export default function AnnualReportDesignPrintPretoria() {
               data here would ship every city page's copy to the browser. */}
           We also produce annual reports for organisations in{' '}
           <Link href="/annual-report-design-johannesburg" className={linkClass}>Johannesburg</Link>,{' '}
-          <Link href="/annual-report-design-cape-town" className={linkClass}>Cape Town</Link> and{' '}
-          <Link href="/annual-report-design-durban" className={linkClass}>Durban</Link>.
+          <Link href="/annual-report-design-cape-town" className={linkClass}>Cape Town</Link>,{' '}
+          <Link href="/annual-report-design-durban" className={linkClass}>Durban</Link>,{' '}
+          <Link href="/annual-report-design-bloemfontein" className={linkClass}>Bloemfontein</Link>,{' '}
+          <Link href="/annual-report-design-port-elizabeth" className={linkClass}>Gqeberha</Link>,{' '}
+          <Link href="/annual-report-design-polokwane" className={linkClass}>Polokwane</Link> and{' '}
+          <Link href="/annual-report-design-nelspruit" className={linkClass}>Mbombela</Link>.
         </p>
       </section>
 
