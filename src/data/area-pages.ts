@@ -74,13 +74,27 @@ import videoEditingServicesPretoria from './areas/video-editing-services-pretori
 import videoEditingJohannesburg from './areas/video-editing-johannesburg';
 import videoEditingCapeTown from './areas/video-editing-cape-town';
 import videoEditingDurban from './areas/video-editing-durban';
+import signageDesignPretoria from './areas/signage-design-pretoria';
+import signageDesignJohannesburg from './areas/signage-design-johannesburg';
+import signageDesignCapeTown from './areas/signage-design-cape-town';
+import weddingInvitationPretoria from './areas/wedding-and-event-invitation-design-pretoria';
+import weddingInvitationJohannesburg from './areas/wedding-invitation-design-johannesburg';
+import weddingInvitationCapeTown from './areas/wedding-invitation-design-cape-town';
+import cvDesignPretoria from './areas/cv-design-pretoria';
+import bannerDesignPretoria from './areas/banner-design-pretoria';
+import corporateGiftMerchPretoria from './areas/corporate-gift-and-merchandise-artwork-pretoria';
+import mobileAppPretoria from './areas/mobile-app-development-pretoria';
+import mobileAppJohannesburg from './areas/mobile-app-development-johannesburg';
+import mobileAppCapeTown from './areas/mobile-app-development-cape-town';
 
 export type AreaPage = {
   slug: string;
   /** Which service the page is about. Drives schema serviceType and cross-links. */
-  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile' | 'book-layout' | 'editing' | 'video-editing';
+  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile' | 'book-layout' | 'editing' | 'video-editing' | 'design-service';
   /** Whether the studio meets clients there in person or works remotely. */
   coverage: 'in-person' | 'remote';
+  /** Optional schema serviceType, used instead of the default for the kind. */
+  serviceType?: string;
   /** Province, used in schema areaServed. */
   province: string;
   /** Plain place name used in headings and schema areaServed. */
@@ -885,6 +899,19 @@ export const AREA_PAGES: AreaPage[] = [
   videoEditingJohannesburg,
   videoEditingCapeTown,
   videoEditingDurban,
+  // Design services and mobile apps (signage, invitations, CV, banners, merchandise, apps)
+  signageDesignPretoria,
+  signageDesignJohannesburg,
+  signageDesignCapeTown,
+  weddingInvitationPretoria,
+  weddingInvitationJohannesburg,
+  weddingInvitationCapeTown,
+  cvDesignPretoria,
+  bannerDesignPretoria,
+  corporateGiftMerchPretoria,
+  mobileAppPretoria,
+  mobileAppJohannesburg,
+  mobileAppCapeTown,
 ];
 
 export const GRAPHIC_DESIGN_AREAS = AREA_PAGES.filter((a) => a.kind === 'graphic-design');
