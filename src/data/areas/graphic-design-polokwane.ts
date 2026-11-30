@@ -162,7 +162,7 @@ const page: AreaPage = {
     },
     {
       q: 'Will you come to Polokwane for a shoot or meeting?',
-      a: 'No. We work with Polokwane clients remotely and do not travel for meetings or shoots, so most clients send us their own photographs or use a local photographer and keep the design remote.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, so most clients send us their own photographs or use a local photographer and keep the design remote.',
     },
     {
       q: 'Our customers mostly speak Sepedi. Can you design material in more than one language?',

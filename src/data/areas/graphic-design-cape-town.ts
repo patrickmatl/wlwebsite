@@ -166,7 +166,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you come down for a photo shoot or an event?',
-      a: 'No. We do not travel for shoots or events outside Pretoria. Most Cape Town clients book a local photographer and have us design with the images.',
+      a: 'Only by arrangement. Travel to Cape Town has a cost, which we quote and agree with you before anything is booked. Most Cape Town clients book a local photographer and have us design with the images.',
     },
     {
       q: 'Will our labels be printed by you or by our own printer?',

@@ -8,8 +8,8 @@ interface Region {
 
 /**
  * Real service footprint only. WL CreationX has ONE studio, in Waterkloof Glen,
- * Pretoria. Gauteng is served on-site from that studio; Cape Town and Durban
- * are served remotely. Do not add provinces or cities we do not actively serve
+ * Pretoria. Everywhere outside Pretoria is served remotely, with on-site work by
+ * arrangement (travel is quoted and agreed with the client). Do not add provinces or cities we do not actively serve
  * — thin location pages were part of the penalty this site is recovering from.
  */
 export const regions: Region[] = [
@@ -45,17 +45,17 @@ export const regions: Region[] = [
         region: 'Gauteng',
         title: 'Design Services in Johannesburg',
         description:
-          'Graphic design, web design and branding for Johannesburg businesses — served on-site from our Pretoria studio.',
+          'Graphic design, web design and branding for Johannesburg businesses — served remotely from our Pretoria studio.',
         subLocations: [
           {
             name: 'Sandton',
             slug: 'sandton',
-            description: 'Design services for Sandton businesses, with on-site meetings from Pretoria',
+            description: 'Design services for Sandton businesses, served remotely from Pretoria',
           },
           {
             name: 'Rosebank',
             slug: 'rosebank',
-            description: 'Design services for Rosebank businesses, with on-site meetings from Pretoria',
+            description: 'Design services for Rosebank businesses, served remotely from Pretoria',
           },
         ],
       },

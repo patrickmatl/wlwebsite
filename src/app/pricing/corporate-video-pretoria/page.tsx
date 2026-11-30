@@ -116,7 +116,7 @@ export default function CorporateVideoPage() {
         <ul className="list-disc list-inside space-y-2 text-lg mb-8">
           <li>Full-service production: scripting, filming, editing, and post-production</li>
           <li>Experienced creative team with industry-leading equipment</li>
-          <li>On-location or studio shoots in Pretoria & nationwide</li>
+          <li>On-location or studio shoots in Pretoria</li>
           <li>Brand-focused storytelling for maximum impact</li>
           <li>Fast turnaround and unlimited revisions</li>
         </ul>

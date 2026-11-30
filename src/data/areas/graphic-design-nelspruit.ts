@@ -158,7 +158,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you photograph our lodge?',
-      a: 'No. We do not travel for shoots outside Pretoria. Many lodges use a Lowveld photographer, and we design with those images.',
+      a: 'Only by arrangement. Travel to the Lowveld has a cost, which we quote and agree with you first. Many lodges use a Lowveld photographer, and we design with those images.',
     },
     {
       q: 'Can you design carton artwork for our packhouse?',

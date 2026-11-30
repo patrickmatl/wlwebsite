@@ -165,7 +165,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you come to Bloemfontein for a meeting or a photo shoot?',
-      a: 'No. We work with Bloemfontein clients remotely and do not travel for meetings or shoots. Most clients keep the whole project online and send us photographs or use a local photographer, and we design around the images.',
+      a: 'Only by arrangement. We work with Bloemfontein clients remotely as standard. A meeting or shoot in the city involves travel, which has a cost that we quote and agree with you first. Most clients keep the project online and send us photographs or use a local photographer.',
     },
     {
       q: 'Can our usual Bloemfontein printer print the work?',

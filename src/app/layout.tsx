@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: '%s | WL CreationX',
   },
   description:
-    'WL CreationX is a Pretoria graphic design company offering branding, logo design, web design, videography, photography and digital marketing across Gauteng.',
+    'WL CreationX is a Pretoria graphic design company offering branding, logo design, web design, videography, photography and digital marketing for clients across South Africa.',
   applicationName: 'WL CreationX',
   openGraph: {
     siteName: 'WL CreationX',

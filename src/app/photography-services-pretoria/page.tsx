@@ -138,7 +138,7 @@ const faqs = [
   {
     question: 'Which areas of Pretoria do you cover?',
     answer:
-      'We are based in Waterkloof Glen and shoot across Pretoria East, North and West, plus Hatfield, Brooklyn, Menlyn, Lynnwood, Arcadia, Silver Lakes and Centurion at no extra travel cost. Johannesburg, Sandton and Midrand shoots are routine, and travel is quoted separately for work further afield.',
+      'We are based in Waterkloof Glen and shoot across Pretoria East, North and West, plus Hatfield, Brooklyn, Menlyn, Lynnwood, Arcadia, Silver Lakes and Centurion at no extra travel cost. For shoots elsewhere we can travel by arrangement; travel has a cost, which we quote and agree with you before anything is booked.',
   },
 ];
 
@@ -203,7 +203,7 @@ export default function PhotographyServicesPretoria() {
         </motion.h1>
         <p className="max-w-3xl mx-auto text-lg text-neutral-300 leading-relaxed mb-4">
           WL CreationX is a Pretoria commercial photography studio shooting product, corporate,
-          event, food and property work for businesses across Gauteng. Everything is shot and
+          event, food and property work for businesses in Pretoria. Everything is shot and
           retouched in-house, art-directed by the same team that builds our clients&apos;{' '}
           <Link href="/branding-solutions-pretoria" className="text-[#FFD700] hover:underline">
             brand identities
@@ -302,8 +302,8 @@ export default function PhotographyServicesPretoria() {
         <p className="text-neutral-300 leading-relaxed mb-4">
           Our studio is in Waterkloof Glen, Pretoria, and we shoot on location across Pretoria East,
           Pretoria North, Pretoria West, Hatfield, Brooklyn, Menlyn, Lynnwood, Arcadia, Silver
-          Lakes and Centurion with no additional travel charge. We do not travel for shoots outside
-          the Pretoria area, but we are glad to design with images from a photographer near you.
+          Lakes and Centurion with no additional travel charge. For shoots elsewhere we can travel by
+          arrangement; travel has a cost, which we agree with you before anything is booked.
         </p>
         <p className="text-neutral-300 leading-relaxed">
           If you need a photographer in Pretoria who can also handle the design, branding and web

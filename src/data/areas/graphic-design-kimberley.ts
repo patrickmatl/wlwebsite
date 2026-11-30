@@ -174,7 +174,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you attend our stakeholder meeting or photograph our site?',
-      a: 'No. We work with Kimberley clients remotely and do not travel for meetings or shoots. Many clients send us their own photographs, and we design around them.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, and a visit depends on our schedule. Many clients send us their own photographs, and we design around them.',
     },
     {
       q: 'Can a report be published in more than one language?',

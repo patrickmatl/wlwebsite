@@ -86,6 +86,7 @@ const faqs: { q: string; a: string }[] = [
   { q: 'Can you add music and graphics to Pretoria drone videos?', a: 'Yes, we offer licensed music and custom graphics for all Pretoria drone video projects.' },
   { q: 'Do you offer live drone streaming in Pretoria?', a: 'Live drone streaming is available for Pretoria events and inspections upon request.' },
   { q: 'Can you film construction progress in Pretoria with drones?', a: 'Yes, we provide regular drone progress videos for Pretoria construction sites.' },
+  { q: 'Do you fly drones outside Pretoria?', a: 'Yes, by arrangement. Drone flights outside Pretoria involve travel, which has a cost that we quote and agree with you before anything is booked. If you already have footage from a local pilot, we can also edit, grade and brand it remotely.' },
   { q: 'What weather is best for drone video in Pretoria?', a: 'Clear, calm weather is ideal for Pretoria drone shoots, but we monitor all conditions for safety.' },
   { q: 'Do you offer drone photography in Pretoria?', a: 'Yes, we also provide high-resolution drone photography in Pretoria.' },
   { q: 'Are permits required for Pretoria drone shoots?', a: 'We handle all necessary permits and permissions for Pretoria drone operations.' },
@@ -193,6 +194,7 @@ export default function DroneVideoPage() {
         <div><h4>Can you add music and graphics to Pretoria drone videos?</h4><p>Yes, we offer licensed music and custom graphics for all Pretoria drone video projects.</p></div>
         <div><h4>Do you offer live drone streaming in Pretoria?</h4><p>Live drone streaming is available for Pretoria events and inspections upon request.</p></div>
         <div><h4>Can you film construction progress in Pretoria with drones?</h4><p>Yes, we provide regular drone progress videos for Pretoria construction sites.</p></div>
+        <div><h4>Do you fly drones outside Pretoria?</h4><p>Yes, by arrangement. Drone flights outside Pretoria involve travel, which has a cost that we quote and agree with you before anything is booked. If you already have footage from a local pilot, we can also edit, grade and brand it remotely.</p></div>
         <div><h4>What weather is best for drone video in Pretoria?</h4><p>Clear, calm weather is ideal for Pretoria drone shoots, but we monitor all conditions for safety.</p></div>
         <div><h4>Do you offer drone photography in Pretoria?</h4><p>Yes, we also provide high-resolution drone photography in Pretoria.</p></div>
         <div><h4>Are permits required for Pretoria drone shoots?</h4><p>We handle all necessary permits and permissions for Pretoria drone operations.</p></div>

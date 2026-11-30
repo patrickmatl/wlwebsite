@@ -31,7 +31,7 @@ const BODY = `# ${BUSINESS.name}
 Contact: ${BUSINESS.phoneDisplay} · ${BUSINESS.email}
 Address: ${FULL_ADDRESS}, South Africa
 Hours: Mon–Fri 08:00–17:00, Sat 08:00–15:00 (SAST)
-Service area: in person at the Pretoria studio (Pretoria and Centurion); remote work by video call, email and courier for every other part of South Africa, including Johannesburg, Sandton, Midrand, the East Rand and all nine provinces.
+Service area: in person at the Pretoria studio (Pretoria and Centurion); remote work by video call, email and courier for every other part of South Africa, including Johannesburg, Sandton, Midrand, the East Rand and all nine provinces. On-site work outside Pretoria (a shoot, a drone flight, an important meeting) is possible by arrangement; travel has a cost that is quoted and agreed with the client first.
 
 ## Core services
 

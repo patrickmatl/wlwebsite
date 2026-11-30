@@ -108,7 +108,7 @@ const faqs = [
   {
     question: 'Do you travel outside Pretoria for shoots?',
     answer:
-      'Yes. We are based in Pretoria and cover Centurion, Midrand, Johannesburg, Sandton and the wider Gauteng area at no additional travel cost. Shoots further afield in South Africa are quoted with travel and accommodation listed separately so you can see exactly what you are paying for.',
+      'Yes, by arrangement. We film in Pretoria and Centurion at no extra travel charge. Elsewhere in South Africa travel has a cost, which we list separately in the quote and agree with you before anything is booked. If you already have footage from a local crew, we can also edit, grade and brand it remotely.',
   },
   {
     question: 'How long does a video project take?',
@@ -203,7 +203,7 @@ export default function VideographyServicesPretoria() {
         </motion.h1>
         <p className="max-w-3xl mx-auto text-lg text-neutral-300 leading-relaxed mb-4">
           WL CreationX is a Pretoria video production company making corporate films, event
-          coverage, product video and aerial footage for businesses across Gauteng. We shoot,
+          coverage, product video and aerial footage for businesses in Pretoria. We shoot,
           edit, grade and deliver in-house, so the brand you built with our{' '}
           <Link href="/" className="text-[#FFD700] hover:underline">
             graphic design team
@@ -300,8 +300,8 @@ export default function VideographyServicesPretoria() {
         <p className="text-neutral-300 leading-relaxed mb-4">
           We are based in Waterkloof Glen, Pretoria, and film across Pretoria East, Pretoria North,
           Pretoria West, Hatfield, Brooklyn, Menlyn, Lynnwood, Arcadia, Silver Lakes and
-          Centurion at no extra travel charge. We do not travel for shoots outside the Pretoria
-          area, but we are glad to work with footage from a videographer near you.
+          Centurion at no extra travel charge. For shoots elsewhere we can travel by
+          arrangement; travel has a cost, which we quote and agree with you before anything is booked.
         </p>
         <p className="text-neutral-300 leading-relaxed">
           If you are looking for a videographer in Pretoria who can also handle the branding,
