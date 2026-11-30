@@ -271,6 +271,11 @@ const FAQS = [
 
 const FURTHER_READING = [
   {
+    href: '/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026',
+    title: 'How much does a logo cost in South Africa?',
+    text: 'Our 2026 logo prices, what changes the cost, and the questions to ask before you pay.',
+  },
+  {
     href: GUIDE_FORMATS,
     title: 'Logo file formats explained',
     text: 'AI, EPS, PDF, SVG, PNG, JPG and WebP: what each one is and which to send for print, web, signage and embroidery.',
