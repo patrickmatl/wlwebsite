@@ -93,7 +93,9 @@ function areaJsonLd(area: AreaPage) {
                 ? 'Book layout and typesetting'
                 : area.kind === 'editing'
                   ? 'Copy editing and proofreading'
-                  : 'Graphic design',
+                  : area.kind === 'video-editing'
+                    ? 'Video editing and post production'
+                    : 'Graphic design',
       description: area.metaDescription,
       // The provider is the one real studio. There is no office in this area
       // and the schema must not imply one.
@@ -155,8 +157,22 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
   const graphicSibling = [...IN_PERSON_AREAS, ...REMOTE_AREAS].find((a) => a.placeName === area.placeName);
   const webSibling = WEB_DESIGN_AREAS.find((a) => a.placeName === area.placeName);
   const publishing = AREA_PAGES.filter((a) => a.kind === 'book-layout' || a.kind === 'editing');
+  const videoEditing = AREA_PAGES.filter((a) => a.kind === 'video-editing');
   const linkGroups: { heading: string; links: { href: string; label: string }[] }[] =
-    area.kind === 'book-layout' || area.kind === 'editing'
+    area.kind === 'video-editing'
+      ? [
+          {
+            heading: 'Video editing in other cities',
+            links: [
+              ...videoEditing.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
+              { href: '/videography-services-pretoria', label: 'Videography services' },
+              { href: '/pricing/corporate-video-pretoria', label: 'Corporate video prices' },
+              { href: '/pricing/social-media-pretoria', label: 'Social media prices' },
+              { href: '/service-areas-pretoria', label: 'All service areas' },
+            ],
+          },
+        ]
+      : area.kind === 'book-layout' || area.kind === 'editing'
       ? [
           {
             heading: 'Book layout and editing',
@@ -223,7 +239,12 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           },
         ];
   const reading =
-    area.kind === 'book-layout' || area.kind === 'editing'
+    area.kind === 'video-editing'
+      ? [
+          { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
+          { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
+        ]
+      : area.kind === 'book-layout' || area.kind === 'editing'
       ? [
           { href: '/creative-industry-blog-pretoria/self-publishing-in-south-africa-guide', label: 'Self-publishing in South Africa' },
           { href: '/creative-industry-blog-pretoria/book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },

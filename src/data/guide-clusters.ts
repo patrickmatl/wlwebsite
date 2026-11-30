@@ -146,6 +146,10 @@ export const CLUSTERS: Cluster[] = [
       { href: '/pricing/drone-video-pretoria', label: 'Drone video prices' },
       { href: '/pricing/corporate-video-pretoria', label: 'Corporate video prices' },
       { href: '/pricing/product-photography-pretoria', label: 'Product photography prices' },
+      { href: '/video-editing-services-pretoria', label: 'Video editing services' },
+      { href: '/video-editing-johannesburg', label: 'Video editing in Johannesburg' },
+      { href: '/video-editing-cape-town', label: 'Video editing in Cape Town' },
+      { href: '/video-editing-durban', label: 'Video editing in Durban' },
       { href: '/pricing/photography-pretoria', label: 'Photography prices' },
       { href: '/pricing/transcription-services-pretoria-johannesburg', label: 'Transcription services' },
     ],
@@ -153,6 +157,9 @@ export const CLUSTERS: Cluster[] = [
       { slug: 'business-photography-cost-pretoria', label: 'Business photography cost' },
       { slug: 'drone-video-cost-south-africa', label: 'Drone video cost' },
       { slug: 'corporate-video-production-cost-pretoria', label: 'Corporate video production cost' },
+      { slug: 'video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
+      { slug: 'how-to-prepare-footage-for-video-editing', label: 'How to prepare footage for video editing' },
+      { slug: 'social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
     ],
   },
   {
@@ -170,6 +177,7 @@ export const CLUSTERS: Cluster[] = [
       { slug: 'social-media-design-for-business-south-africa', label: 'Social media design for business' },
       { slug: 'flyer-design-tips-south-africa', label: 'Flyer design tips' },
       { slug: 'google-business-profile-guide-south-africa', label: 'Google Business Profile guide' },
+      { slug: 'social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
       { slug: 'what-is-digital-marketing-south-africa', label: 'What is digital marketing?' },
       { slug: 'seo-tips-for-small-businesses-south-africa', label: 'SEO tips for small businesses' },
       { slug: 'types-of-google-ads-explained', label: 'Types of Google Ads explained' },
@@ -286,6 +294,7 @@ export function clusterIdsForPath(path: string): string[] {
 
   // Area pages: one written page per city and service.
   if (p.startsWith('/book-layout-design-') || p.startsWith('/manuscript-editing-')) return ['publishing', 'print'];
+  if (p.startsWith('/video-editing-')) return ['media', 'social'];
   if (p.startsWith('/web-design-')) return ['web'];
   if (p.startsWith('/annual-report-design-')) return ['reports'];
   if (p.startsWith('/graphic-design-')) return ['design-buying', 'logo-brand'];
