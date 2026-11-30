@@ -100,6 +100,8 @@ ${WEB}
 - [Design for construction and engineering companies](${BUSINESS.url}/creative-industry-blog-pretoria/graphic-design-for-construction-companies-south-africa)
 - [Branding and web design for medical practices](${BUSINESS.url}/creative-industry-blog-pretoria/graphic-design-for-medical-practices-south-africa)
 - [Design for schools, colleges and training providers](${BUSINESS.url}/creative-industry-blog-pretoria/graphic-design-for-schools-south-africa)
+- [How to brief a graphic designer](${BUSINESS.url}/creative-industry-blog-pretoria/how-to-brief-a-graphic-designer)
+- [How to prepare artwork for print in South Africa](${BUSINESS.url}/creative-industry-blog-pretoria/how-to-prepare-files-for-print-south-africa)
 - [Corporate branding in South Africa](${BUSINESS.url}/creative-industry-blog-pretoria/corporate-branding-south-africa)
 - [Company profile design in Pretoria](${BUSINESS.url}/company-profile-design-pretoria)
 - [Logo design cost in South Africa (2027)](${BUSINESS.url}/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026)

@@ -48,6 +48,10 @@ import graphicDesignKimberley from './areas/graphic-design-kimberley';
 import annualReportDesignJohannesburg from './areas/annual-report-design-johannesburg';
 import annualReportDesignCapeTown from './areas/annual-report-design-cape-town';
 import annualReportDesignDurban from './areas/annual-report-design-durban';
+import annualReportDesignBloemfontein from './areas/annual-report-design-bloemfontein';
+import annualReportDesignPortElizabeth from './areas/annual-report-design-port-elizabeth';
+import annualReportDesignPolokwane from './areas/annual-report-design-polokwane';
+import annualReportDesignNelspruit from './areas/annual-report-design-nelspruit';
 import webDesignCapeTown from './areas/web-design-cape-town';
 import webDesignJohannesburg from './areas/web-design-johannesburg';
 import webDesignDurban from './areas/web-design-durban';
@@ -841,6 +845,10 @@ export const AREA_PAGES: AreaPage[] = [
   annualReportDesignJohannesburg,
   annualReportDesignCapeTown,
   annualReportDesignDurban,
+  annualReportDesignBloemfontein,
+  annualReportDesignPortElizabeth,
+  annualReportDesignPolokwane,
+  annualReportDesignNelspruit,
   // Web design (the highest-demand service by city)
   webDesignJohannesburg,
   webDesignCapeTown,
