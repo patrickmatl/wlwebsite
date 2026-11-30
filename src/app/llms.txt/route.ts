@@ -84,6 +84,8 @@ ${WEB}
 - [Website design cost in Pretoria (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/website-design-cost-pretoria-2026)
 - [How to choose a web design company in Pretoria](${BUSINESS.url}/creative-industry-blog-pretoria/how-to-choose-a-web-design-company-pretoria)
 - [Web design for small business in South Africa](${BUSINESS.url}/creative-industry-blog-pretoria/web-design-for-small-business-south-africa)
+- [Types of websites and which your business needs](${BUSINESS.url}/creative-industry-blog-pretoria/types-of-websites-which-does-your-business-need)
+- [Google Business Profile guide for South African businesses](${BUSINESS.url}/creative-industry-blog-pretoria/google-business-profile-guide-south-africa)
 - [Corporate branding in South Africa](${BUSINESS.url}/creative-industry-blog-pretoria/corporate-branding-south-africa)
 - [Company profile design in Pretoria](${BUSINESS.url}/company-profile-design-pretoria)
 - [Logo design cost in South Africa (2026)](${BUSINESS.url}/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026)
