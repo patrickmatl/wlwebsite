@@ -1,0 +1,281 @@
+/**
+ * Topic clusters: the single source of truth for how guides and service pages
+ * link to each other, so nothing is ever orphaned.
+ *
+ *  - Every blog post MUST belong to at least one cluster (a test enforces it).
+ *  - A cluster shows on its "hub" pages (service and pricing pages) and on
+ *    every guide in the cluster, so guides link to each other and to the
+ *    services, and services link back to the guides.
+ *  - When you add a new article, add its slug to the right cluster(s) here.
+ *    docs/ARTICLE-TEMPLATE.md says the same.
+ *
+ * This file is plain data (no fs), so client components can import it.
+ */
+
+export type Guide = { slug: string; label: string };
+export type Hub = { href: string; label: string };
+
+export type Cluster = {
+  id: string;
+  label: string;
+  guides: Guide[];
+  /** Service pages that belong to this topic, shown as "Related services" on guides. */
+  hubs: Hub[];
+};
+
+export const CLUSTERS: Cluster[] = [
+  {
+    id: 'logo-brand',
+    label: 'Logo and brand identity',
+    hubs: [
+      { href: '/logo-design-pretoria', label: 'Logo design' },
+      { href: '/branding-solutions-pretoria', label: 'Branding solutions' },
+      { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+    ],
+    guides: [
+      { slug: 'how-much-does-a-logo-cost-south-africa-2026', label: 'How much does a logo cost in South Africa?' },
+      { slug: 'how-to-write-a-logo-design-brief', label: 'How to write a logo design brief' },
+      { slug: 'logo-file-formats-explained', label: 'Logo file formats explained' },
+      { slug: 'what-a-brand-identity-includes', label: 'What a brand identity includes' },
+      { slug: 'brand-identity-package-cost-south-africa', label: 'Brand identity package cost' },
+      { slug: 'how-to-create-brand-guidelines', label: 'How to create brand guidelines' },
+      { slug: 'rebranding-your-business-when-and-how', label: 'Rebranding: when and how' },
+      { slug: 'corporate-branding-south-africa', label: 'Corporate branding in South Africa' },
+      { slug: 'canva-vs-professional-graphic-designer-south-africa', label: 'Canva vs a professional designer' },
+      { slug: 'the-history-of-graphic-design-in-south-africa', label: 'The history of graphic design in South Africa' },
+    ],
+  },
+  {
+    id: 'design-buying',
+    label: 'Hiring and briefing a designer',
+    hubs: [
+      { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+      { href: '/about-graphic-design-company-pretoria', label: 'About WL CreationX' },
+      { href: '/visual-communication-services-pretoria', label: 'Visual communication services' },
+      { href: '/service-areas-pretoria', label: 'Areas we serve' },
+    ],
+    guides: [
+      { slug: 'how-to-choose-graphic-design-company-pretoria', label: 'How to choose a graphic design company' },
+      { slug: 'how-to-brief-a-graphic-designer', label: 'How to brief a graphic designer' },
+      { slug: 'graphic-design-cost-pretoria-2026', label: 'What graphic design costs in Pretoria' },
+      { slug: 'graphic-design-services-south-africa-what-they-include', label: 'Graphic design services and what they cost' },
+      { slug: 'canva-vs-professional-graphic-designer-south-africa', label: 'Canva vs a professional designer' },
+      { slug: 'how-to-write-a-logo-design-brief', label: 'How to write a logo design brief' },
+    ],
+  },
+  {
+    id: 'print',
+    label: 'Print, packaging and company documents',
+    hubs: [
+      { href: '/pricing/print-design-pretoria', label: 'Print design prices' },
+      { href: '/pricing/marketing-materials-pretoria', label: 'Marketing materials prices' },
+      { href: '/pricing/packaging-design-pretoria', label: 'Packaging design prices' },
+      { href: '/company-profile-design-pretoria', label: 'Company profile design' },
+    ],
+    guides: [
+      { slug: 'business-card-design-guide-south-africa', label: 'Business card design guide' },
+      { slug: 'flyer-design-tips-south-africa', label: 'Flyer design tips' },
+      { slug: 'brochure-vs-company-profile-which-do-you-need', label: 'Brochure vs company profile' },
+      { slug: 'how-to-prepare-files-for-print-south-africa', label: 'How to prepare artwork for print' },
+      { slug: 'packaging-design-cost-south-africa', label: 'Packaging design cost' },
+      { slug: 'packaging-design-checklist-south-africa', label: 'Packaging design checklist' },
+      { slug: 'company-profile-design-cost-south-africa', label: 'Company profile design cost' },
+      { slug: 'what-to-include-in-a-company-profile-south-africa', label: 'What to include in a company profile' },
+    ],
+  },
+  {
+    id: 'web',
+    label: 'Websites and getting found',
+    hubs: [
+      { href: '/pricing/website-design-pretoria', label: 'Website design prices' },
+      { href: '/pricing/seo-pretoria', label: 'SEO prices' },
+      { href: '/pricing/ecommerce-pretoria', label: 'E-commerce prices' },
+      { href: '/pricing/website-maintenance-pretoria', label: 'Website maintenance' },
+    ],
+    guides: [
+      { slug: 'website-design-cost-pretoria-2026', label: 'What a website costs in Pretoria' },
+      { slug: 'how-to-choose-a-web-design-company-pretoria', label: 'How to choose a web design company' },
+      { slug: 'web-design-for-small-business-south-africa', label: 'Web design for small business' },
+      { slug: 'types-of-websites-which-does-your-business-need', label: 'Types of websites' },
+      { slug: 'website-content-checklist-south-africa', label: 'Website content checklist' },
+      { slug: 'website-project-checklist-south-africa', label: 'Website project checklist' },
+      { slug: 'website-redesign-when-and-how-south-africa', label: 'Website redesign: when and how' },
+      { slug: 'google-business-profile-guide-south-africa', label: 'Google Business Profile guide' },
+    ],
+  },
+  {
+    id: 'reports',
+    label: 'Reports and presentations',
+    hubs: [
+      { href: '/pricing/annual-report-design-and-print-pretoria', label: 'Annual report design prices' },
+      { href: '/pricing/sustainability-esg-report-design-services-pretoria', label: 'ESG report design' },
+      { href: '/pricing/presentation-design-services-pretoria', label: 'Presentation design' },
+      { href: '/pricing/investor-relations-material-design-services-pretoria', label: 'Investor relations design' },
+    ],
+    guides: [
+      { slug: 'annual-report-design-cost-south-africa', label: 'Annual report design cost' },
+      { slug: 'what-goes-in-an-annual-report-south-africa', label: 'What goes in an annual report' },
+      { slug: 'esg-report-design-cost-south-africa', label: 'ESG report design cost' },
+      { slug: 'presentation-design-cost-south-africa', label: 'Presentation design cost' },
+      { slug: 'company-profile-design-cost-south-africa', label: 'Company profile design cost' },
+    ],
+  },
+  {
+    id: 'media',
+    label: 'Photography, video and drone',
+    hubs: [
+      { href: '/photography-services-pretoria', label: 'Photography services' },
+      { href: '/videography-services-pretoria', label: 'Videography services' },
+      { href: '/pricing/drone-video-pretoria', label: 'Drone video prices' },
+      { href: '/pricing/corporate-video-pretoria', label: 'Corporate video prices' },
+      { href: '/pricing/product-photography-pretoria', label: 'Product photography prices' },
+    ],
+    guides: [
+      { slug: 'business-photography-cost-pretoria', label: 'Business photography cost' },
+      { slug: 'drone-video-cost-south-africa', label: 'Drone video cost' },
+      { slug: 'corporate-video-production-cost-pretoria', label: 'Corporate video production cost' },
+    ],
+  },
+  {
+    id: 'social',
+    label: 'Social media and marketing',
+    hubs: [
+      { href: '/pricing/social-media-pretoria', label: 'Social media design prices' },
+      { href: '/digital-marketing-services-pretoria', label: 'Digital marketing services' },
+      { href: '/pricing/content-marketing-pretoria', label: 'Content marketing' },
+      { href: '/pricing/email-marketing-pretoria', label: 'Email marketing' },
+    ],
+    guides: [
+      { slug: 'social-media-design-for-business-south-africa', label: 'Social media design for business' },
+      { slug: 'flyer-design-tips-south-africa', label: 'Flyer design tips' },
+      { slug: 'google-business-profile-guide-south-africa', label: 'Google Business Profile guide' },
+    ],
+  },
+  {
+    id: 'industries',
+    label: 'Design for your industry',
+    hubs: [
+      { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+      { href: '/branding-solutions-pretoria', label: 'Branding solutions' },
+      { href: '/project-showcase-pretoria', label: 'Project showcase' },
+      { href: '/service-bundles-pretoria', label: 'Service bundles' },
+      { href: '/service-areas-pretoria', label: 'Areas we serve' },
+    ],
+    guides: [
+      { slug: 'graphic-design-for-restaurants-south-africa', label: 'Restaurants and cafés' },
+      { slug: 'graphic-design-for-law-firms-south-africa', label: 'Law firms and professional practices' },
+      { slug: 'graphic-design-for-construction-companies-south-africa', label: 'Construction and engineering' },
+      { slug: 'graphic-design-for-medical-practices-south-africa', label: 'Medical practices and clinics' },
+      { slug: 'graphic-design-for-schools-south-africa', label: 'Schools and training providers' },
+      { slug: 'graphic-design-for-retail-businesses-south-africa', label: 'Retail businesses and shops' },
+      { slug: 'graphic-design-for-ngos-nonprofits-south-africa', label: 'NGOs and non-profits' },
+      { slug: 'graphic-design-for-real-estate-south-africa', label: 'Estate agents and developers' },
+      { slug: 'graphic-design-for-agriculture-south-africa', label: 'Farms and agri-businesses' },
+      { slug: 'graphic-design-for-hospitality-and-guesthouses-south-africa', label: 'Guesthouses and hospitality' },
+      { slug: 'graphic-design-for-fitness-and-wellness-south-africa', label: 'Gyms and wellness businesses' },
+      { slug: 'graphic-design-for-automotive-businesses-south-africa', label: 'Automotive businesses' },
+      { slug: 'graphic-design-for-manufacturers-and-engineering-south-africa', label: 'Manufacturers and engineering' },
+    ],
+  },
+];
+
+const BLOG = '/creative-industry-blog-pretoria/';
+export const guideHref = (slug: string) => `${BLOG}${slug}`;
+
+/** Which clusters a page belongs to, by URL path. Unknown paths get none. */
+export function clusterIdsForPath(path: string): string[] {
+  const p = (path.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/');
+
+  if (p.startsWith(BLOG)) {
+    const slug = p.slice(BLOG.length);
+    return CLUSTERS.filter((c) => c.guides.some((g) => g.slug === slug)).map((c) => c.id);
+  }
+
+  const exact: Record<string, string[]> = {
+    '/': ['design-buying', 'web'],
+    '/about-graphic-design-company-pretoria': ['design-buying'],
+    '/visual-communication-services-pretoria': ['design-buying', 'print'],
+    '/service-areas-pretoria': ['design-buying', 'industries'],
+    '/service-bundles-pretoria': ['industries', 'design-buying'],
+    '/project-showcase-pretoria': ['industries', 'logo-brand'],
+    '/get-in-touch-pretoria': ['design-buying'],
+    '/pricing': ['design-buying', 'web', 'print'],
+    '/logo-design-pretoria': ['logo-brand'],
+    '/branding-solutions-pretoria': ['logo-brand', 'industries'],
+    '/company-profile-design-pretoria': ['print', 'reports'],
+    '/digital-marketing-services-pretoria': ['social', 'web'],
+    '/photography-services-pretoria': ['media'],
+    '/videography-services-pretoria': ['media'],
+    '/pricing/graphic-design-pretoria': ['logo-brand', 'design-buying', 'industries'],
+    '/pricing/print-design-pretoria': ['print'],
+    '/pricing/marketing-materials-pretoria': ['print', 'reports'],
+    '/pricing/packaging-design-pretoria': ['print'],
+    '/pricing/website-design-pretoria': ['web'],
+    '/pricing/seo-pretoria': ['web', 'social'],
+    '/pricing/ecommerce-pretoria': ['web'],
+    '/pricing/website-maintenance-pretoria': ['web'],
+    '/pricing/custom-development-pretoria': ['web'],
+    '/pricing/mobile-solutions-pretoria': ['web'],
+    '/pricing/google-ads-pretoria': ['social', 'web'],
+    '/pricing/content-marketing-pretoria': ['social'],
+    '/pricing/email-marketing-pretoria': ['social'],
+    '/pricing/social-media-pretoria': ['social'],
+    '/pricing/copywriting-services-pretoria-johannesburg': ['web', 'social'],
+    '/pricing/copy-editing-services-pretoria-johannesburg': ['reports', 'print'],
+    '/pricing/transcription-services-pretoria-johannesburg': ['media', 'reports'],
+    '/pricing/event-branding-design-pretoria': ['industries', 'social'],
+    '/pricing/internal-communications-design-pretoria': ['reports', 'print'],
+    '/pricing/infographic-data-visualization-design-pretoria': ['reports'],
+    '/pricing/interactive-digital-publication-interactive-pdf-design-pretoria': ['reports'],
+    '/pricing/annual-report-design-and-print-pretoria': ['reports'],
+    '/pricing/sustainability-esg-report-design-services-pretoria': ['reports'],
+    '/pricing/presentation-design-services-pretoria': ['reports'],
+    '/pricing/investor-relations-material-design-services-pretoria': ['reports'],
+    '/pricing/corporate-video-pretoria': ['media'],
+    '/pricing/drone-video-pretoria': ['media'],
+    '/pricing/photography-pretoria': ['media'],
+    '/pricing/product-photography-pretoria': ['media', 'print'],
+  };
+  if (exact[p]) return exact[p];
+
+  // Area pages: one written page per city and service.
+  if (p.startsWith('/web-design-')) return ['web'];
+  if (p.startsWith('/annual-report-design-')) return ['reports'];
+  if (p.startsWith('/graphic-design-')) return ['design-buying', 'logo-brand'];
+  return [];
+}
+
+/** Guides to show on a page, other guides in its clusters first, capped. */
+export function guidesForPath(path: string, cap = 14): Guide[] {
+  const ids = clusterIdsForPath(path);
+  const self = path.startsWith(BLOG) ? path.slice(BLOG.length).replace(/\/+$/, '') : null;
+  const out: Guide[] = [];
+  const seen = new Set<string>(self ? [self] : []);
+  for (const id of ids) {
+    const c = CLUSTERS.find((x) => x.id === id);
+    if (!c) continue;
+    for (const g of c.guides) {
+      if (seen.has(g.slug)) continue;
+      seen.add(g.slug);
+      out.push(g);
+    }
+  }
+  return out.slice(0, cap);
+}
+
+/** Service pages to show on a page (blog posts show their cluster's hubs). */
+export function hubsForPath(path: string, cap = 6): Hub[] {
+  if (!path.startsWith(BLOG)) return [];
+  const out: Hub[] = [];
+  const seen = new Set<string>();
+  for (const id of clusterIdsForPath(path)) {
+    const c = CLUSTERS.find((x) => x.id === id);
+    if (!c) continue;
+    for (const h of c.hubs) {
+      if (seen.has(h.href)) continue;
+      seen.add(h.href);
+      out.push(h);
+    }
+  }
+  return out.slice(0, cap);
+}

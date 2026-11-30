@@ -183,6 +183,12 @@ export default function Footer({ areaLinks = [] }: { areaLinks?: { href: string;
               <Link href="/legal-terms-pretoria" className="text-neutral-400 hover:text-white transition-colors text-sm">
                 Terms of Service
               </Link>
+              <Link href="/website-cookie-guidelines-pretoria" className="text-neutral-400 hover:text-white transition-colors text-sm">
+                Cookie Guidelines
+              </Link>
+              <Link href="/join-our-team-pretoria" className="text-neutral-400 hover:text-white transition-colors text-sm">
+                Careers
+              </Link>
               <Link href="/studio/login" className="text-neutral-400 hover:text-neutral-200 transition-colors text-sm">
                 Studio
               </Link>
