@@ -96,7 +96,7 @@ describe('internal linking (no orphans)', () => {
 
   test('every service and pricing page is linked from sibling service pages', () => {
     const hubbed = new Set(CLUSTERS.flatMap((c) => c.hubs.map((h) => h.href)));
-    const isArea = (r: string) => /^\/(web-design|graphic-design|annual-report-design|book-layout-design|manuscript-editing)-/.test(r);
+    const isArea = (r: string) => /^\/(web-design|graphic-design|annual-report-design|book-layout-design|manuscript-editing|video-editing)-/.test(r);
     const utility = new Set([
       '/', '/pricing', '/get-in-touch-pretoria', '/creative-industry-blog-pretoria',
       '/data-protection-policy-pretoria', '/legal-terms-pretoria',

@@ -70,11 +70,15 @@ import bookLayoutDesignJohannesburg from './areas/book-layout-design-johannesbur
 import manuscriptEditingPretoria from './areas/manuscript-editing-and-proofreading-pretoria';
 import manuscriptEditingCapeTown from './areas/manuscript-editing-cape-town';
 import manuscriptEditingJohannesburg from './areas/manuscript-editing-johannesburg';
+import videoEditingServicesPretoria from './areas/video-editing-services-pretoria';
+import videoEditingJohannesburg from './areas/video-editing-johannesburg';
+import videoEditingCapeTown from './areas/video-editing-cape-town';
+import videoEditingDurban from './areas/video-editing-durban';
 
 export type AreaPage = {
   slug: string;
   /** Which service the page is about. Drives schema serviceType and cross-links. */
-  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile' | 'book-layout' | 'editing';
+  kind: 'graphic-design' | 'annual-report' | 'web-design' | 'company-profile' | 'book-layout' | 'editing' | 'video-editing';
   /** Whether the studio meets clients there in person or works remotely. */
   coverage: 'in-person' | 'remote';
   /** Province, used in schema areaServed. */
@@ -876,6 +880,11 @@ export const AREA_PAGES: AreaPage[] = [
   manuscriptEditingPretoria,
   manuscriptEditingCapeTown,
   manuscriptEditingJohannesburg,
+  // Video editing and post production
+  videoEditingServicesPretoria,
+  videoEditingJohannesburg,
+  videoEditingCapeTown,
+  videoEditingDurban,
 ];
 
 export const GRAPHIC_DESIGN_AREAS = AREA_PAGES.filter((a) => a.kind === 'graphic-design');
