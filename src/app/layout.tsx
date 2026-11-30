@@ -7,6 +7,7 @@ import { IN_PERSON_AREAS, WEB_DESIGN_AREAS } from '@/data/area-pages';
 import Breadcrumb from '@/components/Navigation/Breadcrumb';
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 import DeferredUI from '@/components/DeferredUI';
+import RelatedGuides from '@/components/RelatedGuides';
 import { BUSINESS, LOCAL_BUSINESS } from '@/data/business';
 
 // Configure fonts
@@ -127,6 +128,7 @@ export default function RootLayout({
                 stream before the page runs, so notFound() can no longer set a
                 404 status and Google sees missing URLs as 200 "soft 404s". */}
             {children}
+            <RelatedGuides />
           </main>
           {/** Render breadcrumb after main to keep hero first in DOM */}
           <Breadcrumb />
