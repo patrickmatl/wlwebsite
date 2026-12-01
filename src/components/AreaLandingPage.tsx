@@ -83,7 +83,8 @@ function areaJsonLd(area: AreaPage) {
       '@id': `${url}#service`,
       name: area.h1,
       serviceType:
-        area.kind === 'annual-report'
+        area.serviceType ??
+        (area.kind === 'annual-report'
           ? 'Annual report design'
           : area.kind === 'web-design'
             ? 'Web design'
@@ -95,7 +96,7 @@ function areaJsonLd(area: AreaPage) {
                   ? 'Copy editing and proofreading'
                   : area.kind === 'video-editing'
                     ? 'Video editing and post production'
-                    : 'Graphic design',
+                    : 'Graphic design'),
       description: area.metaDescription,
       // The provider is the one real studio. There is no office in this area
       // and the schema must not imply one.
@@ -158,8 +159,21 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
   const webSibling = WEB_DESIGN_AREAS.find((a) => a.placeName === area.placeName);
   const publishing = AREA_PAGES.filter((a) => a.kind === 'book-layout' || a.kind === 'editing');
   const videoEditing = AREA_PAGES.filter((a) => a.kind === 'video-editing');
+  const designServices = AREA_PAGES.filter((a) => a.kind === 'design-service');
   const linkGroups: { heading: string; links: { href: string; label: string }[] }[] =
-    area.kind === 'video-editing'
+    area.kind === 'design-service'
+      ? [
+          {
+            heading: 'More design and app services',
+            links: [
+              ...designServices.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
+              { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+              { href: '/pricing/mobile-solutions-pretoria', label: 'Mobile solutions pricing' },
+              { href: '/service-areas-pretoria', label: 'All service areas' },
+            ],
+          },
+        ]
+      : area.kind === 'video-editing'
       ? [
           {
             heading: 'Video editing in other cities',
@@ -239,7 +253,12 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           },
         ];
   const reading =
-    area.kind === 'video-editing'
+    area.kind === 'design-service'
+      ? [
+          { href: '/creative-industry-blog-pretoria/how-to-brief-a-graphic-designer', label: 'How to brief a graphic designer' },
+          { href: '/creative-industry-blog-pretoria/graphic-design-services-south-africa-what-they-include', label: 'Graphic design services and what they cost' },
+        ]
+      : area.kind === 'video-editing'
       ? [
           { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
           { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },

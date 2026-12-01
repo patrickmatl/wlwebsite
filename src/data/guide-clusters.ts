@@ -205,6 +205,49 @@ export const CLUSTERS: Cluster[] = [
     ],
   },
   {
+    id: 'design-services',
+    label: 'Signage, invitations, banners and more',
+    hubs: [
+      { href: '/signage-design-pretoria', label: 'Signage and vehicle branding design' },
+      { href: '/signage-design-johannesburg', label: 'Signage design in Johannesburg' },
+      { href: '/signage-design-cape-town', label: 'Signage design in Cape Town' },
+      { href: '/wedding-and-event-invitation-design-pretoria', label: 'Wedding and event invitation design' },
+      { href: '/wedding-invitation-design-johannesburg', label: 'Wedding invitations in Johannesburg' },
+      { href: '/wedding-invitation-design-cape-town', label: 'Wedding invitations in Cape Town' },
+      { href: '/cv-design-pretoria', label: 'CV and resume design' },
+      { href: '/banner-design-pretoria', label: 'Pull-up and web banner design' },
+      { href: '/corporate-gift-and-merchandise-artwork-pretoria', label: 'Corporate gift and merchandise artwork' },
+    ],
+    guides: [
+      { slug: 'signage-design-guide-south-africa', label: 'Signage design guide' },
+      { slug: 'signage-for-restaurants-and-shops-south-africa', label: 'Signage for restaurants and shops' },
+      { slug: 'vehicle-branding-design-guide-south-africa', label: 'Vehicle branding design guide' },
+      { slug: 'wedding-invitation-design-guide-south-africa', label: 'Wedding invitation design guide' },
+      { slug: 'digital-wedding-invitations-and-whatsapp-guide', label: 'Digital wedding invitations and WhatsApp' },
+      { slug: 'how-to-design-a-cv-south-africa', label: 'How to design a CV' },
+      { slug: 'pull-up-banner-design-guide-south-africa', label: 'Pull-up banner design guide' },
+      { slug: 'corporate-gifts-and-branded-merchandise-guide-south-africa', label: 'Corporate gifts and branded merchandise' },
+    ],
+  },
+  {
+    id: 'apps',
+    label: 'Mobile apps and web apps',
+    hubs: [
+      { href: '/mobile-app-development-pretoria', label: 'Mobile app development' },
+      { href: '/mobile-app-development-johannesburg', label: 'App development in Johannesburg' },
+      { href: '/mobile-app-development-cape-town', label: 'App development in Cape Town' },
+      { href: '/pricing/mobile-solutions-pretoria', label: 'Mobile solutions pricing' },
+      { href: '/pricing/custom-development-pretoria', label: 'Custom web application pricing' },
+    ],
+    guides: [
+      { slug: 'mobile-app-development-cost-south-africa', label: 'Mobile app development cost in South Africa' },
+      { slug: 'how-to-build-a-mobile-app-south-africa', label: 'How to build a mobile app' },
+      { slug: 'pwa-vs-native-app-which-to-build', label: 'PWA vs native app' },
+      { slug: 'types-of-websites-which-does-your-business-need', label: 'Types of websites' },
+      { slug: 'web-hosting-for-your-business-south-africa-what-to-look-for', label: 'Web hosting and CMS explained' },
+    ],
+  },
+  {
     id: 'industries',
     label: 'Design for your industry',
     hubs: [
@@ -255,21 +298,21 @@ export function clusterIdsForPath(path: string): string[] {
     '/get-in-touch-pretoria': ['design-buying'],
     '/pricing': ['design-buying', 'web', 'print'],
     '/logo-design-pretoria': ['logo-brand'],
-    '/branding-solutions-pretoria': ['logo-brand', 'industries'],
+    '/branding-solutions-pretoria': ['logo-brand', 'industries', 'design-services'],
     '/company-profile-design-pretoria': ['print', 'reports'],
     '/digital-marketing-services-pretoria': ['social', 'web'],
     '/photography-services-pretoria': ['media'],
     '/videography-services-pretoria': ['media'],
-    '/pricing/graphic-design-pretoria': ['logo-brand', 'design-buying', 'industries'],
-    '/pricing/print-design-pretoria': ['print'],
+    '/pricing/graphic-design-pretoria': ['logo-brand', 'design-buying', 'design-services', 'industries'],
+    '/pricing/print-design-pretoria': ['print', 'design-services'],
     '/pricing/marketing-materials-pretoria': ['print', 'reports'],
     '/pricing/packaging-design-pretoria': ['print'],
     '/pricing/website-design-pretoria': ['web'],
     '/pricing/seo-pretoria': ['web', 'social'],
     '/pricing/ecommerce-pretoria': ['web'],
     '/pricing/website-maintenance-pretoria': ['web'],
-    '/pricing/custom-development-pretoria': ['web'],
-    '/pricing/mobile-solutions-pretoria': ['web'],
+    '/pricing/custom-development-pretoria': ['apps', 'web'],
+    '/pricing/mobile-solutions-pretoria': ['apps', 'web'],
     '/pricing/google-ads-pretoria': ['social', 'web'],
     '/pricing/content-marketing-pretoria': ['social'],
     '/pricing/email-marketing-pretoria': ['social'],
@@ -295,6 +338,8 @@ export function clusterIdsForPath(path: string): string[] {
   // Area pages: one written page per city and service.
   if (p.startsWith('/book-layout-design-') || p.startsWith('/manuscript-editing-')) return ['publishing', 'print'];
   if (p.startsWith('/video-editing-')) return ['media', 'social'];
+  if (p.startsWith('/mobile-app-development-')) return ['apps', 'web'];
+  if (/^\/(signage-design|wedding-and-event-invitation-design|wedding-invitation-design|cv-design|banner-design|corporate-gift-and-merchandise-artwork)-?/.test(p)) return ['design-services', 'print'];
   if (p.startsWith('/web-design-')) return ['web'];
   if (p.startsWith('/annual-report-design-')) return ['reports'];
   if (p.startsWith('/graphic-design-')) return ['design-buying', 'logo-brand'];
