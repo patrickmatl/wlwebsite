@@ -1,11 +1,20 @@
 import type { AreaPage } from '@/data/area-pages';
+import { includedFigure, rand } from '@/data/faqs/catalogue';
+
+/** "24", read from the catalogue note "Minimum 24 pages" so the copy cannot drift. */
+const MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
+/** The other page minimums and limits this page quotes, read from the catalogue the same way. */
+const MAGAZINE_MIN = includedFigure('magazine-layout', /Minimum (\d+) pages/i);
+const CATALOGUE_MIN = includedFigure('catalogue-page', /Minimum (\d+) pages/i);
+const E_BOOK_PAGES = includedFigure('lead-magnet', /up to (\d+) pages/i);
 
 /**
  * Book layout and typesetting, Pretoria. In person at the Pretoria studio
  * (194 Bancor Avenue, Waterkloof Glen), remote elsewhere. Priced per page from
- * the catalogue (book-layout, minimum 24 pages, cover included). Native working
- * files are not included in the price. Do not copy this entry for another city:
- * each location page has its own copy.
+ * the catalogue (book-layout, cover included), with every price and page limit
+ * read through the catalogue helpers. File wording stays off this page: D2 and
+ * OWNER-DECISIONS row 10 leave the working-file line to the price pages. Do not
+ * copy this entry for another city: each location page has its own copy.
  */
 const page: AreaPage = {
   kind: 'book-layout',
@@ -16,56 +25,56 @@ const page: AreaPage = {
   linkLabel: 'Book layout and typesetting in Pretoria',
   metaTitle: 'Book Layout & Typesetting Pretoria | WL CreationX',
   metaDescription:
-    'Book and e-book layout in Pretoria from R650 per page, cover design included. Interior typesetting for novels, memoirs, textbooks and company books, print-ready and screen PDFs.',
+    `Book and e-book layout in Pretoria at ${rand('book-layout')} (${MIN_PAGES}-page minimum), cover design included. Full interior typesetting with print-ready and screen PDFs.`,
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'Book Layout and Typesetting in Pretoria',
   lead:
-    'WL CreationX lays out books and e-books from the studio at 194 Bancor Avenue in Waterkloof Glen, Pretoria: full interior typesetting, a cover designed to match, and a print-ready PDF plus a screen PDF. You are welcome to bring your manuscript to the studio and talk it through, and we work with authors elsewhere in South Africa by video call.',
+    'WL CreationX lays out books and e-books from the studio at 194 Bancor Avenue in Waterkloof Glen, Pretoria: full interior typesetting, a cover designed to match, and a print-ready PDF plus a screen PDF. You can arrange to bring your manuscript to the studio and talk it through, and authors elsewhere in South Africa can work with us by video call.',
   ctaLabel: 'Get a book layout quote',
   quickFacts: [
-    { label: 'Price', value: 'R650 per page' },
-    { label: 'Minimum', value: '24 pages, cover included' },
+    { label: 'Price', value: rand('book-layout') },
+    { label: 'Minimum', value: `${MIN_PAGES} pages, cover included` },
     { label: 'Studio', value: 'Waterkloof Glen, Pretoria' },
   ],
   introHeading: 'A well-set page is one a reader forgets is designed',
   intro: [
     'Good book layout is mostly invisible. The reader should never think about the margins, the line length or the spacing between paragraphs. They should simply read. When a self-published book looks homemade, it is usually because of the same small things: text that runs too close to the gutter, headings that jump around, pages that start with a single stranded line, and a cover that was made separately from the interior.',
     'We set books properly: a type size and leading that suit the length of the lines, consistent chapter openers, running heads and folios, and careful handling of widows, orphans and awkward word breaks. The cover is designed with the interior, so the two belong together, and the files are set up for the printer from the start.',
-    'The price is per page, so you know what a longer book costs before you commit. The studio is in Pretoria, so authors in Pretoria and Centurion can come in, look at proofs on paper and make decisions across the table. For everyone else we work by video call, email and PDF.',
+    'The price is per page, so you know what a longer book costs before you commit. The studio is in Pretoria, so authors in Pretoria and Centurion can arrange to come in, go through sample pages and proofs with us and make decisions across the table. For everyone else we work by video call, email and PDF.',
   ],
   servicesHeading: 'What we lay out',
   servicesIntro:
-    'Book and publication work from the price list. Prices are the same for every client.',
+    'Book and publication work from the price list.',
   services: [
     {
       title: 'Book and e-book layout',
       priceId: 'book-layout',
       body:
-        'Full interior layout and typesetting, a cover design, and a print-ready PDF plus a screen-optimised PDF. Priced per page with a 24-page minimum. Native working files are not included in the price and can be quoted separately.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+        `Full interior layout and typesetting, a cover design, and a print-ready PDF plus a screen-optimised PDF. Priced per page with a minimum of ${MIN_PAGES} pages.`,
+      href: '',
+      linkLabel: '',
     },
     {
       title: 'Magazines and journals',
       priceId: 'magazine-layout',
       body:
-        'A grid, a style and typography system, image placement and basic clean-up, for newsletters, club magazines and periodicals. Priced per page with a 12-page minimum.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+        `A grid, a style and typography system, image placement and basic clean-up, for newsletters, club magazines and periodicals. Priced per page with a minimum of ${MAGAZINE_MIN} pages.`,
+      href: '',
+      linkLabel: '',
     },
     {
       title: 'Product catalogues',
       priceId: 'catalogue-page',
       body:
-        'For companies publishing a catalogue or price book: consistent product layouts, indexes and page numbering that the printer can run without surprises.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+        `For companies publishing a product catalogue: a product grid layout, product images placed and cleaned up, a cover, and print-ready artwork plus a screen PDF. Priced per page with a minimum of ${CATALOGUE_MIN} pages.`,
+      href: '',
+      linkLabel: '',
     },
     {
       title: 'Lead magnets and short e-books',
       priceId: 'lead-magnet',
       body:
-        'A branded e-book of up to 12 pages for your website or email list, with cover concept, styled callouts and a screen PDF sized for download.',
+        `A branded e-book of up to ${E_BOOK_PAGES} pages for your website or email list, with cover concept, styled callouts and a screen PDF sized for download.`,
       href: '/pricing/content-marketing-pretoria',
       linkLabel: 'Content marketing prices',
     },
@@ -78,9 +87,9 @@ const page: AreaPage = {
       linkLabel: 'Manuscript editing and proofreading',
     },
   ],
-  districtsHeading: 'Authors and publishers we meet in Pretoria',
+  districtsHeading: 'Authors and publishers in Pretoria',
   districtsIntro:
-    'The studio works with authors across the city. These are the kinds of projects we see in each area.',
+    'A thesis needs tables set clearly and a memoir needs photographs handled with care, so each kind of book gets its own layout.',
   districts: [
     {
       name: 'Hatfield and the university area',
@@ -139,17 +148,17 @@ const page: AreaPage = {
     },
     {
       title: 'Proof rounds',
-      body: 'You receive numbered PDF proofs, or printed proofs at the studio if you are in Pretoria. Changes are made from one consolidated list per round, and the quoted price covers the rounds agreed in your quote.',
+      body: 'You receive numbered PDF proofs, and authors in Pretoria can arrange to go through them with us at the studio. Changes are made from one consolidated list per round, and the quoted price covers the rounds agreed in your quote.',
     },
     {
       title: 'Final files',
-      body: 'We deliver a print-ready PDF set up to your printer\'s specification and a screen-optimised PDF for e-readers and email. Native working files are not included in the price and can be quoted separately.',
+      body: 'We deliver a print-ready PDF set up to your printer\'s specification and a screen-optimised PDF for e-readers and email.',
     },
   ],
   faqs: [
     {
       q: 'How much does book layout cost?',
-      a: 'Book and e-book layout is R650 per page with a minimum of 24 pages, and the cover design is included. A longer book costs more because the work grows with the page count. Printing is separate and quoted from a trade printer, since the price depends on quantity, paper and binding.',
+      a: `Book and e-book layout is ${rand('book-layout')} with a minimum of ${MIN_PAGES} pages, and the cover design is included. A longer book costs more because the work grows with the page count. Printing is separate and quoted from a trade printer, since the price depends on quantity, paper and binding.`,
     },
     {
       q: 'Is the cover included?',
@@ -161,7 +170,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can I come to the studio?',
-      a: 'Yes, by appointment. Authors in Pretoria and Centurion can meet us at 194 Bancor Avenue in Waterkloof Glen to look at samples and proofs. For anyone elsewhere in South Africa we work by video call and PDF.',
+      a: 'Yes, by arrangement. Authors in Pretoria and Centurion can meet us at 194 Bancor Avenue in Waterkloof Glen to go through sample pages and proofs. For anyone elsewhere in South Africa we work by video call and PDF.',
     },
     {
       q: 'Do you handle ISBNs and distribution?',
@@ -169,12 +178,13 @@ const page: AreaPage = {
     },
     {
       q: 'What files will I receive?',
-      a: 'A print-ready PDF and a screen-optimised PDF. Native working files are not included in the price and can be quoted separately if you need them.',
+      a: 'A print-ready PDF and a screen-optimised PDF.',
     },
   ],
+  faqHeading: 'Questions about book layout',
   closingHeading: 'Tell us about your book',
   closing:
-    'Send the page count, the trim size you have in mind and a sample of the text. We will confirm a fixed quote, and you are welcome to bring the manuscript to the studio.',
+    'Send the page count, the trim size you have in mind and a sample of the text. We will confirm a fixed quote, and you can arrange to bring the manuscript to the studio.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },
     { href: '/creative-industry-blog-pretoria/how-to-prepare-a-manuscript-for-layout', label: 'How to prepare a manuscript for layout' },

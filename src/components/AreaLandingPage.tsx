@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { BUSINESS, FULL_ADDRESS } from '@/data/business';
-import { findPriceItem, formatPrice } from '@/data/pricing';
+import { findPriceItem, formatPrice, type PriceItem, type PriceUnit } from '@/data/pricing';
+import { pageDates } from '@/data/page-meta';
 import { GoogleRatingBadge } from '@/components/GoogleReviews';
 import {
   AREA_PAGES,
@@ -23,6 +24,12 @@ import {
  */
 
 const SITE = BUSINESS.url;
+
+// Kinds of page that print the catalogue's "two rounds of changes built into the quoted price" under
+// the service cards: design projects (STANDARD_INCLUSIONS in pricing.ts). The web design area pages
+// say it in their own process step, as the web price page and the pillar do, so this line is not
+// printed twice there. Video, editing and app pages make no statement about rounds of changes.
+const DESIGN_PROJECT_KINDS = new Set<AreaPage['kind']>(['graphic-design', 'annual-report', 'company-profile']);
 
 // Page copy may contain [label](/path) links. The schema gets the plain text.
 const MD_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -52,18 +59,46 @@ export function areaMetadata(area: AreaPage): Metadata {
   };
 }
 
+// What each price is "per", in markup. The card says "R650 per page" or "From R8,980", so the Offer
+// says the same: a "from" price is a minimum (minPrice), never a flat price, and a per-unit price
+// names its unit. Only a fixed price is a plain price.
+const UNIT_TEXT: Partial<Record<PriceUnit, string>> = {
+  'per-month': 'month',
+  'per-page': 'page',
+  'per-image': 'image',
+  'per-word': 'word',
+  'per-hour': 'hour',
+  'per-minute': 'minute',
+  'per-unit': 'item',
+};
+
+/** pricing.ts groups digits with a no-break space (en-ZA). Every other page writes R3,230, so this does too. */
+const commaPrice = (p: PriceItem) => formatPrice(p).replace(/[\u00a0\u202f]/g, ',');
+
+function offerFor(p: PriceItem) {
+  const base = { '@type': 'Offer', name: p.name, priceCurrency: 'ZAR', url: `${SITE}${p.url}` };
+  if (p.unit === 'from') {
+    return { ...base, priceSpecification: { '@type': 'PriceSpecification', minPrice: p.amount, priceCurrency: 'ZAR' } };
+  }
+  const unitText = UNIT_TEXT[p.unit];
+  if (unitText) {
+    return {
+      ...base,
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'ZAR', unitText },
+    };
+  }
+  return { ...base, price: p.amount };
+}
+
 function areaJsonLd(area: AreaPage) {
   const url = `${SITE}/${area.slug}`;
+  // The days come from the page registry (src/data/page-meta.ts), the same place the sitemap reads.
+  // `published` is optional there, and an undefined value is dropped when the node is written.
+  const dates = pageDates(`/${area.slug}`);
   const offers = area.services
     .map((s) => (s.priceId ? findPriceItem(s.priceId) : undefined))
     .filter((p): p is NonNullable<typeof p> => Boolean(p && p.amount !== null))
-    .map((p) => ({
-      '@type': 'Offer',
-      name: p.name,
-      price: p.amount,
-      priceCurrency: 'ZAR',
-      url: `${SITE}${p.url}`,
-    }));
+    .map(offerFor);
 
   return [
     {
@@ -76,6 +111,7 @@ function areaJsonLd(area: AreaPage) {
       inLanguage: 'en-ZA',
       isPartOf: { '@id': `${SITE}/#website` },
       about: { '@id': `${url}#service` },
+      ...(dates ? { datePublished: dates.published, dateModified: dates.updated } : {}),
     },
     {
       '@context': 'https://schema.org',
@@ -157,6 +193,8 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
   // The graphic design page and the web design page for the same city, if any.
   const graphicSibling = [...IN_PERSON_AREAS, ...REMOTE_AREAS].find((a) => a.placeName === area.placeName);
   const webSibling = WEB_DESIGN_AREAS.find((a) => a.placeName === area.placeName);
+  // A page sits under "Areas we cover in person" only when the studio really works there in person (rule 4), and under the
+  // remote heading otherwise. The web design page for the same city goes in whichever list its own coverage says, never both.
   const publishing = AREA_PAGES.filter((a) => a.kind === 'book-layout' || a.kind === 'editing');
   const videoEditing = AREA_PAGES.filter((a) => a.kind === 'video-editing');
   const designServices = AREA_PAGES.filter((a) => a.kind === 'design-service');
@@ -205,7 +243,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             links: [
               { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices in Pretoria' },
               { href: '/branding-solutions-pretoria', label: 'Brand identity packages' },
-              { href: '/pricing/website-design-pretoria', label: 'Website design in Pretoria' },
+              { href: '/web-design-pretoria', label: 'Web design in Pretoria' },
               { href: '/service-areas-pretoria', label: 'All service areas' },
             ],
           },
@@ -215,7 +253,8 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           {
             heading: 'Web design in other cities',
             links: [
-              { href: '/pricing/website-design-pretoria', label: 'Website design in Pretoria' },
+              { href: '/web-design-pretoria', label: 'Web design in Pretoria' },
+              { href: '/pricing/website-design-pretoria', label: 'Website design prices' },
               ...WEB_DESIGN_AREAS.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
               ...(graphicSibling ? [{ href: `/${graphicSibling.slug}`, label: graphicSibling.linkLabel }] : []),
               { href: '/service-areas-pretoria', label: 'All service areas' },
@@ -239,7 +278,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             links: [
               { href: '/', label: 'Graphic design company in Pretoria' },
               ...IN_PERSON_AREAS.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
-              ...(webSibling ? [{ href: `/${webSibling.slug}`, label: webSibling.linkLabel }] : []),
+              ...(webSibling?.coverage === 'in-person' ? [{ href: `/${webSibling.slug}`, label: webSibling.linkLabel }] : []),
             ],
           },
           {
@@ -247,7 +286,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             links: [
               ...REMOTE_AREAS.filter(notThis).map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
               ...(sibling ? [{ href: `/${sibling.slug}`, label: sibling.linkLabel }] : []),
-              ...(webSibling ? [{ href: `/${webSibling.slug}`, label: webSibling.linkLabel }] : []),
+              ...(webSibling && webSibling.coverage !== 'in-person' ? [{ href: `/${webSibling.slug}`, label: webSibling.linkLabel }] : []),
               { href: '/service-areas-pretoria', label: 'All service areas' },
             ],
           },
@@ -256,7 +295,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
     area.kind === 'design-service'
       ? [
           { href: '/creative-industry-blog-pretoria/how-to-brief-a-graphic-designer', label: 'How to brief a graphic designer' },
-          { href: '/creative-industry-blog-pretoria/graphic-design-services-south-africa-what-they-include', label: 'Graphic design services and what they cost' },
+          { href: '/creative-industry-blog-pretoria/graphic-design-services-south-africa-what-they-include', label: 'Graphic design services: what you can buy' },
         ]
       : area.kind === 'video-editing'
       ? [
@@ -287,7 +326,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
           { href: '/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026', label: 'What graphic design costs in 2027' },
           {
             href: '/creative-industry-blog-pretoria/how-to-choose-graphic-design-company-pretoria',
-            label: 'How to choose a design company: 9 checks',
+            label: 'How to choose a graphic design company',
           },
         ];
 
@@ -362,21 +401,27 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
                   <h3 className="font-syne text-xl font-bold mb-2">{s.title}</h3>
                   {price && (
                     <p className="text-[#FFD700] font-semibold mb-3">
-                      {formatPrice(price)}
+                      {commaPrice(price)}
                       <span className="text-neutral-400 font-normal"> · {price.name}</span>
                     </p>
                   )}
                   <p className="text-neutral-300 leading-relaxed flex-1"><Inline text={s.body} /></p>
-                  <Link href={s.href} className={`${linkCls} mt-4 text-sm font-medium`}>
-                    {s.linkLabel}
-                  </Link>
+                  {s.href && (
+                    <Link href={s.href} className={`${linkCls} mt-4 text-sm font-medium`}>
+                      {s.linkLabel}
+                    </Link>
+                  )}
                 </article>
               );
             })}
           </div>
           <p className="mt-8 text-sm text-neutral-400">
-            Prices are our published rates in rand. Every design job includes two revision rounds and
-            final files you own. The full list is on our{' '}
+            Prices are our published rates in rand.
+            {/* The rounds of changes are in the catalogue's standard terms for design projects, so
+                they are stated only on those pages. Never add an ownership or file promise here:
+                this line renders on every area page. */}
+            {DESIGN_PROJECT_KINDS.has(area.kind) ? ' Two rounds of changes are built into the quoted price.' : ''}
+            {' '}The full list is on our{' '}
             <Link href="/pricing" className={linkCls}>pricing page</Link>.
           </p>
         </div>
@@ -472,7 +517,7 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
       <section className="bg-zinc-950 border-y border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <h2 className="font-syne text-3xl md:text-4xl font-bold mb-8">
-            Questions from {area.placeName} businesses
+            {area.faqHeading ?? 'Frequently asked questions'}
           </h2>
           <div className="space-y-6">
             {area.faqs.map((f) => (

@@ -14,7 +14,7 @@ const page: AreaPage = {
   linkLabel: 'Annual report design in Bloemfontein',
   metaTitle: 'Annual Report Design Bloemfontein | WL CreationX',
   metaDescription:
-    'Annual report design for Bloemfontein and Free State municipalities, agricultural businesses, education institutions and professional firms, run remotely from Pretoria.',
+    'Annual reports for Bloemfontein and Free State municipalities, agribusinesses, universities and firms, laid out to prescribed structures and run remotely.',
   eyebrow: 'Bloemfontein & Free State · remote from Pretoria',
   h1: 'Annual Report Design in Bloemfontein',
   lead:
@@ -22,24 +22,24 @@ const page: AreaPage = {
   ctaLabel: 'Get a Bloemfontein report quote',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Operating since', value: '2013' },
+    { label: 'Reviews', value: 'Call and marked-up PDF' },
+    { label: 'Founded', value: '2013' },
   ],
   introHeading: 'Reports for a province built on farming, government and learning',
   intro: [
     'Bloemfontein’s reporting market looks different from Gauteng’s. Much of it is public: provincial departments, the Mangaung metro and the bodies connected to the legal and administrative functions the city hosts. Alongside those sit agricultural cooperatives and grain and livestock businesses, universities and colleges, and healthcare and professional firms serving the province.',
     'Public-sector reports usually follow a prescribed structure, so design has to work inside it: clear section openers, consistent performance tables and a readable summary at the front for people who will never reach page 150. Agricultural and private organisations have more freedom, and often benefit from explaining their season, their members and their land before presenting the numbers.',
-    'Work is run from our studio in Pretoria, about four hours away by road. Briefings and reviews happen by video call and email, proofs travel as marked-up PDFs, and finished copies are printed here and couriered or supplied as press files to a Free State printer.',
+    'The studio is in Pretoria, a long drive down the N1, and nothing in a report project needs us in the room. Calls and email cover briefings and reviews, and proofs travel as marked-up PDFs. Printing is bought in from trade printers: copies can be produced in Gauteng and couriered, or press files can go to a printer in the Free State.',
   ],
   servicesHeading: 'Reporting services for Bloemfontein organisations',
   servicesIntro:
-    'The services below are the ones Free State clients ask for most often, from the core report to the material that sits beside it.',
+    'The core report comes first, followed by the material that sits beside it.',
   services: [
     {
       title: 'Annual reports with full financials',
       priceId: 'annual-report-large',
       body:
-        'For municipalities, entities and companies that publish full financial statements with governance and performance sections. Priced by page band, with the statements set from your finance team’s working files.',
+        'A municipality, a provincial entity or a private company that publishes full financial statements next to governance and performance sections. The price follows the page band, and the statements are set from the files your finance team works in.',
       href: '/pricing/annual-report-design-and-print-pretoria',
       linkLabel: 'Annual report design and print',
     },
@@ -47,7 +47,7 @@ const page: AreaPage = {
       title: 'Integrated reports',
       priceId: 'integrated-report',
       body:
-        'For larger groups and entities reporting on strategy, material matters and risk together with their financials. Scoped on a call, because the volume of content decides the work.',
+        'Larger groups and entities that report on strategy, material matters and risk alongside the financials. We scope these on a call first, because how much content there is decides the work.',
       href: '/pricing/annual-report-design-and-print-pretoria',
       linkLabel: 'Integrated report scope',
     },
@@ -72,7 +72,7 @@ const page: AreaPage = {
       priceId: 'company-profile',
       body:
         'A structured profile for organisations that do not publish a full annual report but need to present themselves to funders, tender panels and partners.',
-      href: '/pricing/marketing-materials-pretoria',
+      href: '/company-profile-design-pretoria',
       linkLabel: 'Company profile design',
     },
     {
@@ -86,7 +86,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Where Bloemfontein’s reports come from',
   districtsIntro:
-    'All served remotely. Each note describes the kinds of organisation found in that part of the city and what their reports usually need.',
+    'The work is remote whichever part of the city you report from. The notes show who is based where and what their reports usually need.',
   districts: [
     {
       name: 'The city centre and government precinct',
@@ -114,7 +114,7 @@ const page: AreaPage = {
     {
       name: 'Municipalities and provincial entities',
       body:
-        'Keep the prescribed structure, but give residents and councillors a short plain-language overview up front. Use the same colour and symbol for achieved, partly achieved and not achieved throughout, and consider a Sesotho or Afrikaans summary where your communities need it.',
+        'The prescribed structure stays, but residents and councillors still need a short plain-language overview at the front. Use one colour and symbol for achieved, partly achieved and not achieved from start to finish, and think about a Sesotho or Afrikaans summary where your communities would use one.',
     },
     {
       name: 'Grain, livestock and agri-businesses',
@@ -129,33 +129,33 @@ const page: AreaPage = {
     {
       name: 'Professional and healthcare firms',
       body:
-        'Readers want proof of competence and stability. Lead with who you serve and your track record, keep numbers in the same layout from year to year, and keep any patient or client information out of the document unless it is properly anonymised.',
+        'Readers want proof of competence and stability. Lead with who you serve and your track record, keep numbers in the same layout from year to year, and check with your own adviser before any patient or client information goes into the document.',
     },
   ],
   localWork: [],
-  processHeading: 'The production timeline for a Bloemfontein report',
+  processHeading: 'How a Bloemfontein report comes together',
   process: [
     {
-      title: 'Briefing by video call',
-      body: 'We agree who the report is for, what it must contain and who approves it, then build a page plan with owners and dates.',
+      title: 'Brief and page plan',
+      body: 'A video call settles who the report is for, what it must contain and who approves it. We then draw up a page plan with an owner and a date for every section.',
     },
     {
-      title: 'Design system and sample pages',
-      body: 'A cover, a section opener, a narrative page, a data page and a financial statement page, sent as a PDF and reviewed together. They set the rules for the rest of the report.',
+      title: 'Sample pages',
+      body: 'A cover, a section opener, a narrative page, a data page and a financial statement page go to you as a PDF and are reviewed together. They set the rules for the rest of the report.',
     },
     {
       title: 'Typesetting and correction rounds',
-      body: 'Content is laid out from your approved Word and Excel files. Corrections come back as comments on numbered PDF proofs, and final audited figures replace drafts in one tracked update.',
+      body: 'Sections are laid out as approved text arrives, and the financial statements are set from the final files your finance team and auditors supply. Corrections come back as comments on numbered PDF proofs, and the audited figures replace the drafts in one tracked update.',
     },
     {
       title: 'Print and delivery',
-      body: 'We print in Pretoria and courier the copies to Bloemfontein, or send press-ready files to a Free State printer, with accessible digital versions delivered at the same time.',
+      body: 'Printing is bought in from trade printers and quoted separately. Copies are couriered to Bloemfontein, or press-ready files go to a Free State printer. The screen PDF, any accessible PDF and the online edition are prepared alongside the print files.',
     },
   ],
   faqs: [
     {
       q: 'Do you have an office in Bloemfontein?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. You deal directly with the designers here by video call, phone and email. If a site visit is needed, it can be arranged by agreement and is quoted separately.',
+      a: 'No. WL CreationX works from one place, the Pretoria studio at 194 Bancor Ave. Nobody is stationed in Bloemfontein, so briefings, proofs and questions go through video calls, phone and email. A site visit is possible by arrangement, with the travel costed and agreed with you first.',
     },
     {
       q: 'Can you work to a prescribed municipal or provincial report structure?',
@@ -163,18 +163,18 @@ const page: AreaPage = {
     },
     {
       q: 'Can you set our financial statements from the auditors’ files?',
-      a: 'Yes. Send Word and Excel versions wherever possible, since they can be imported and styled without retyping. If only a PDF exists we can still work from it, but it takes longer and every figure needs extra checking.',
+      a: 'Yes. Send the files your finance team and auditors work in, since they can be imported and styled without retyping. If only a PDF exists we can still work from it, but every figure then needs extra checking.',
     },
     {
-      q: 'How much time should we allow?',
-      a: 'Count backwards from the date your report must be tabled or published, and allow time for approvals, which usually take longer than layout. A mid-length report is a matter of weeks, not days.',
+      q: 'How do we plan around the tabling date?',
+      a: 'Count backwards from the date your report must be tabled or published, and leave room for approvals, which usually take longer than layout. Give us that date at the start and we will say honestly whether it is realistic.',
     },
     {
       q: 'Can the report be made accessible for assistive technology?',
-      a: 'Yes. We produce tagged PDFs with proper headings, reading order and alternative text. Plan for it at the start, not after print approval.',
+      a: 'Yes. A tagged PDF, with headings, reading order and alternative text, is scoped into the quote as an addition. Decide on it when the project starts, not after print approval.',
     },
   ],
-  closingHeading: 'Tell us about your report',
+  closingHeading: 'Send your year-end and your tabling date',
   closing:
     'Send your year-end, your tabling or publication date, and a copy of any previous report. We will set up a video call, propose a plan and send a fixed quote.',
 };

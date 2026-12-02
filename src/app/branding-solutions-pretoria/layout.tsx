@@ -1,18 +1,31 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { findPriceItem } from '@/data/pricing';
 
 export const viewport = sharedViewport;
 
+// The title and the description carry the lowest package price, read from the catalogue
+// (brand-standard-essentials) so it cannot drift. Throws on a missing id, so a title can never
+// print "undefined". The description names what the six packages hold, as the page does, and is
+// 159 characters.
+const entry = findPriceItem('brand-standard-essentials');
+if (!entry || entry.amount === null) {
+  throw new Error('branding-solutions-pretoria layout: price item "brand-standard-essentials" is missing from pricing.ts');
+}
+const FROM = `R${entry.amount.toLocaleString('en-US')}`;
+const TITLE = `Branding Agency Pretoria | From ${FROM}`;
+const DESCRIPTION = `Brand identity design in Pretoria: six fixed-price packages from ${FROM} with logo, colour palette, typography guide, patterns, letterhead and email signatures.`;
+
 export const metadata: Metadata = {
-  title: 'Branding Agency Pretoria | Brand Identity',
-  description: 'Brand identity design in Pretoria from WL CreationX. Logo design, corporate identity packs and brand guidelines that give your business a consistent look.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/branding-solutions-pretoria',
   },
   openGraph: {
-    title: 'Branding Agency Pretoria | Brand Identity',
-    description: 'Brand identity design in Pretoria from WL CreationX. Logo design, corporate identity packs and brand guidelines that give your business a consistent look.',
+    title: TITLE,
+    description: DESCRIPTION,
     url: 'https://wlcreationx.co.za/branding-solutions-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

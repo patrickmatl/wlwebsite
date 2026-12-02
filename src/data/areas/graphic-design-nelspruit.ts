@@ -7,7 +7,7 @@ const page: AreaPage = {
   province: 'Mpumalanga',
   placeName: 'Mbombela (Nelspruit)',
   linkLabel: 'Graphic design for Nelspruit & Mbombela',
-  metaTitle: 'Graphic Design Nelspruit | WL CreationX',
+  metaTitle: 'Graphic Design Nelspruit & Mbombela | WL CreationX',
   metaDescription:
     'Lodge websites, tourism brochures, citrus and macadamia packaging and logos for Mbombela (Nelspruit) businesses, designed in Pretoria and delivered remotely.',
   eyebrow: 'Mbombela · Lowveld work, designed in Pretoria',
@@ -18,31 +18,31 @@ const page: AreaPage = {
   quickFacts: [
     { label: 'Studio', value: 'Pretoria, no Lowveld office' },
     { label: 'Proofs', value: 'Marked-up PDFs' },
-    { label: 'Open', value: 'Mon–Fri 8–5, Sat 8–3' },
+    { label: 'Hours', value: 'Mon–Fri 8–5, Sat 8–3' },
   ],
   introHeading: 'Selling the Lowveld to people who are not there yet',
   intro: [
-    'Mbombela, still called Nelspruit by most people who search for it, is the capital of Mpumalanga and the commercial centre of the Lowveld. The economy around it leans on two things that both travel a long way: fruit and nuts grown on the surrounding farms and shipped to distant buyers, and visitors who fly into Kruger Mpumalanga International Airport or drive in on the N4 on their way to the Kruger National Park.',
+    'Mbombela, still widely called Nelspruit, is the capital of Mpumalanga and the commercial centre of the Lowveld. The economy around it leans on two things that both travel a long way: fruit and nuts grown on the surrounding farms and shipped to distant buyers, and visitors who fly into Kruger Mpumalanga International Airport or drive in on the N4 on their way to the Kruger National Park.',
     'Both depend on design that has to persuade someone far away. A tour operator in Europe decides whether to list your lodge from a rate sheet and a website. A buyer in another country judges a packhouse partly by the carton it ships in. A family in Gauteng books a weekend from photographs on a phone. None of them has walked into your reception or your orchard.',
     'That is why remote design works well here. We never pretend to be local: our only studio is in Pretoria. You send us photographs, rate sheets, dielines and old material, we send concepts and proofs back as PDFs, and finished files go to your printer, your packaging supplier or straight onto your website.',
   ],
-  servicesHeading: 'What Lowveld businesses ask us to design',
+  servicesHeading: 'What we can design for Lowveld businesses',
   servicesIntro:
-    'Weighted toward tourism and agriculture, the two sectors that send us most Mbombela enquiries. Each card links to the service detail and published price.',
+    'Weighted toward tourism and agriculture, the two sectors the Lowveld economy leans on. Each card links to the service detail and published price.',
   services: [
     {
       title: 'Websites for lodges and guesthouses',
       priceId: 'website-6',
       body:
-        'Six pages covers rooms, activities, rates, getting here, a gallery and contact. We make the route to your booking system or enquiry form obvious on every page, and keep photographs compressed so the site loads on a guest’s phone in the bush.',
+        'Six pages covers rooms, activities, rates, getting here, a gallery and contact. The route to your booking system or enquiry form is obvious on every page. The package includes responsive design, SEO setup and analytics, and content management.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Six-page website package',
     },
     {
-      title: 'Tourism brochures and rate sheets',
+      title: 'Tourism brochures',
       priceId: 'brochure',
       body:
-        'A folded brochure for reception desks, tourism offices and travel shows, with a matching rate sheet layout you can update yourself each season. Designed to print locally or be sent as a PDF to agents.',
+        'A folded brochure for reception desks, tourism offices and travel shows. Print-ready files can go to a local printer or be sent as a PDF to agents.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Brochure and print design pricing',
     },
@@ -58,15 +58,15 @@ const page: AreaPage = {
       title: 'Logo design',
       priceId: 'logo-4',
       body:
-        'Four original concepts for a new lodge, farm brand, adventure operator or Mbombela business, presented on a video call with the reasoning behind each. You own the final vector files outright.',
+        'Four original concepts for a new lodge, farm brand, adventure operator or Mbombela business, presented on a video call with the reasoning behind each.',
       href: '/logo-design-pretoria',
       linkLabel: 'Logo design detail and pricing',
     },
     {
-      title: 'Monthly social media',
+      title: 'Monthly social media design',
       priceId: 'social-essential',
       body:
-        'Regular posts built from your own photographs of sightings, rooms, food and activities, designed in your brand style. Guests often check a lodge’s recent posts to see whether it is still well run.',
+        'A monthly template set plus profile and story artwork, designed in your brand style for your own photographs of sightings, rooms, food and activities.',
       href: '/pricing/social-media-pretoria',
       linkLabel: 'Social media packages',
     },
@@ -81,7 +81,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Around Mbombela',
   districtsIntro:
-    'The City of Mbombela reaches well beyond the old Nelspruit town. These are the areas our Lowveld enquiries come from, all handled remotely.',
+    'The City of Mbombela reaches well beyond the old Nelspruit town. These are the areas this page covers, all handled remotely.',
   districts: [
     {
       name: 'Nelspruit CBD',
@@ -118,12 +118,12 @@ const page: AreaPage = {
     {
       name: 'Lodges and guesthouses',
       body:
-        'Your photographs do most of the selling, so invest in good ones before you invest in a new logo. Put rates, what is included and how to get to you within one tap of the home page. Guests who cannot find the price usually book somewhere else. Keep the same name, logo and description on your website, booking platforms and Google listing, so a guest comparing options is sure they are looking at one place.',
+        'Your photographs do most of the selling, so invest in good ones before you invest in a new logo. Put rates, what is included and how to get to you within one tap of the home page. Guests who cannot find the price may book somewhere else. Keep the same name, logo and description on your website, booking platforms and Google listing, so a guest comparing options is sure they are looking at one place.',
     },
     {
       name: 'Tour and activity operators',
       body:
-        'Agents and hotel concierges recommend operators whose material is easy to pass on. A one-page PDF per tour, with times, inclusions and pick-up points, gets shared far more than a long brochure.',
+        'Agents and hotel concierges recommend operators whose material is easy to pass on. A one-page PDF per tour, with times, inclusions and pick-up points, is easier to share than a long brochure.',
     },
     {
       name: 'Timber and forestry contractors',
@@ -144,11 +144,11 @@ const page: AreaPage = {
     },
     {
       title: 'Concepts to annotate',
-      body: 'Concepts and drafts come as PDFs you can mark up. Two revision rounds are included in every design job.',
+      body: 'Concepts and drafts come as PDFs you can mark up. Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Files to your suppliers',
-      body: 'We send final artwork to your Lowveld printer, signmaker or packaging supplier, or have print produced in Pretoria and couriered to you. Websites go live online.',
+      body: 'We send final artwork to your Lowveld printer, signmaker or packaging supplier, or arrange printing through a trade printer in Gauteng and have it couriered to you. Websites go live online.',
     },
   ],
   faqs: [
@@ -158,7 +158,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you photograph our lodge?',
-      a: 'Only by arrangement. Travel to the Lowveld has a cost, which we quote and agree with you first. Many lodges use a Lowveld photographer, and we design with those images.',
+      a: 'Only by arrangement. Travel to the Lowveld has a cost, which we quote and agree with you first. A Lowveld photographer can shoot the lodge, and we design with those images.',
     },
     {
       q: 'Can you design carton artwork for our packhouse?',
@@ -166,15 +166,15 @@ const page: AreaPage = {
     },
     {
       q: 'Will our website work with the booking system we already use?',
-      a: 'Usually, yes. Most booking systems provide a link or widget, and we place it so guests can reach it from any page. Tell us which system you use when we quote.',
+      a: 'Usually, yes. Most booking systems provide a link, and we add it so guests can reach it from any page. Tell us which system you use when we quote.',
     },
     {
-      q: 'Rates change every season. Can we update the rate sheet ourselves?',
-      a: 'Yes, if you prefer. We can set the rate sheet up as an editable template with the design locked, so you only change the figures and dates. Or send us the new rates and we will update the artwork and return a fresh PDF.',
+      q: 'Rates change every season. How do we update the brochure?',
+      a: 'Send us the new rates and we will quote the update, then return a fresh PDF.',
     },
     {
       q: 'Do we have to print in Pretoria?',
-      a: 'No. We can supply print-ready files to a printer near you, or produce the job in Pretoria and courier it to Mbombela, whichever works out better.',
+      a: 'No. We can supply print-ready files to a printer near you, or arrange printing through a trade printer in Gauteng and courier it to Mbombela, whichever works out better. Printing is quoted separately.',
     },
   ],
   closingHeading: 'Tell us about your Lowveld business',

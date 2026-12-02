@@ -1,8 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 export const viewport = sharedViewport;
+
+// The hub's own title and description. The two amounts come from the catalogue
+// (pricing.ts), never typed, so this snippet cannot drift from the price pages.
+const HUB_TITLE = 'Pretoria Design, Web & Video Prices (2027)';
+const HUB_DESCRIPTION = `Published prices for logos, branding, websites, packaging, video, photography and SEO from a Pretoria studio. Two-concept logo ${rand('logo-2')}, website ${randInline('website')}.`;
 
 export const metadata: Metadata = {
   // NOTE: this must stay a {default, template} object. A plain-string title
@@ -10,18 +16,16 @@ export const metadata: Metadata = {
   // (Next.js applies only the CLOSEST parent's template), which stripped the
   // "| WL CreationX" brand from 27 pricing titles in the SERPs.
   title: {
-    default: 'Pricing & Packages',
+    default: HUB_TITLE,
     template: '%s | WL CreationX',
   },
-  description:
-    'Transparent pricing for graphic design, web design, marketing and creative services from WL CreationX in Pretoria. Compare packages, rates and add-ons.',
+  description: HUB_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing',
   },
   openGraph: {
-    title: 'Pricing & Packages | WL CreationX',
-    description:
-      'Transparent pricing for graphic design, web design, marketing and creative services from WL CreationX in Pretoria. Compare packages, rates and add-ons.',
+    title: `${HUB_TITLE} | WL CreationX`,
+    description: HUB_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing',
     siteName: 'WL CreationX',
     locale: 'en_ZA',
@@ -46,8 +50,9 @@ export default function PricingLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // pt-8: the navigation bar is fixed and ends 78px down, and headings that start at 80px touched it.
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-black pt-8">
       {children}
     </div>
   );

@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Annual Report Design & Print Pretoria',
-  description: 'Annual report design and print in Pretoria: R18 500 for up to 24 pages, R32 000 for 25–48 pages. Financials typeset, infographics and print managed.',
+  description: DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/annual-report-design-and-print-pretoria' },
   openGraph: {
     title: 'Annual Report Design & Print Pretoria',
-    description: 'Annual report design and print in Pretoria: R18 500 for up to 24 pages, R32 000 for 25–48 pages. Financials typeset, infographics and print managed.',
+    description: DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/annual-report-design-and-print-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

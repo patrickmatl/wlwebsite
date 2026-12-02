@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Email Marketing Pricing Pretoria',
-  description: 'Email marketing packages for Pretoria businesses from R2,850/month. Campaign design, automation flows, list management, A/B testing and clear analytics.',
+  description: META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/email-marketing-pretoria' },
   openGraph: {
     title: 'Email Marketing Pricing Pretoria',
-    description: 'Email marketing packages for Pretoria businesses from R2,850/month. Campaign design, automation flows, list management, A/B testing and clear analytics.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/email-marketing-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

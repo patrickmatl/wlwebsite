@@ -1,13 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { PAGE_DESCRIPTION, PAGE_TITLE } from './content';
 
+// The title and description carry catalogue prices, so they are built in
+// content.ts from pricing.ts rather than typed here.
 export const metadata: Metadata = {
-  title: 'SEO Services & Pricing Pretoria',
-  description: 'SEO packages in Pretoria from R4,850 per month. Keyword research, on-page and technical SEO, local SEO, link building and monthly performance reporting.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/seo-pretoria' },
   openGraph: {
-    title: 'SEO Services & Pricing Pretoria',
-    description: 'SEO packages in Pretoria from R4,850 per month. Keyword research, on-page and technical SEO, local SEO, link building and monthly performance reporting.',
+    title: `${PAGE_TITLE} | WL CreationX`,
+    description: PAGE_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/seo-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

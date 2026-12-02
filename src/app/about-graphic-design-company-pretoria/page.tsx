@@ -1,20 +1,27 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { BUSINESS } from '@/data/business';
+import { BUSINESS, FULL_ADDRESS, OPENING_HOURS_TEXT } from '@/data/business';
+import { REVISIONS_SENTENCE } from '@/data/faqs/catalogue';
+import { STANDARD_INCLUSIONS } from '@/data/pricing';
+import { pageDates } from '@/data/page-meta';
+import VisitStudio from '@/components/VisitStudio';
+
+const PAGE_URL = `${BUSINESS.url}/about-graphic-design-company-pretoria`;
+const TITLE = `About WL CreationX | Design Studio in Pretoria Since ${BUSINESS.foundedYear}`;
+// 2013 is the founding year. The registration year, 2016, appears in the page
+// body only and never in a "founded" field or in the description.
+const DESCRIPTION = `WL CreationX: design, web, video, photography and marketing from Waterkloof Glen, Pretoria, since ${BUSINESS.foundedYear}. In person in Pretoria, remote across South Africa.`;
 
 export const metadata: Metadata = {
-  title: 'About Our Graphic Design Studio in Pretoria',
-  description:
-    'The WL CreationX story: a Pretoria graphic design studio founded in 2013 and registered in 2016, offering design, web, video and photography nationwide.',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
-    canonical: 'https://wlcreationx.co.za/about-graphic-design-company-pretoria',
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'About Our Graphic Design Studio in Pretoria',
-    description:
-      'The WL CreationX story: a Pretoria graphic design studio founded in 2013 and registered in 2016, offering design, web, video and photography nationwide.',
-    url: 'https://wlcreationx.co.za/about-graphic-design-company-pretoria',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
     siteName: 'WL CreationX',
     locale: 'en_ZA',
     type: 'website',
@@ -22,119 +29,131 @@ export const metadata: Metadata = {
   },
 };
 
+// The days come from the page registry (src/data/page-meta.ts), the same place the sitemap reads. The
+// registry has no `published` day for this page (git cannot date it), so the node states dateModified alone.
+const dates = pageDates('/about-graphic-design-company-pretoria');
+
 const aboutPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'About WL CreationX',
-  url: 'https://wlcreationx.co.za/about-graphic-design-company-pretoria',
-  mainEntity: { '@id': 'https://wlcreationx.co.za/#business' },
+  url: PAGE_URL,
+  ...(dates?.published ? { datePublished: dates.published } : {}),
+  ...(dates ? { dateModified: dates.updated } : {}),
+  mainEntity: { '@id': `${BUSINESS.url}/#business` },
 };
 
+// Underlined at rest: gold text next to light grey text is too close in tone for
+// colour alone to mark a link.
+const LINK = 'text-[#FFD700] underline underline-offset-4 hover:text-[#FFE55C]';
+
+/*
+  The standard inclusions are the studio's own published wording, read from the
+  price list. The line about owning the artwork and about native working files
+  is left out here: owner decision D2 allows it verbatim on price and service
+  pages only, and this is neither.
+
+  OWNERSHIP finds that line by what it says (who owns what, and the working
+  files), not by a single word, so an unrelated new inclusion is never dropped
+  by accident. The check below throws if the catalogue is ever reworded so that
+  OWNERSHIP no longer finds exactly one line, which keeps the ownership wording
+  from showing up here without anyone seeing it. If it throws, read the new
+  wording and update OWNERSHIP. Build this route after any edit to
+  STANDARD_INCLUSIONS.
+*/
+const OWNERSHIP = /\byou own\b|\bnative working files\b/i;
+const DESIGN_STANDARDS = STANDARD_INCLUSIONS.filter((line) => !OWNERSHIP.test(line)).map(
+  // The catalogue joins one line with a dash. A colon keeps the sentence and the page free of dashes.
+  (line) => line.replace(/\s+—\s+/g, ': '),
+);
+if (DESIGN_STANDARDS.length !== STANDARD_INCLUSIONS.length - 1) {
+  throw new Error(
+    'about-graphic-design-company-pretoria: expected OWNERSHIP to leave exactly one line of STANDARD_INCLUSIONS out. Read the new wording in pricing.ts and update OWNERSHIP in page.tsx.',
+  );
+}
+
+/*
+  There is no milestones timeline. The only milestones the repo can back are 2013
+  (founded) and 2016 (registered), and "Who We Are" already says both, so a timeline
+  only repeated it. The earlier 2018 "Digital Expansion", 2020 "Remote Evolution" and
+  2023 entries had no source. Add a timeline back only with real, dated milestones
+  from the owner (owner decisions row 28).
+*/
+
+const processSteps = [
+  {
+    step: '01',
+    title: 'The Brief',
+    description:
+      'We start with a conversation about your business, your audience and what the project must achieve. It happens at the studio in Waterkloof Glen by arrangement, or over a call.',
+  },
+  {
+    step: '02',
+    title: 'Written Quote',
+    description:
+      'You receive a written quote with a fixed price and a defined scope before any work begins. A 50% deposit books the job into our schedule.',
+  },
+  {
+    step: '03',
+    title: 'Concepts',
+    description:
+      'We present the first concepts, drafts or cuts for you to review. For a logo, the package you pick sets how many concepts you see first.',
+  },
+  {
+    step: '04',
+    title: 'Changes',
+    description: `You send your feedback and we refine the chosen concept. ${REVISIONS_SENTENCE}`,
+  },
+  {
+    step: '05',
+    title: 'Handover',
+    description: 'We hand over the final files. The balance of the quoted price is due on handover.',
+  },
+];
+
+const expertise = [
+  {
+    title: 'Graphic Design',
+    description: 'Logos, print and marketing material designed at the Pretoria studio, with published prices.',
+    href: '/pricing/graphic-design-pretoria',
+  },
+  {
+    title: 'Branding',
+    description: 'Brand identity packages that bring the logo, colours, fonts and stationery together.',
+    href: '/branding-solutions-pretoria',
+  },
+  {
+    title: 'Web Design',
+    description: 'Custom websites for businesses, with published prices by page count.',
+    href: '/web-design-pretoria',
+  },
+  {
+    title: 'Videography',
+    description: 'Corporate video, event coverage and brand films, filmed in Pretoria and Centurion. Footage you already have can be edited and graded remotely.',
+    href: '/videography-services-pretoria',
+  },
+  {
+    title: 'Photography',
+    description: 'Product, corporate team and event photography for businesses in Pretoria and Centurion.',
+    href: '/photography-services-pretoria',
+  },
+  {
+    title: 'Digital Marketing',
+    description: 'SEO, Google Ads, email marketing and social media design, with published monthly prices.',
+    href: '/digital-marketing-services-pretoria',
+  },
+];
+
+const facts = [
+  { label: 'In business since', value: String(BUSINESS.foundedYear) },
+  { label: 'Studio', value: FULL_ADDRESS },
+  { label: 'Hours', value: `${OPENING_HOURS_TEXT}, Sunday closed` },
+  { label: 'Studio visits', value: 'By arrangement' },
+  { label: 'Phone', value: BUSINESS.phoneDisplay, href: `tel:${BUSINESS.phoneE164}` },
+  { label: 'Email', value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
+];
+
 export default function AboutPage() {
-  const milestones = [
-    {
-      year: '2013',
-      title: 'The Beginning',
-      description: 'Started as a passionate creative venture, offering design solutions to local businesses.'
-    },
-    {
-      year: '2016',
-      title: 'Official Registration',
-      description: 'Formally registered as WL CreationX, marking our commitment to professional excellence.'
-    },
-    {
-      year: '2018',
-      title: 'Digital Expansion',
-      description: 'Expanded our services to include comprehensive digital solutions and web development.'
-    },
-    {
-      year: '2020',
-      title: 'Remote Evolution',
-      description: 'Adapted to serve clients nationwide through innovative remote collaboration.'
-    },
-    {
-      year: '2023',
-      title: 'Creative Innovation',
-      description: 'Marked ten years since the studio began — a 2013-to-2023 milestone on the way to today.'
-    },
-    {
-      year: '2026',
-      title: 'Today',
-      description: 'Operating as a full-service studio from Pretoria — graphic design, web design, video production and photography under one roof, meeting clients in person in Pretoria and working with the rest of South Africa remotely.'
-    }
-  ];
-
-  const processSteps = [
-    {
-      step: '01',
-      title: 'Consultation',
-      description: 'We start with a conversation — in person in Pretoria, or over a call — to understand your business, your audience and what the project needs to achieve.'
-    },
-    {
-      step: '02',
-      title: 'Fixed Quote',
-      description: 'You receive a written quote with a fixed price and clear scope before any work begins. No hourly surprises, no scope creep on our side.'
-    },
-    {
-      step: '03',
-      title: 'Concepts',
-      description: 'We present initial design concepts for you to review, so you can react to real work rather than abstract descriptions.'
-    },
-    {
-      step: '04',
-      title: 'Two Revision Rounds',
-      description: 'Every project includes two structured revision rounds, where we refine the chosen concept based on your feedback.'
-    },
-    {
-      step: '05',
-      title: 'Open-File Handover',
-      description: 'On completion you receive the final artwork as print-ready and web-ready files. Your brand assets belong to you, and native working files can be quoted separately.'
-    }
-  ];
-
-  const expertise = [
-    {
-      title: 'Graphic Design',
-      description: 'Logos, corporate identity, print and marketing collateral designed from our Pretoria studio.',
-      href: '/pricing/graphic-design-pretoria'
-    },
-    {
-      title: 'Branding',
-      description: 'Brand strategy and identity systems that keep your business consistent across every touchpoint.',
-      href: '/branding-solutions-pretoria'
-    },
-    {
-      title: 'Website Design',
-      description: 'Modern, responsive websites designed and built to represent your brand properly online.',
-      href: '/pricing/website-design-pretoria'
-    },
-    {
-      title: 'Videography',
-      description: 'Corporate video, promotional content and drone footage produced for businesses in Gauteng.',
-      href: '/videography-services-pretoria'
-    },
-    {
-      title: 'Photography',
-      description: 'Product, corporate and event photography shot in-studio or on location in Pretoria.',
-      href: '/photography-services-pretoria'
-    }
-  ];
-
-  const whyClientsStay = [
-    {
-      title: 'Fixed Quotes, No Surprises',
-      description: 'Every project is quoted upfront at a fixed price with a defined scope, so you always know the cost before we start.'
-    },
-    {
-      title: 'You Own Your Files',
-      description: 'You receive the final artwork in ready-to-use formats at the end of every project. Native working files are not included in our prices and can be quoted separately if you want them.'
-    },
-    {
-      title: 'One Studio, Four Disciplines',
-      description: 'Design, web, video and photography from a single team means consistent branding and one point of contact instead of four suppliers.'
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-black text-white">
       <script
@@ -142,39 +161,64 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
       />
 
-      {/* Hero Section */}
-      <section className="relative h-[60vh] flex items-center justify-center">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black z-10" />
-        <div className="absolute inset-0 bg-[url('/images/about-hero.jpg')] bg-cover bg-center" />
+      {/* Hero Section. No photograph yet: the studio has not supplied one. */}
+      <section className="relative py-28 md:py-36 flex items-center justify-center bg-gradient-to-b from-zinc-900 via-black to-black">
         <div className="relative z-20 text-center px-4">
-          <h1 className="text-5xl md:text-6xl font-bold mb-4 text-[#FFD700]">Our Story</h1>
+          <h1 className="text-5xl md:text-6xl font-bold mb-4 text-[#FFD700]">About WL CreationX</h1>
           <p className="text-xl md:text-2xl max-w-3xl mx-auto">
-            A Pretoria design studio turning creative visions into reality since 2013
+            A design studio in Waterkloof Glen, Pretoria, in business since {BUSINESS.foundedYear}
           </p>
         </div>
       </section>
 
-      {/* Journey Section */}
+      {/* Who we are */}
       <section className="py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-4xl font-bold mb-12 text-center text-[#FFD700]">Our Journey</h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <h2 className="text-4xl font-bold mb-12 text-center text-[#FFD700]">Who We Are</h2>
+          <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-6">
               <p className="text-lg leading-relaxed">
-                WL CreationX started in 2013 as a small creative venture serving local businesses, and was formally registered in 2016. Today we operate as a full-service studio from {BUSINESS.address.building} in {BUSINESS.address.suburb}, Pretoria.
+                WL CreationX started in {BUSINESS.foundedYear} as a small creative venture serving local
+                businesses and was formally registered in {BUSINESS.registeredYear}. Today the studio
+                works from {BUSINESS.address.building} in {BUSINESS.address.suburb}, Pretoria.
               </p>
               <p className="text-lg leading-relaxed">
-                Our only office is in Pretoria — we meet clients in person in Pretoria and work remotely with businesses throughout South Africa. From brand identity to websites, video and photography, everything is produced by one team under one roof.
+                That is our only office. Meetings at the studio are by arrangement. Call or send a
+                message to book a time. If you are elsewhere in South Africa, you can work with us remotely. If a
+                job needs us on site outside Pretoria, we arrange it with you first and agree the
+                travel cost before anything is booked.
+              </p>
+              <p className="text-lg leading-relaxed">
+                Design, web, video, photography and digital marketing are all offered by the one studio,
+                and each service has its own published prices.
               </p>
             </div>
-            <div className="relative h-[400px] rounded-lg overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
-              <Image
-                src="/images/journey.jpg"
-                alt="WL CreationX journey through the years"
-                fill
-                className="object-cover"
-              />
+            <div className="p-6 bg-zinc-900/50 border border-[#FFD700]/20 rounded-lg">
+              <h3 className="text-2xl font-bold mb-4 text-[#FFD700]">The Studio at a Glance</h3>
+              <dl className="space-y-4">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="text-sm uppercase tracking-wide text-gray-400">{fact.label}</dt>
+                    <dd className="text-lg">
+                      {fact.href ? (
+                        <a href={fact.href} className={LINK}>
+                          {fact.value}
+                        </a>
+                      ) : (
+                        fact.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={BUSINESS.sameAs[0]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-6 text-[#FFD700] font-bold underline underline-offset-4 hover:text-[#FFE55C]"
+              >
+                See the studio on Google Maps &rarr;
+              </a>
             </div>
           </div>
         </div>
@@ -185,7 +229,8 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-4xl font-bold mb-4 text-center text-[#FFD700]">How We Work</h2>
           <p className="text-lg text-gray-300 text-center max-w-3xl mx-auto mb-12">
-            The same straightforward process applies to every project, whether it&apos;s a logo, a website or a video shoot.
+            This is how a design project runs. Video and photography packages list what they include on
+            their own pages.
           </p>
           <div className="space-y-6">
             {processSteps.map((step) => (
@@ -206,12 +251,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Expertise Section */}
+      {/* What we do */}
       <section className="py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-4xl font-bold mb-4 text-center text-[#FFD700]">What We&apos;re Experts In</h2>
+          <h2 className="text-4xl font-bold mb-4 text-center text-[#FFD700]">What We Do</h2>
           <p className="text-lg text-gray-300 text-center max-w-3xl mx-auto mb-12">
-            Five service lines, one studio, one consistent standard of work.
+            One studio, with prices published for each service. The full list of services and prices
+            is on the{' '}
+            <Link href="/pricing" className={LINK}>
+              pricing page
+            </Link>
+            .
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {expertise.map((service) => (
@@ -229,69 +279,31 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values Section */}
+      {/* What every design project includes */}
       <section className="py-20 bg-zinc-900">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-4xl font-bold mb-12 text-center text-[#FFD700]">Our Values</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: 'Innovation',
-                description: 'Pushing creative boundaries and embracing new technologies to deliver cutting-edge solutions.'
-              },
-              {
-                title: 'Excellence',
-                description: 'Maintaining the highest standards in every project, from concept to execution.'
-              },
-              {
-                title: 'Partnership',
-                description: 'Building lasting relationships with our clients through collaboration and trust.'
-              }
-            ].map((value, index) => (
-              <div key={index} className="p-6 bg-black rounded-lg hover:bg-zinc-800 transition-colors">
-                <h3 className="text-2xl font-bold mb-4 text-[#FFD700]">{value.title}</h3>
-                <p className="text-gray-300">{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Timeline Section */}
-      <section className="py-20 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="text-4xl font-bold mb-12 text-center text-[#FFD700]">Milestones</h2>
-          <div className="space-y-8">
-            {milestones.map((milestone, index) => (
-              <div key={index} className="flex flex-col md:flex-row gap-6 items-start">
-                <div className="md:w-32">
-                  <span className="text-2xl font-bold text-[#FFD700]">{milestone.year}</span>
-                </div>
-                <div className="flex-1 pb-8 border-b border-zinc-800">
-                  <h3 className="text-xl font-bold mb-2">{milestone.title}</h3>
-                  <p className="text-gray-300">{milestone.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Clients Stay Section */}
-      <section className="py-20 bg-zinc-900">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-4xl font-bold mb-4 text-center text-[#FFD700]">Why Clients Stay</h2>
-          <p className="text-lg text-gray-300 text-center max-w-3xl mx-auto mb-12">
-            We don&apos;t rely on lock-in contracts — we rely on a process that keeps working for clients project after project.
+        <div className="container mx-auto max-w-4xl px-4">
+          <h2 className="text-4xl font-bold mb-4 text-center text-[#FFD700]">What Every Design Project Includes</h2>
+          <p className="text-lg text-gray-300 text-center max-w-3xl mx-auto mb-10">
+            This is how we work on every design project.
           </p>
-          <div className="grid md:grid-cols-3 gap-8">
-            {whyClientsStay.map((reason, index) => (
-              <div key={index} className="p-6 bg-zinc-900/50 border border-[#FFD700]/20 rounded-lg">
-                <h3 className="text-2xl font-bold mb-4 text-[#FFD700]">{reason.title}</h3>
-                <p className="text-gray-300">{reason.description}</p>
-              </div>
+          <ul className="space-y-4">
+            {DESIGN_STANDARDS.map((standard) => (
+              <li
+                key={standard}
+                className="p-5 bg-zinc-900/50 border border-[#FFD700]/20 rounded-lg text-gray-200"
+              >
+                {standard}
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+      </section>
+
+      {/* Where the studio is. The map is a card until the visitor asks for it, so Google's frame never
+          costs this page its load time. */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <VisitStudio variant="compact" />
         </div>
       </section>
 
@@ -300,7 +312,8 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-4xl px-4 text-center">
           <h2 className="text-4xl font-bold mb-6 text-[#FFD700]">Ready to Start Your Project?</h2>
           <p className="text-xl mb-8">
-            Tell us what you need — we&apos;ll respond with a consultation and a fixed quote. Visit us in Pretoria or work with us remotely from anywhere in South Africa.
+            Tell us what you need and we will reply with a quote. Book a time at the studio in
+            Waterkloof Glen, or work with us remotely from anywhere in South Africa.
           </p>
           <Link
             href="/get-in-touch-pretoria"

@@ -20,7 +20,7 @@ const page: AreaPage = {
   eyebrow: 'East London · remote design from Pretoria',
   h1: 'Graphic Design for East London Companies',
   lead:
-    'WL CreationX designs capability profiles, technical diagrams, packaging, factory signage and websites for East London manufacturers, logistics firms and coastal tourism businesses. We are a Pretoria studio and work with Buffalo City clients entirely online, with print couriered down or sent to a printer near you.',
+    'WL CreationX designs capability profiles, technical diagrams, packaging, factory signage and websites for East London manufacturers, logistics firms and coastal tourism businesses. We are a Pretoria studio, so Buffalo City projects run entirely online, with print couriered down or sent to a printer near you.',
   ctaLabel: 'Request an East London quote',
   quickFacts: [
     { label: 'Where we are', value: 'Waterkloof Glen, Pretoria' },
@@ -30,8 +30,8 @@ const page: AreaPage = {
   introHeading: 'Design for a manufacturing and port city',
   intro: [
     'East London makes things and ships things. Vehicle manufacturing has shaped the local economy for generations, and around it has grown a supplier base of component makers, toolrooms, engineering shops and logistics companies, many of them in the East London Industrial Development Zone on the West Bank. Add a working river port and the N2 and N6 corridors, and a large share of the city’s businesses sell to procurement departments rather than to the public.',
-    'Those buyers judge a supplier on paperwork long before a site visit. A capability statement that explains your processes, certifications and capacity in plain order, a quality manual that looks maintained, product labels that carry the right codes: these are design jobs, and they are the ones East London firms most often bring to an outside studio. The other side of the city is the coast. Hotels, guesthouses and tour operators along the beachfront and up towards the Wild Coast need brochures, websites and social content that sell a place to people who have never been there.',
-    'We do this work from Pretoria and say so openly. WL CreationX has one studio, in Waterkloof Glen, and no one stationed in East London. That has not been a problem for technical and print work, because the drawings, specifications and text you already hold are what we design from. We have been working this way since 2013, and every price on this page comes from our published list.',
+    'Those buyers judge a supplier on paperwork long before a site visit. A capability statement that explains your processes, certifications and capacity in plain order, a quality manual that looks maintained, product labels that carry the right codes: these are design jobs an outside studio can take on. The other side of the city is the coast. Hotels, guesthouses and tour operators along the beachfront and up towards the Wild Coast need brochures, websites and social content that sell a place to people who have never been there.',
+    'We do this work from Pretoria and say so openly. WL CreationX has one studio, in Waterkloof Glen, and no one stationed in East London. Technical and print work suits that arrangement, because the drawings, specifications and text you already hold are what we design from. The studio was founded in 2013, and every price on this page comes from our published list.',
   ],
   servicesHeading: 'What we design for East London businesses',
   servicesIntro:
@@ -42,8 +42,8 @@ const page: AreaPage = {
       priceId: 'company-profile',
       body:
         'For suppliers registering on a vendor database or answering a request for quotation. We structure the profile around what a buyer checks: scope of work, certifications, equipment list, capacity, key staff and B-BBEE level, set out so the answers are easy to find.',
-      href: '/pricing/marketing-materials-pretoria',
-      linkLabel: 'Company profile pricing',
+      href: '/company-profile-design-pretoria',
+      linkLabel: 'Company profile design',
     },
     {
       title: 'Process diagrams and technical infographics',
@@ -57,7 +57,7 @@ const page: AreaPage = {
       title: 'Labels, cartons and industrial packaging',
       priceId: 'packaging',
       body:
-        'Component boxes, part labels with barcode and batch fields, and retail packaging for food and consumer goods made in the Eastern Cape. Artwork goes to the converter’s die line with every legal and handling mark in place.',
+        'Component boxes, part labels with barcode and batch fields, and retail packaging for food and consumer goods made in the Eastern Cape. Artwork goes to the converter’s die line, with the barcode and handling marks you supply placed correctly.',
       href: '/pricing/packaging-design-pretoria',
       linkLabel: 'Packaging design pricing',
     },
@@ -73,7 +73,7 @@ const page: AreaPage = {
       title: 'Nine-page websites for industrial firms',
       priceId: 'website-9',
       body:
-        'Room for separate pages per capability, an equipment list, certifications and a contact route that reaches the right person. Built to load quickly, read well on a phone and give procurement teams what they search for.',
+        'Room for separate pages per capability, an equipment list, certifications and a contact route that reaches the right person. The package includes responsive design, SEO setup and analytics, and content management.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website design packages',
     },
@@ -81,22 +81,22 @@ const page: AreaPage = {
       title: 'Brochures for lodges and tour operators',
       priceId: 'brochure',
       body:
-        'Folded brochures and rate sheets for guesthouses, hotels and operators serving the beachfront and the Wild Coast. Designed for tourism offices and trade shows, with a PDF version for email enquiries.',
+        'Folded brochures for guesthouses, hotels and operators serving the beachfront and the Wild Coast. Designed for tourism offices and trade shows.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Brochure design pricing',
     },
     {
-      title: 'Monthly social media content',
+      title: 'Monthly social media design',
       priceId: 'social-essential',
       body:
-        'A steady flow of posts for hospitality and retail businesses that want to stay visible between holiday seasons without writing every caption themselves.',
+        'A monthly template set plus profile and story artwork, for hospitality and retail businesses that want a consistent look between holiday seasons.',
       href: '/pricing/social-media-pretoria',
       linkLabel: 'Social media packages',
     },
   ],
-  districtsHeading: 'Parts of Buffalo City we design for',
+  districtsHeading: 'Parts of Buffalo City and what each needs',
   districtsIntro:
-    'We work with these areas from a distance. Tell us where your premises are and who passes them, and we will design with that audience in mind.',
+    'Everything here is handled from a distance. Tell us where your premises are and who passes them, and we will design with that audience in mind.',
   districts: [
     {
       name: 'West Bank & the East London IDZ',
@@ -120,7 +120,7 @@ const page: AreaPage = {
     },
     {
       name: 'Beacon Bay & Gonubie',
-      note: 'Retail centres and owner-run businesses in the suburbs north-east of the city, often starting with a logo and a website.',
+      note: 'Retail centres and owner-run businesses in the suburbs north-east of the city. A logo and a website are a sensible first step.',
     },
     {
       name: 'Bhisho & Qonce',
@@ -137,7 +137,7 @@ const page: AreaPage = {
     {
       name: 'Logistics and port services',
       body:
-        'Clients want to know what you move, where and how fast. A one-page service sheet with a simple route map and clear contact names often wins more work than a long brochure. Truck and trailer artwork should read from the side at speed.',
+        'Clients want to know what you move, where and how fast. A one-page service sheet with a simple route map and clear contact names is easier to read than a long brochure. Truck and trailer artwork should read from the side at speed.',
     },
     {
       name: 'Coastal tourism and hospitality',
@@ -167,13 +167,13 @@ const page: AreaPage = {
     },
     {
       title: 'Files to your printer or signmaker',
-      body: 'Production files go straight to a supplier in East London if you have one, which saves freight on heavy or bulky items. Smaller print runs can be produced in Pretoria and couriered to you.',
+      body: 'Production files go straight to a supplier in East London if you have one, which saves freight on heavy or bulky items. Printing is bought in from trade printers, so a smaller print run can be produced in Gauteng and couriered to you.',
     },
   ],
   faqs: [
     {
       q: 'Are you based in East London?',
-      a: 'No. WL CreationX has one studio, in Waterkloof Glen, Pretoria, and no branch, agent or phone line in East London. East London clients work with us remotely by video call, WhatsApp and email.',
+      a: 'No. WL CreationX has one studio, in Waterkloof Glen, Pretoria, and no branch, agent or phone line in East London. East London projects run remotely by video call, WhatsApp and email.',
     },
     {
       q: 'Can you prepare a supplier profile for a vehicle manufacturer’s vendor process?',
@@ -181,7 +181,7 @@ const page: AreaPage = {
     },
     {
       q: 'Will you visit our plant to take photographs?',
-      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, so we will not assume a visit. Many clients use a local photographer and send us the images, and we can brief that photographer for you.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, so we will not assume a visit. You can use a local photographer and send us the images, and we can brief that photographer for you.',
     },
     {
       q: 'Can a signmaker in East London produce the signage you design?',
@@ -189,7 +189,7 @@ const page: AreaPage = {
     },
     {
       q: 'Do you build websites for guesthouses and tour operators?',
-      a: 'Yes. We design and build the site online and hand it over when it goes live. If you use a booking platform, we link to it or embed it so guests can reserve from the page.',
+      a: 'Yes. We design and build the site online and hand over the administrator logins when it goes live. If you use a booking platform, we link to it so guests can reserve from the page.',
     },
   ],
   closingHeading: 'Working on an East London project?',

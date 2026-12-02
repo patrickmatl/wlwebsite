@@ -1,19 +1,23 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION, META_TITLE, OG_TITLE, PAGE_URL } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
-  title: 'Graphic Design Pretoria | Prices from R2,080',
-  description: 'Graphic design in Pretoria from R2,080 for a logo. Itemised prices for logos, corporate identity and marketing material, with two revision rounds included.',
+  // The title and description are built in content.ts from pricing.ts, so the
+  // price in the title is always a catalogue amount. The /pricing layout adds
+  // " | WL CreationX" to this title.
+  title: META_TITLE,
+  description: META_DESCRIPTION,
   alternates: {
-    canonical: 'https://wlcreationx.co.za/pricing/graphic-design-pretoria',
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'Graphic Design Pretoria | Prices from R2,080',
-    description: 'Graphic design in Pretoria from R2,080 for a logo. Itemised prices for logos, corporate identity and marketing material, with two revision rounds included.',
-    url: 'https://wlcreationx.co.za/pricing/graphic-design-pretoria',
+    title: OG_TITLE,
+    description: META_DESCRIPTION,
+    url: PAGE_URL,
     siteName: 'WL CreationX',
     locale: 'en_ZA',
     type: 'website',

@@ -1,154 +1,183 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { BUSINESS } from '@/data/business';
+import FaqSection from '@/components/FaqSection';
+import { Inline } from '@/lib/inline-links';
+import {
+  BYLINE,
+  CLOSING,
+  CLOSING_HEADING,
+  DESCRIPTION,
+  FAQ_HEADING,
+  H1,
+  HISTORY_FAQS,
+  LEAD,
+  MODIFIED_ON,
+  PAGE_URL,
+  PUBLISHED_AT,
+  SECTIONS,
+  SOURCES,
+  SOURCES_HEADING,
+} from './content';
 
-const PAGE_URL =
-  'https://wlcreationx.co.za/creative-industry-blog-pretoria/the-history-of-graphic-design-in-south-africa';
+const TITLE = `History of Graphic Design in South Africa | ${BUSINESS.name}`;
 
 export const metadata: Metadata = {
-  title: 'History of Graphic Design in South Africa',
-  description:
-    'Explore the history of graphic design in South Africa — from San rock art and colonial print to protest graphics, post-apartheid identity and digital design.',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'History of Graphic Design in South Africa | WL CreationX',
-    description:
-      'Explore the history of graphic design in South Africa — from San rock art and colonial print to protest graphics, post-apartheid identity and digital design.',
+    title: TITLE,
+    description: DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'WL CreationX',
+    siteName: BUSINESS.name,
     locale: 'en_ZA',
     type: 'article',
-    publishedTime: '2024-12-25T19:59:45+02:00',
+    publishedTime: PUBLISHED_AT,
+    modifiedTime: MODIFIED_ON,
     images: ['/images/og-image.jpg'],
   },
 };
 
+// datePublished is the day the article first went up. dateModified is the day its facts were last
+// checked against the sources below. Both come from the registry in src/data/page-meta.ts (see content.ts),
+// and neither is shown to the reader (owner decision D3).
+//
+// The studio and the site are nodes the root layout already publishes, so the Article points at them by @id
+// (author, publisher, isPartOf) and carries no second copy, the way the guides and the hub do. The author is
+// the studio itself: the byline above the lead names it, with no person (owner decision D4).
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'The History of Graphic Design in South Africa',
-  description:
-    'Explore the history of graphic design in South Africa — from San rock art and colonial print to protest graphics, post-apartheid identity and digital design.',
-  image: 'https://wlcreationx.co.za/images/og-image.jpg',
-  datePublished: '2024-12-25T19:59:45+02:00',
-  dateModified: '2024-12-25T19:59:45+02:00',
-  author: {
-    '@type': 'Organization',
-    name: 'WL CreationX',
-    url: 'https://wlcreationx.co.za',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'WL CreationX',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://wlcreationx.co.za/images/brand/logo-512.png',
-    },
-  },
+  '@id': `${PAGE_URL}#article`,
+  headline: H1,
+  description: DESCRIPTION,
+  image: BUSINESS.ogImage,
+  datePublished: PUBLISHED_AT,
+  dateModified: MODIFIED_ON,
+  inLanguage: 'en-ZA',
+  author: { '@id': `${BUSINESS.url}/#business` },
+  publisher: { '@id': `${BUSINESS.url}/#business` },
+  isPartOf: { '@id': `${BUSINESS.url}/#website` },
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': PAGE_URL,
   },
+  citation: SOURCES.map((source) => ({
+    '@type': 'CreativeWork',
+    name: source.title,
+    url: source.url,
+  })),
 };
+
+/** The number a reader sees for a source: its place in the list. An unknown key fails the build. */
+function numberFor(key: string): number {
+  const index = SOURCES.findIndex((source) => source.key === key);
+  if (index < 0) throw new Error(`history article: no source with the key "${key}"`);
+  return index + 1;
+}
+
+/** One or more numbered links to the Sources list, set as a superscript after a sentence. */
+function Cite({ keys }: { keys: string[] }) {
+  const numbers = keys.map(numberFor).sort((a, b) => a - b);
+  return (
+    <sup className="ml-0.5 text-xs">
+      {numbers.map((n, index) => (
+        <span key={n}>
+          {index > 0 ? ' ' : ''}
+          <a href={`#source-${n}`} aria-label={`Source ${n}`} className="text-[#FFD700] hover:underline">
+            [{n}]
+          </a>
+        </span>
+      ))}
+    </sup>
+  );
+}
+
+const CITE_TOKEN = /\{\{cite:([a-z0-9,-]+)\}\}/g;
+
+/** Plain text with [label](/path) links, and {{cite:key}} tokens turned into numbered source links. */
+function Text({ text }: { text: string }) {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(CITE_TOKEN)) {
+    const at = match.index ?? 0;
+    if (at > last) nodes.push(<Inline key={`text-${at}`} text={text.slice(last, at)} />);
+    nodes.push(<Cite key={`cite-${at}`} keys={match[1].split(',')} />);
+    last = at + match[0].length;
+  }
+  if (last < text.length) nodes.push(<Inline key={`text-${last}`} text={text.slice(last)} />);
+  return <>{nodes}</>;
+}
+
+const h2Cls = 'mt-14 mb-4 scroll-mt-24 font-syne text-2xl font-bold text-white md:text-3xl';
+const pCls = 'mb-5 text-lg leading-relaxed text-neutral-300';
 
 export default function BlogPost() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-4xl px-4 pb-16 pt-28 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
       />
-      <header className="mb-12">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 font-syne">
-          The History of Graphic Design in South Africa
-        </h1>
-        <div className="flex items-center gap-4 text-neutral-400">
-          <time dateTime="2024-12-25">December 25, 2024</time>
-          <span>•</span>
-          <span>15 min read</span>
-        </div>
+      <header className="mb-10">
+        <h1 className="mb-6 font-syne text-4xl font-bold text-white sm:text-5xl lg:text-6xl">{H1}</h1>
+        <p className="text-neutral-400">{BYLINE}</p>
       </header>
 
-      <div className="prose prose-lg prose-invert max-w-none">
-        <h2>Pre-Colonial Visual Communication</h2>
-        <p>
-          The story of graphic design in South Africa begins long before the term was coined, with the rich visual language of indigenous peoples. Rock art created by San and Khoi peoples, dating back thousands of years, represents some of the earliest forms of visual communication in the region. These intricate paintings and engravings depicted daily life, spiritual beliefs, and natural surroundings, laying the foundation for South Africa's unique visual culture.
+      <p className="mb-6 text-xl font-semibold leading-relaxed text-white">{LEAD}</p>
+
+      {SECTIONS.map((section) => (
+        <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`}>
+          <h2 id={`${section.id}-heading`} className={h2Cls}>
+            {section.heading}
+          </h2>
+          {section.paragraphs.map((paragraph) => (
+            <p key={paragraph} className={pCls}>
+              <Text text={paragraph} />
+            </p>
+          ))}
+        </section>
+      ))}
+
+      <FaqSection
+        heading={FAQ_HEADING}
+        faqs={HISTORY_FAQS}
+        variant="list"
+        className="mt-14"
+      />
+
+      <section aria-labelledby="studio-heading">
+        <h2 id="studio-heading" className={h2Cls}>
+          {CLOSING_HEADING}
+        </h2>
+        <p className={pCls}>
+          <Inline text={CLOSING} />
         </p>
+      </section>
 
-        <h2>Colonial Period and Early Print (1652-1900)</h2>
-        <p>
-          The arrival of Dutch settlers in 1652 marked the introduction of European printing techniques to South Africa. The first printing press was established in Cape Town in 1784, primarily for government notices and religious materials. During the 19th century, as British influence grew, newspaper publishing flourished, bringing with it the need for typography and layout design. Publications like the Cape Town Gazette (1800) and The South African Commercial Advertiser (1824) were instrumental in developing early commercial graphic design practices.
-        </p>
-
-        <h2>Early 20th Century: The Rise of Commercial Art</h2>
-        <p>
-          The discovery of gold and diamonds led to rapid industrialization, creating demand for advertising and commercial art. The 1920s and 1930s saw the emergence of distinctive South African commercial art styles, blending European influences with local motifs. Railway posters, product packaging, and advertisements from this era showcase a unique fusion of Art Deco elements with African imagery.
-        </p>
-
-        <h2>Apartheid Era (1948-1994)</h2>
-        <p>
-          The apartheid period significantly impacted graphic design in South Africa. While commercial design continued to develop, protest art and resistance graphics emerged as powerful tools for social change. Organizations like the Medu Art Ensemble created bold, politically charged posters and publications. Underground printing presses produced anti-apartheid materials, developing a distinct visual language of resistance characterized by bold typography, high-contrast imagery, and powerful symbolic elements.
-        </p>
-
-        <h3>Key Developments During Apartheid:</h3>
-        <ul>
-          <li>Rise of resistance art and protest graphics</li>
-          <li>Development of alternative press and publications</li>
-          <li>Emergence of distinctive political poster design</li>
-          <li>Integration of traditional African art forms with modern design</li>
-        </ul>
-
-        <h2>Post-Apartheid Renaissance (1994-2000)</h2>
-        <p>
-          The end of apartheid ushered in a new era for South African graphic design. The need to create a new national identity led to innovative branding projects, including the design of new national symbols, currency, and government communications. This period saw the emergence of a distinctly South African design aesthetic that celebrated diversity and unity, incorporating elements from various cultural traditions.
-        </p>
-
-        <h2>Digital Revolution and Contemporary Scene (2000-Present)</h2>
-        <p>
-          The 21st century brought digital transformation to South African graphic design. Local designers embraced new technologies while maintaining connections to traditional craft and cultural heritage. The industry has seen remarkable growth, with South African designers gaining international recognition and contributing to global design trends.
-        </p>
-
-        <h3>Notable Contemporary Developments:</h3>
-        <ul>
-          <li>Integration of digital and traditional design techniques</li>
-          <li>Growth of user experience (UX) and interface design</li>
-          <li>Emergence of distinctly African digital aesthetics</li>
-          <li>Rise of social media and mobile-first design</li>
-        </ul>
-
-        <h2>Influential South African Designers</h2>
-        <p>
-          Many designers have shaped South Africa's graphic design landscape. Pioneers like Garth Walker, founder of Orange Juice Design and i-jusi magazine, have championed a uniquely South African design voice. Contemporary designers like Faith47, Kronk, and Studio Muti continue to push boundaries and gain international recognition.
-        </p>
-
-        <h2>Design Education and Institutions</h2>
-        <p>
-          The growth of design education has been crucial to the industry's development. Institutions like the University of Cape Town, University of Johannesburg, and various design schools have played vital roles in nurturing talent and promoting design excellence. Organizations like the Design Indaba conference have created platforms for knowledge sharing and inspiration.
-        </p>
-
-        <h2>Future Directions</h2>
-        <p>
-          South African graphic design continues to evolve, embracing new technologies while maintaining strong cultural connections. Current trends include:
-        </p>
-        <ul>
-          <li>Integration of artificial intelligence and generative design</li>
-          <li>Focus on sustainable and ethical design practices</li>
-          <li>Growing influence in global design conversations</li>
-          <li>Preservation and digitization of design heritage</li>
-        </ul>
-
-        <h2>Conclusion</h2>
-        <p>
-          The history of graphic design in South Africa reflects the country's complex social, political, and cultural journey. From indigenous art forms to contemporary digital design, South African graphic design has maintained a distinctive voice while adapting to changing times. As the industry continues to evolve, it remains rooted in rich cultural heritage while embracing innovation and global influences.
-        </p>
-
-        <div className="mt-12 border-t border-neutral-800 pt-8">
-          <p>
-            WL CreationX is a graphic design agency based in Pretoria, working
-            within this evolving South African design tradition since 2013.
-          </p>
-        </div>
-      </div>
+      <section id="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading" className={h2Cls}>
+          {SOURCES_HEADING}
+        </h2>
+        <ol className="list-decimal space-y-3 pl-6 text-neutral-300">
+          {SOURCES.map((source, index) => (
+            <li key={source.key} id={`source-${index + 1}`} className="scroll-mt-24 pl-1">
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FFD700] underline underline-offset-2 hover:text-[#FFE55C]"
+              >
+                {source.title}
+              </a>
+              . {source.publisher}.
+            </li>
+          ))}
+        </ol>
+      </section>
     </article>
   );
 }

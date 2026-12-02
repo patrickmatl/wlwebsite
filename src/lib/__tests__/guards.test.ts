@@ -22,6 +22,7 @@ import path from 'node:path';
 import { decideAutoSend, advertisedFloorBreach } from '@/lib/server/autosend';
 import { looksLikeJobApplication } from '@/lib/quote-agent';
 import { ALL_ITEMS, findPriceItem, printSellPrice, PRINT_MIN_HANDLING } from '@/data/pricing';
+import { GET } from '@/app/llms.txt/route';
 
 // ── 1. The autopilot brake ───────────────────────────────────────────────────
 
@@ -125,6 +126,19 @@ describe('advertisedFloorBreach', () => {
 
   test('an on-request total cannot breach', () => {
     assert.equal(advertisedFloorBreach('listed at R2 500', null).breached, false);
+  });
+
+  // The website price page now lists its cards as "From R8,980", so the enquiry text reads
+  // "listed at From R8,980". The brake has to read that, or it stops protecting the one page
+  // where the studio changed its wording. The regex in src/lib/server/autosend.ts reads "From".
+  test('reads a "From" or "Starting at" price, the way a starting-price card is listed', () => {
+    const modal = 'Chose the "3 Page Custom Website" package (listed at From R8,980) on the Website design pricing page.';
+    const r = advertisedFloorBreach(modal, 7000);
+    assert.equal(r.breached, true);
+    assert.equal(r.advertised, 8980);
+    assert.equal(advertisedFloorBreach(modal, 8980).breached, false);
+    assert.equal(advertisedFloorBreach('listed at from R2,500', 2000).advertised, 2500);
+    assert.equal(advertisedFloorBreach('listed at Starting at R2 500', 2000).advertised, 2500);
   });
 });
 
@@ -425,43 +439,21 @@ describe('printSellPrice', () => {
 // every public page source for rand amounts and fails on any that is not an
 // `amount` in pricing.ts. Fix the page, or add the item to pricing.ts — never
 // widen the allowlist for a real price.
+//
+// The scan covers the pages, components, data and guides, the marketing docs
+// (docs/marketing: the Business Profile text and the review kit, A8 A8) and the
+// generated llms.txt output, which is what an AI assistant reads about prices.
 describe('every rand amount on the site exists in pricing.ts', () => {
   const ROOT = process.cwd();
 
   // Amounts that are not WL CreationX prices. Each entry names the file and why.
   const NOT_PRICES: Array<{ file: string; amounts: number[]; reason: string }> = [
-    {
-      file: 'src/app/get-in-touch-pretoria/page.tsx',
-      amounts: [1000, 5000, 10000, 20000],
-      reason: 'budget ranges on the contact form, chosen by the client',
-    },
-    {
-      file: 'src/app/pricing/google-ads-pretoria/page.tsx',
-      amounts: [5000, 15000, 50000],
-      reason: 'recommended monthly ad spend (adSpend), paid by the client to Google',
-    },
-    {
-      file: 'src/data/serviceFAQs.ts',
-      amounts: [5000],
-      reason: 'minimum monthly Google Ads spend, paid by the client to Google',
-    },
-    {
-      file: 'src/app/branding-solutions-pretoria/page.tsx',
-      amounts: [5000],
-      reason: '"roughly R5,000 a tier" — the gap between standard and illustrative packages',
-    },
-    {
-      file: 'src/content/blog/graphic-design-cost-pretoria-2026.mdx',
-      amounts: [9360, 5300, 500],
-      reason:
-        'R9,360 is a worked example (12 pages at the R780 company-profile rate); R5,300 is the gap ' +
-        'between standard and illustrative brand packages; R500 is a cheap template logo from elsewhere',
-    },
-    {
-      file: 'src/content/blog/how-to-choose-graphic-design-company-pretoria.mdx',
-      amounts: [300],
-      reason: 'a warning-sign example of a too-cheap "branding package" from elsewhere, not our price',
-    },
+    // Removed with the amounts they covered: the Google Ads page and serviceFAQs.ts (the ad spend ranges went
+    // with the rebuild: they were the client's budget, not a catalogue price, and nothing verified them),
+    // branding-solutions-pretoria (W09 took out "roughly R5,000 a tier"), graphic-design-cost-pretoria-2026
+    // (W03 took out R9,360, R5,300 and R500) and how-to-choose-graphic-design-company-pretoria (W16 took out the
+    // R300 "branding package" example). The guides name catalogue items instead of derived totals, ranges or
+    // examples from elsewhere, so the one entry left is the contact form's budget choices.
   ];
 
   // Public page sources only. The studio, portal and API are internal tools,
@@ -471,7 +463,7 @@ describe('every rand amount on the site exists in pricing.ts', () => {
     /^src\/components\/crm\//,
     /^src\/data\/pricing\.ts$/,
   ];
-  const SCAN_DIRS = ['src/app', 'src/components', 'src/data', 'src/content'];
+  const SCAN_DIRS = ['src/app', 'src/components', 'src/data', 'src/content', 'docs/marketing'];
 
   function walk(dir: string, out: string[] = []): string[] {
     for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -503,6 +495,19 @@ describe('every rand amount on the site exists in pricing.ts', () => {
 
   test('there are page files to scan', () => {
     assert.ok(files.length > 50, `only ${files.length} files found — is the test running from the repo root?`);
+    assert.ok(files.includes('docs/marketing/gbp-listing.md'), 'docs/marketing is part of the scan');
+  });
+
+  test('the generated llms.txt shows only catalogue prices', async () => {
+    const llms = await GET().text();
+    const found = randAmounts(llms);
+    assert.ok(found.length >= 5, `only ${found.length} prices in the llms.txt output: has the price section moved?`);
+    const strays = [...new Set(found.filter((n) => !catalogue.has(n)))];
+    assert.deepEqual(
+      strays.map((n) => `R${n.toLocaleString('en-ZA')}`),
+      [],
+      'llms.txt shows amounts that are not in pricing.ts. Build its prices from findPriceItem and formatPrice.',
+    );
   });
 
   for (const file of files) {
@@ -523,6 +528,7 @@ describe('every rand amount on the site exists in pricing.ts', () => {
   test('every allowlisted amount still appears in its file', () => {
     // A stale entry is a hole: it would wave through a real price later.
     for (const { file, amounts } of NOT_PRICES) {
+      assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} no longer exists — remove it from NOT_PRICES`);
       const found = new Set(randAmounts(fs.readFileSync(path.join(ROOT, file), 'utf8')));
       for (const n of amounts) assert.ok(found.has(n), `${file} no longer shows R${n} — remove it from NOT_PRICES`);
     }

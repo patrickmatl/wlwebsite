@@ -1,13 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { INFOGRAPHIC_META_DESCRIPTION } from '@/data/faqs/pricing-infographic';
 
+// The description is built from pricing.ts, so it cannot quote a price the catalogue does not hold.
 export const metadata: Metadata = {
   title: 'Infographic Design Pretoria | Pricing',
-  description: 'Custom infographic and data visualization design in Pretoria from R2,800. Branded charts, icons and visuals for reports, marketing and digital content.',
+  description: INFOGRAPHIC_META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/infographic-data-visualization-design-pretoria' },
   openGraph: {
     title: 'Infographic Design Pretoria | Pricing',
-    description: 'Custom infographic and data visualization design in Pretoria from R2,800. Branded charts, icons and visuals for reports, marketing and digital content.',
+    description: INFOGRAPHIC_META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/infographic-data-visualization-design-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

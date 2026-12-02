@@ -1,12 +1,14 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand } from '@/data/faqs/catalogue';
 
 /**
- * CV / resume design, Pretoria. Price from the catalogue (cv-design R1,950:
- * two unique options, up to two pages, matching cover letter page, editable
- * Word version, print and PDF versions). The editable Word version is part of
- * the product. In person at the studio, remote elsewhere. We design the
- * layout; we do not write careers advice or guarantee interviews. Do not copy
- * this entry for another city.
+ * CV / resume design, Pretoria. Price and includes from the catalogue
+ * (cv-design). The catalogue also lists a file line that D2 and hard rule 7
+ * keep off public pages until the owner answers row 10 of OWNER-DECISIONS.md,
+ * so this page does not mention it anywhere: not in the description, the
+ * cards, the FAQ or the process. In person at the studio, remote elsewhere.
+ * We design the layout; we do not write careers advice or promise interviews.
+ * Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'design-service',
@@ -18,22 +20,22 @@ const page: AreaPage = {
   linkLabel: 'CV and résumé design in Pretoria',
   metaTitle: 'CV & Résumé Design Pretoria | WL CreationX',
   metaDescription:
-    'Professionally designed CVs from R1,950 in Pretoria: two options, up to two pages, a matching cover letter page and an editable Word version you can update yourself.',
+    `CV and résumé design in Pretoria at ${rand('cv-design')}: two options, up to two pages, a matching cover letter page, and print and PDF versions.`,
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'CV and Résumé Design in Pretoria',
   lead:
-    'WL CreationX designs CVs and résumés from the studio in Waterkloof Glen, Pretoria: a clean, readable layout of up to two pages, a matching cover letter page, and an editable Word version you can update yourself. We design how your CV looks and reads. The content, and what you choose to say, stays yours.',
+    'WL CreationX designs CVs and résumés from the studio in Waterkloof Glen, Pretoria: a clean, readable layout of up to two pages and a matching cover letter page. We design how your CV looks and reads. What it says is up to you.',
   ctaLabel: 'Get a CV design quote',
   quickFacts: [
-    { label: 'CV design', value: 'R1,950' },
+    { label: 'CV design', value: rand('cv-design') },
     { label: 'Includes', value: '2 options, up to 2 pages, cover letter page' },
-    { label: 'Editable', value: 'Word version supplied' },
+    { label: 'Studio', value: 'Waterkloof Glen, Pretoria' },
   ],
   introHeading: 'A CV is read in seconds, so the layout has to do some of the work',
   intro: [
     'A recruiter may spend very little time on a first pass through a CV. In that time they are looking for a name, a current role, a few relevant jobs and some evidence that you can do the work. A cluttered page, a dense wall of text or an unusual layout makes that harder. A clear hierarchy, consistent spacing and sensible use of white space make it easier.',
     'We lay out your CV so the important information is easy to find: your name and contact details at the top, a short summary, your experience in reverse order with clear dates and roles, and your qualifications and skills. We design two options so you can choose the look that suits your field, and we add a cover letter page in the same style so the two documents match.',
-    'The CV is supplied as a print-ready PDF and as an editable Word version, so you can update it as your career moves on. We do not write careers advice, guarantee interviews or claim results. The design is about presentation, and the substance is yours. The studio is in Pretoria, and clients elsewhere in South Africa work with us by email and video call.',
+    'You receive print and PDF versions of the finished CV. We do not write careers advice, and a layout cannot win you an interview. The design is about presentation, and the substance comes from you. The studio is in Pretoria, and clients elsewhere in South Africa can work with us by email and video call.',
   ],
   servicesHeading: 'What we design',
   servicesIntro:
@@ -43,9 +45,9 @@ const page: AreaPage = {
       title: 'CV and résumé design',
       priceId: 'cv-design',
       body:
-        'Two unique options, up to two pages laid out, a matching cover letter page, an editable Word version you can update yourself, and print and PDF versions.',
-      href: '/pricing/graphic-design-pretoria',
-      linkLabel: 'Graphic design prices',
+        'Two unique options, up to two pages laid out, a matching cover letter page, and print and PDF versions.',
+      href: '/get-in-touch-pretoria',
+      linkLabel: 'Ask for a CV design quote',
     },
     {
       title: 'Copy editing and proofreading',
@@ -56,10 +58,10 @@ const page: AreaPage = {
       linkLabel: 'Editing and proofreading',
     },
     {
-      title: 'Business cards and email signatures',
+      title: 'Business cards',
       priceId: 'business-card',
       body:
-        'Matching stationery for professionals who network: a business card designed to go with your CV and your email signature.',
+        'Matching stationery for professionals who network: a business card designed to go with your CV.',
       href: '/creative-industry-blog-pretoria/business-card-design-guide-south-africa',
       linkLabel: 'Business card design guide',
     },
@@ -72,9 +74,9 @@ const page: AreaPage = {
       linkLabel: 'Logo design',
     },
   ],
-  districtsHeading: 'Who we design CVs for in Pretoria',
+  districtsHeading: 'CV needs across Pretoria',
   districtsIntro:
-    'The kinds of CV we are asked for, by part of the city.',
+    'The right layout depends on who is reading, and the reader changes by sector.',
   districts: [
     {
       name: 'Hatfield and the university area',
@@ -90,7 +92,7 @@ const page: AreaPage = {
     },
     {
       name: 'Arcadia and the government precinct',
-      note: 'Public-sector candidates responding to formal applications, who need a clean, consistent document.',
+      note: 'Candidates answering formal applications, who need a clean, consistent document.',
     },
   ],
   industriesHeading: 'Advice for different careers',
@@ -133,13 +135,13 @@ const page: AreaPage = {
     },
     {
       title: 'Final files',
-      body: 'You receive print and PDF versions and an editable Word version you can update yourself.',
+      body: 'You receive print and PDF versions.',
     },
   ],
   faqs: [
     {
       q: 'How much does CV design cost?',
-      a: 'CV and résumé design is R1,950. It includes two unique options, up to two pages laid out, a matching cover letter page, an editable Word version you can update yourself, and print and PDF versions.',
+      a: `CV and résumé design is ${rand('cv-design')}. It includes two unique options, up to two pages laid out, a matching cover letter page, and print and PDF versions.`,
     },
     {
       q: 'Will a designed CV get me an interview?',
@@ -150,14 +152,11 @@ const page: AreaPage = {
       a: 'We lay out the content you supply. We can edit it for grammar, consistency and tone as a separate service. Writing a CV from scratch is copywriting.',
     },
     {
-      q: 'Can I update the CV later?',
-      a: 'Yes. You receive an editable Word version, so you can change dates, roles and contact details yourself.',
-    },
-    {
       q: 'Can you work remotely?',
-      a: 'Yes. Most CV projects are done by email, and we can talk it through on a video call.',
+      a: 'Yes. A CV project can be done by email, and we can talk it through on a video call.',
     },
   ],
+  faqHeading: 'Questions about CV design',
   closingHeading: 'Tell us about your CV',
   closing:
     'Send your current CV and the kind of role you are applying for. We will confirm a fixed price and send two options.',

@@ -2,13 +2,12 @@ import { GOOGLE_REVIEWS, TESTIMONIALS } from '@/data/reviews';
 
 function Stars({ rating, className = '' }: { rating: number; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-0.5 ${className}`} aria-hidden="true">
+    <span role="img" aria-label={`${rating} out of 5`} className={`inline-flex items-center gap-0.5 ${className}`}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} viewBox="0 0 20 20" className="w-4 h-4 fill-[#FFD700]">
+        <svg key={i} aria-hidden="true" viewBox="0 0 20 20" className="w-4 h-4 fill-[#FFD700]">
           <path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
         </svg>
       ))}
-      <span className="sr-only">{rating} out of 5</span>
     </span>
   );
 }
@@ -63,7 +62,7 @@ export default function GoogleReviews() {
               rel="noopener noreferrer"
               className="text-[#FFD700] hover:underline"
             >
-              {GOOGLE_REVIEWS.count} verified Google reviews
+              {GOOGLE_REVIEWS.count} Google reviews
             </a>
           </p>
         </div>

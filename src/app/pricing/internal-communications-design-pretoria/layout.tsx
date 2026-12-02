@@ -1,13 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { INTERNAL_COMMS_META_DESCRIPTION } from '@/data/faqs/pricing-internal-comms';
 
+// The description is built from pricing.ts, so it cannot quote a price the catalogue does not hold.
 export const metadata: Metadata = {
   title: 'Internal Communications Design Pretoria',
-  description: 'Internal communications design in Pretoria from R1,800. Branded staff newsletters, memos and campaign packs delivered in print-ready formats.',
+  description: INTERNAL_COMMS_META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/internal-communications-design-pretoria' },
   openGraph: {
     title: 'Internal Communications Design Pretoria',
-    description: 'Internal communications design in Pretoria from R1,800. Branded staff newsletters, memos and campaign packs delivered in print-ready formats.',
+    description: INTERNAL_COMMS_META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/internal-communications-design-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

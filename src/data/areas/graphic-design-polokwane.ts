@@ -7,13 +7,13 @@ const page: AreaPage = {
   province: 'Limpopo',
   placeName: 'Polokwane',
   linkLabel: 'Graphic design for Polokwane businesses',
-  metaTitle: 'Graphic Design Polokwane | WL CreationX',
+  metaTitle: 'Graphic Design Polokwane, Limpopo | WL CreationX',
   metaDescription:
     'Company profiles, identities, produce labels, fleet artwork and websites for Polokwane businesses, designed in Pretoria and handled by video call and courier.',
   eyebrow: 'Polokwane · worked remotely from Pretoria',
   h1: 'Graphic Design for Polokwane Businesses',
   lead:
-    'WL CreationX is a Pretoria design studio that works with businesses in Polokwane without anyone needing to drive the N1. We brief by video call and WhatsApp, send proofs as marked-up PDFs, and deliver print by courier or as files for a printer in town.',
+    'WL CreationX is a Pretoria design studio, and Polokwane businesses can work with us without anyone driving the N1. We brief by video call and WhatsApp, send proofs as marked-up PDFs, and deliver print by courier or as files for a printer in town.',
   ctaLabel: 'Start a Polokwane project',
   quickFacts: [
     { label: 'How we work', value: 'Video call, WhatsApp, email' },
@@ -23,10 +23,10 @@ const page: AreaPage = {
   introHeading: 'A supplier city with a lot of paperwork',
   intro: [
     'Polokwane is the capital of Limpopo and the place much of the province comes to buy, sell and get things done. Provincial departments are here. So are the contractors who service mines in the wider region, the farmers and packers who grow across Limpopo, the wholesalers that stock rural shops, and the transport firms working the N1 towards the Zimbabwe border.',
-    'A lot of that business is won on paper. Mines and government buyers ask for a company profile, a supplier pack, a capability statement or a tender submission, and the companies that present those clearly have an easier time getting through the first round. Much of our Polokwane work starts there and grows into a full identity, vehicle artwork and a website once the basics are in place.',
-    'We are honest about the distance. Our studio is in Pretoria, and we do not keep an office, a phone line or staff in Limpopo. Remote work suits most design jobs: you can share documents and photographs from your phone, see proofs the same day they are ready, and approve them without leaving your desk.',
+    'A lot of that business is won on paper. Mines and government buyers ask for a company profile, a supplier pack, a capability statement or a tender submission, and a clearly presented document makes the first round easier. A profile is the sensible first job for a firm in that position, with an identity, vehicle artwork and a website to follow once the basics are in place.',
+    'The distance is real. Our studio is in Pretoria, and we do not keep an office, a phone line or staff in Limpopo. Remote work suits most design jobs: you can share documents and photographs from your phone, see proofs as soon as they are ready, and approve them without leaving your desk.',
   ],
-  servicesHeading: 'Design Polokwane clients order from us',
+  servicesHeading: 'Design services for Polokwane businesses',
   servicesIntro:
     'Starting with the documents that open doors with large buyers. Each links to the full service and the price we charge everywhere.',
   services: [
@@ -34,16 +34,16 @@ const page: AreaPage = {
       title: 'Company profiles and supplier packs',
       priceId: 'company-profile',
       body:
-        'A clear profile setting out what you do, where you operate, your equipment, your people and your compliance documents. We lay it out so an evaluator finds each item quickly, and supply a print file and an email-sized PDF.',
-      href: '/pricing/marketing-materials-pretoria',
-      linkLabel: 'Company profile pricing',
+        'A clear profile setting out what you do, where you operate, your equipment, your people and your compliance documents. We lay it out so an evaluator finds each item quickly, and supply print-ready files.',
+      href: '/company-profile-design-pretoria',
+      linkLabel: 'Company profile design',
     },
     {
       title: 'Corporate identity',
       priceId: 'ci-1',
       body:
         'A logo with business cards, letterhead and email signature designed together, for a firm that has grown past the stage of making do. We present concepts on a video call and talk you through each one.',
-      href: '/visual-communication-services-pretoria',
+      href: '/pricing/graphic-design-pretoria#corporate-identity-packs',
       linkLabel: 'Corporate identity packs and prices',
     },
     {
@@ -66,7 +66,7 @@ const page: AreaPage = {
       title: 'Business websites',
       priceId: 'website',
       body:
-        'Mobile-first websites with your service area, contact details and directions stated plainly. Many Limpopo customers browse on a phone with patchy data, so we keep pages light and quick to load.',
+        'Websites with your service area, contact details and directions stated plainly. Customers may browse on a phone with patchy data. The package includes responsive design, content management and basic SEO setup.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Business website pricing',
     },
@@ -74,18 +74,18 @@ const page: AreaPage = {
       title: 'Local search optimisation',
       priceId: 'seo-professional',
       body:
-        'Monthly SEO aimed at the searches people actually make in and around Polokwane: keyword research, on-page and technical fixes, new content and a strategy call each month, with a written report you can follow without a glossary.',
+        'Monthly SEO aimed at the searches people make in and around Polokwane. The Professional package includes everything in Essential (keyword research, on-page SEO, a technical SEO audit and monthly performance reports), plus content strategy and creation, a link building campaign and monthly strategy calls.',
       href: '/pricing/seo-pretoria',
       linkLabel: 'SEO packages',
     },
   ],
-  districtsHeading: 'Parts of Polokwane our clients work from',
+  districtsHeading: 'Parts of Polokwane and what each one needs',
   districtsIntro:
     'We do not visit these areas as a matter of course. They are listed because the kind of business in each one shapes what it needs designed.',
   districts: [
     {
       name: 'Polokwane CBD',
-      note: 'Professional firms, retailers and offices close to provincial government. Profiles, tender documents and shopfront signage are common requests.',
+      note: 'Professional firms, retailers and offices close to provincial government. Profiles, tender documents and shopfront signage are what these businesses tend to need.',
     },
     {
       name: 'Bendor & Mall of the North',
@@ -97,7 +97,7 @@ const page: AreaPage = {
     },
     {
       name: 'Seshego',
-      note: 'A large residential area with many owner-run shops, salons, taverns and service businesses, usually starting with a logo and signage.',
+      note: 'A large residential area with many owner-run shops, salons, taverns and service businesses, which may need a logo and signage first.',
     },
     {
       name: 'Mankweng & the University of Limpopo',
@@ -119,7 +119,7 @@ const page: AreaPage = {
     {
       name: 'Retail and wholesale',
       body:
-        'Promotions change weekly, so ask for a set of editable poster and social templates rather than paying for each flyer. A consistent layout also teaches regular customers where to look for the price.',
+        'Promotions change weekly, so plan the poster and social layouts as one set, with fixed places for the product, the price and the date, instead of designing each flyer from scratch. A consistent layout also teaches regular customers where to look for the price.',
     },
     {
       name: 'Transport on the N1 corridor',
@@ -140,33 +140,33 @@ const page: AreaPage = {
     },
     {
       title: 'Marked-up PDF proofs',
-      body: 'Each draft comes as a PDF you can annotate, or you can talk us through changes on a call. Two revision rounds are included.',
+      body: 'Each draft comes as a PDF you can annotate, or you can talk us through changes on a call. Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Delivery to Limpopo',
-      body: 'Final files by download. Printed items are produced in Pretoria and couriered to you, or we send print-ready files to the printer or signwriter you already use in Polokwane.',
+      body: 'Final files by download. For printed items, we arrange the print run through a trade printer in Gauteng and courier the result to you, or we send print-ready files to the printer or signwriter you already use in Polokwane.',
     },
   ],
   faqs: [
     {
       q: 'Is anyone from WL CreationX stationed in Polokwane?',
-      a: 'No. Our only studio and our whole team are in Waterkloof Glen, Pretoria. We work with Polokwane clients by video call, WhatsApp and email, and have nothing to hide about that.',
+      a: 'No. Our only studio is in Waterkloof Glen, Pretoria. Polokwane projects run by video call, WhatsApp and email.',
     },
     {
-      q: 'Can we use a printer in Polokwane instead of yours?',
-      a: 'Yes. Tell us who prints for you and we will prepare files the way they want them, and talk to them directly about paper, bleed and finishes. Or we produce the print in Pretoria and courier it to you.',
+      q: 'Can we use our own printer in Polokwane?',
+      a: 'Yes. Tell us who prints for you and we will prepare files the way they want them, and talk to them directly about paper, bleed and finishes. Or we arrange the print run through a trade printer in Gauteng and courier it to you.',
     },
     {
       q: 'Can you prepare our company profile for a mine or government tender?',
-      a: 'We design and lay out the profile and tender documents. You remain responsible for the content and compliance documents, but we will tell you if something an evaluator usually looks for seems to be missing.',
+      a: 'We design and lay out the profile and tender documents. The content and the compliance documents stay your responsibility.',
     },
     {
       q: 'Will you come to Polokwane for a shoot or meeting?',
-      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, so most clients send us their own photographs or use a local photographer and keep the design remote.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, so it often makes sense to send us your own photographs or use a local photographer and keep the design remote.',
     },
     {
       q: 'Our customers mostly speak Sepedi. Can you design material in more than one language?',
-      a: 'Yes. We can lay out signage, flyers, labels and profiles in two or more languages, and we allow for the extra space one language often needs over another. Supply the approved wording, or ask us to include translation in the quote.',
+      a: 'Yes. We can lay out signage, flyers, labels and profiles in two or more languages, and we allow for the extra space one language often needs over another. Supply the approved wording in each language and we lay it out.',
     },
     {
       q: 'What hours can we reach you?',

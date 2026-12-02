@@ -1,4 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Bloemfontein web design: served remotely from the Pretoria studio, with
@@ -15,32 +16,32 @@ const page: AreaPage = {
   linkLabel: 'Web design for Bloemfontein businesses',
   metaTitle: 'Web Design for Bloemfontein Businesses | WL CreationX',
   metaDescription:
-    'Business websites, catalogue sites and online shops for Bloemfontein and Free State companies, built remotely by our Pretoria studio at published prices.',
+    'Web design for Bloemfontein law practices, medical rooms, schools and agricultural suppliers. Scope and price agreed in writing, built remotely in Pretoria.',
   eyebrow: 'Bloemfontein · built in Pretoria, run remotely',
   h1: 'Web Design for Bloemfontein Businesses',
   lead:
-    'WL CreationX builds websites for Bloemfontein law practices, medical rooms, agricultural suppliers, schools and owner-run companies from our Pretoria studio. The scope and price are fixed in writing first, reviews happen on video call and WhatsApp, and Pretoria is a straight run up the N1 if you would rather meet at the studio.',
+    'WL CreationX builds websites for Bloemfontein law practices, medical rooms, agricultural suppliers, schools and owner-run companies. The studio is in Pretoria, a straight run up the N1, so you can book a time to meet there. Otherwise the work happens on a private preview link, on video calls and on WhatsApp, with the scope and price written down first.',
   ctaLabel: 'Get a Bloemfontein website quote',
   quickFacts: [
-    { label: 'Where we are', value: 'One studio, in Pretoria' },
-    { label: 'Reviews', value: 'Video call, WhatsApp, email' },
-    { label: 'Typical build', value: 'One to four weeks once content is ready' },
+    { label: 'Studio', value: 'Pretoria, not Bloemfontein' },
+    { label: 'Starter site', value: `${rand('website')} for three pages` },
+    { label: 'Reviews', value: 'Private link, call or WhatsApp' },
   ],
   introHeading: 'A website for a city where word of mouth still matters',
   intro: [
     'Bloemfontein is a city of professional practices, schools, government offices and agricultural businesses, and much of its trade still runs on referrals. A website in this market has a specific job: when someone has been recommended your firm, they look you up before they phone, and what they find in thirty seconds decides whether they do. That means clear services, the people behind them, your location and hours, and a phone number or enquiry form that is easy to find.',
-    'Competition among local web designers in Bloemfontein is modest, which is good news for a business that gets the basics right. A well-structured site with a page for each service and the details people actually search for, such as your suburb and what you do, can stand out quickly against competitors who have not updated their site in years.',
-    'We work with you remotely. A written scope lists every page and feature, you review the design on a private link on your own devices, and we talk it through on a call. Your domain stays in your name, you get the administrator logins at handover, and the site belongs to your business once it is paid for.',
+    'A website here needs a page for each service, the details people actually search for, such as your suburb and what you do, and enough upkeep that the hours and phone numbers stay current.',
+    'The work is remote. The scope is written down before anything is built, you review the site on a private link, and a video call covers whatever is easier said than typed. If you would like to meet once, book a time at the studio in Waterkloof Glen.',
   ],
-  servicesHeading: 'Websites Bloemfontein businesses ask us to build',
+  servicesHeading: 'Website packages for Bloemfontein businesses',
   servicesIntro:
-    'Ordered by how often we are asked. The price on each card is the published rate for that package.',
+    'Each card shows the published rate for that package and links to the full list of what it includes.',
   services: [
     {
       title: 'A six-page business website',
       priceId: 'website-6',
       body:
-        'Home, about, two service pages, a team or portfolio page and contact. The usual size for a law practice, a medical room, an accounting firm or a school that needs to be found and trusted.',
+        'Home, about, two service pages, a team or portfolio page and contact. That is enough room for a law practice, a medical room, an accounting firm or a school to be found and trusted.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website design packages and prices',
     },
@@ -48,7 +49,7 @@ const page: AreaPage = {
       title: 'A starter business website',
       priceId: 'website',
       body:
-        'For a new or very small business: a focused site that says what you do, where you are and how to reach you. Pages can be added later as the business grows.',
+        'A new practice or a one-person firm can start with three pages: what you do, where you are and how to reach you. More pages can be added later.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Starter website detail',
     },
@@ -56,7 +57,7 @@ const page: AreaPage = {
       title: 'A catalogue website for suppliers',
       priceId: 'website-catalog',
       body:
-        'Agricultural suppliers, equipment dealers and wholesalers can show their range with search and filtering, so buyers find the right product and then phone or email to order.',
+        'Feed, seed and equipment suppliers can put a whole range online with search and filtering. A farmer finds the product, then phones or emails to order.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Catalogue website detail',
     },
@@ -64,7 +65,7 @@ const page: AreaPage = {
       title: 'An online shop',
       priceId: 'ecommerce',
       body:
-        'For retailers and producers who want to sell beyond the Free State. The Basic package covers the store, the product catalogue and the payment gateway.',
+        'For retailers and producers who want customers beyond the Free State. The Basic package includes the online store, the payment gateway and the product catalogue.',
       href: '/pricing/ecommerce-pretoria',
       linkLabel: 'E-commerce website pricing',
     },
@@ -72,7 +73,7 @@ const page: AreaPage = {
       title: 'Local search set-up',
       priceId: 'seo-local-setup',
       body:
-        'Bloemfontein searches often include the suburb or the city. Local SEO set-up covers the business details and on-page signals that tell search engines where you work.',
+        'Someone looking for an attorney or a dentist often adds the suburb or the city to the search. This set-up is aimed at those searches.',
       href: '/pricing/seo-pretoria',
       linkLabel: 'SEO services and pricing',
     },
@@ -80,14 +81,14 @@ const page: AreaPage = {
       title: 'POPIA set-up',
       priceId: 'popia',
       body:
-        'A privacy policy, cookie consent banner and data handling notices for sites that collect personal information. This is practical set-up, not legal advice. Medical and legal practices in particular should check their own obligations with an adviser.',
+        'A contact form collects names and phone numbers, which is personal information. This set-up adds a privacy policy, a cookie consent banner and data handling notices. It is practical set-up, not legal advice, so check your professional obligations with an adviser.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'POPIA compliance set-up',
+      linkLabel: 'POPIA set-up',
     },
   ],
-  districtsHeading: 'Bloemfontein business areas we build for',
+  districtsHeading: 'Where Bloemfontein’s businesses are based',
   districtsIntro:
-    'Because we work remotely, your suburb never changes the price. The type of site tends to follow the area.',
+    'The suburb does not change the price, because the work is remote. The notes show what each area’s businesses tend to need from a site.',
   districts: [
     {
       name: 'Bloemfontein CBD',
@@ -99,7 +100,7 @@ const page: AreaPage = {
     },
     {
       name: 'Brandwag & the university area',
-      note: 'Student-facing businesses, tutoring, accommodation and education providers. Mobile-first sites that answer questions quickly.',
+      note: 'Student-facing businesses, tutoring, accommodation and education providers. Sites that load fast on a phone and answer a student’s first questions.',
     },
     {
       name: 'Langenhoven Park & Willows',
@@ -110,7 +111,7 @@ const page: AreaPage = {
       note: 'Light industrial, equipment and agricultural suppliers. Catalogue-style sites for buyers who know what they are looking for.',
     },
   ],
-  industriesHeading: 'Practical website notes for Bloemfontein sectors',
+  industriesHeading: 'What Bloemfontein’s sectors need from a website',
   industries: [
     {
       name: 'Legal and professional practices',
@@ -120,68 +121,68 @@ const page: AreaPage = {
     {
       name: 'Agricultural suppliers and services',
       body:
-        'Farmers search for a specific product or service and a phone number, often on a phone with limited signal. Keep pages light, lead with the product or service, and make the number tappable.',
+        'Someone looking for a part, a feed or a service wants the range and a phone number. Give each product group its own page, keep the pages light for a weak signal, and make the number tappable.',
     },
     {
       name: 'Education and training',
       body:
-        'Parents and students compare options. Put fees, dates and how to apply where they are easy to find, and keep term dates current. An out-of-date page loses enquiries.',
+        'A parent comparing schools wants fees, term dates and the application steps without hunting for them. Put them on one page and update it each term, because last year’s dates send enquiries elsewhere.',
     },
     {
       name: 'Medical and wellness practices',
       body:
-        'New patients look for the practitioner, location, hours and how to book. Make those the first things visible, and give each service its own page so it can be found in search.',
+        'A new patient wants to know who the practitioner is, where the rooms are and how to book. Put the name and the booking route first, then give each treatment its own page so it can be found in search.',
     },
   ],
   localWork: [],
-  processHeading: 'How a remote Bloemfontein website project runs',
+  processHeading: 'From first call to launch, for a Bloemfontein business',
   process: [
     {
-      title: 'A video call and a written scope',
-      body: 'We go through your business, your customers and the content you have. A written scope follows by email, with the pages, features and a fixed price.',
+      title: 'A call, then a written scope',
+      body: 'We start on a video call about your practice, school or supply business, who your customers are and what content exists. The written scope that follows by email lists the pages, the features and a fixed price.',
     },
     {
-      title: 'Design shared on a staging link',
-      body: 'You review the design on a private link on your own phone and laptop, and send changes as a marked-up PDF or on WhatsApp. Revision rounds are included.',
+      title: 'Design on a private link',
+      body: 'The design goes on a private link that you open on your own phone and laptop. Send changes as a marked-up PDF or on WhatsApp. Two rounds of changes are built into the quoted price.',
     },
     {
-      title: 'Content, build and testing',
-      body: 'We agree who supplies which text and photos and by when. The site is tested on mobile and desktop before launch.',
+      title: 'Content and testing',
+      body: 'Partner profiles and areas of work for a practice, term dates and fees for a school: we agree who supplies each piece and by when. Before launch we test the site on a phone and on a desktop.',
     },
     {
-      title: 'Launch, training and handover',
-      body: 'We put the site live, train you to edit it and hand over the administrator logins. Domain and hosting stay in your name.',
+      title: 'Launch',
+      body: 'The site goes live and you can update fees, hours and staff pages yourself, because content management is part of the three-, six- and nine-page packages.',
     },
   ],
   faqs: [
     {
       q: 'Is there a WL CreationX office in Bloemfontein?',
-      a: 'No. Our only studio is at 194 Bancor Ave, Waterkloof Glen, Pretoria. We have no staff, phone line or meeting room in Bloemfontein. Every Bloemfontein website is built remotely by the same team that serves our Pretoria clients.',
+      a: 'No. We have one studio, at 194 Bancor Ave in Waterkloof Glen, Pretoria, and nobody stationed in Bloemfontein: no staff, no phone line and no meeting room. The team that works with our Pretoria clients builds your site.',
     },
     {
       q: 'Why choose a Pretoria studio over a local Bloemfontein designer?',
-      a: 'Some clients prefer a local designer, and that is a fair choice. Clients who brief us usually want a fixed price for a stated number of pages, a written scope before work starts, and a studio that has built websites since 2013.',
+      a: 'Some businesses prefer a local designer, and that is a fair choice. What we offer is a fixed price for a stated number of pages, a written scope before work starts, and a studio founded in 2013.',
     },
     {
-      q: 'How much does a website cost?',
-      a: 'Packages are priced by page count and features, and the current rates are on this page. They are the same for every client. Hosting and domain registration are paid separately to the provider.',
+      q: 'How much does a website cost for a Bloemfontein business?',
+      a: `A three-page business website is ${randInline('website')}, a six-page site is ${rand('website-6')} and a catalogue website for a supplier is ${rand('website-catalog')}. The rates are the same for every client. The provider charges separately for hosting and domain registration.`,
     },
     {
       q: 'How long does a website take?',
-      a: 'Most projects take one to four weeks once your content is ready. Catalogue and e-commerce sites take longer. A rush service is available at 50% on top of the package price for delivery in five to seven business days.',
+      a: 'We do not give a standard timeline, because page count and the speed of your feedback change it. A practice with many partners has more profiles to supply than a sole practitioner.',
     },
     {
       q: 'Can we meet in person?',
-      a: 'Yes, at our studio in Waterkloof Glen, Pretoria, if you are travelling up the N1. Otherwise everything works well over video call.',
+      a: 'Yes, by arrangement, at our studio in Waterkloof Glen, Pretoria, if you are travelling up the N1. Phone or email first to book a time. Otherwise everything works well over video call.',
     },
     {
-      q: 'Will we own the website and the domain?',
-      a: 'Yes. The domain should be in your name or your company name, and at handover you receive the administrator logins. The design belongs to your business once the project is paid for.',
+      q: 'Who holds the domain and the logins?',
+      a: 'Ask any designer this before you sign. At WL CreationX the domain should be registered to you or your company, and the administrator logins come to you at launch.',
     },
   ],
-  closingHeading: 'Tell us what your website has to do',
+  closingHeading: 'Send a note about your practice or business',
   closing:
-    'Send a short note about your business and when you need the site live. We will arrange a video call, then send a written scope and a fixed quote you can approve from Bloemfontein.',
+    'Say what the site has to do and when you need it live. After a video call you get a written scope and a fixed quote to approve.',
 };
 
 export default page;

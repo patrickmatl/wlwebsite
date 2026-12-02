@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Copy Editing Services Pretoria & Joburg',
-  description: 'Copy editing from R250 per page for Pretoria and Johannesburg. We polish grammar, clarity, tone and style with tracked changes and revision rounds.',
+  description: META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/copy-editing-services-pretoria-johannesburg' },
   openGraph: {
     title: 'Copy Editing Services Pretoria & Joburg',
-    description: 'Copy editing from R250 per page for Pretoria and Johannesburg. We polish grammar, clarity, tone and style with tracked changes and revision rounds.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/copy-editing-services-pretoria-johannesburg',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

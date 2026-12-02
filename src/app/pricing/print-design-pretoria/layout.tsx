@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
   title: 'Print Design Pricing Pretoria',
-  description: 'Print design pricing from WL CreationX in Pretoria. Brochures, posters, business cards and print-ready artwork with itemised, transparent package rates.',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/print-design-pretoria',
   },
   openGraph: {
     title: 'Print Design Pricing Pretoria',
-    description: 'Print design pricing from WL CreationX in Pretoria. Brochures, posters, business cards and print-ready artwork with itemised, transparent package rates.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/print-design-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

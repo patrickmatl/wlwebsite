@@ -1,4 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Wedding and event invitation design, Cape Town. REMOTE from the Pretoria
@@ -14,7 +15,7 @@ const page: AreaPage = {
   linkLabel: 'Wedding invitation design for Cape Town couples',
   metaTitle: 'Wedding Invitation Design Cape Town | WL CreationX',
   metaDescription:
-    'Custom wedding invitation suites for Cape Town couples from R2,950: invitation, RSVP and information cards, a WhatsApp version and print-ready files. Designed remotely from Pretoria.',
+    `Wedding invitations for Cape Town couples ${randInline('invitation-suite')}, with an information card for directions and accommodation and a WhatsApp version for guests far away.`,
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Wedding Invitation Design for Cape Town Couples',
   lead:
@@ -23,12 +24,12 @@ const page: AreaPage = {
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Video call, email, PDF proofs' },
-    { label: 'Invitation suite', value: 'From R2,950' },
+    { label: 'Invitation suite', value: rand('invitation-suite') },
   ],
-  introHeading: 'Invitations for weddings in some of the most photographed venues in the country',
+  introHeading: 'Invitations for weddings at venues people travel to',
   intro: [
     'Cape Town couples are often marrying somewhere people travel to see: a wine farm in Stellenbosch or Franschhoek, a beach, a mountain-view venue, an old city building. Many guests come from other cities or countries, which changes what an invitation has to do. It must carry clear directions, accommodation and transport notes, and enough information for someone who has never been to the venue.',
-    'We design the invitation as part of a set: the main card, an RSVP card, and an information card with the practical details, plus a digital version for WhatsApp so that guests far away receive it the same day. The design is drawn from scratch around your venue and style, whether that is garden, coastal, vineyard or formal, and the files are prepared for your printer, with foil or emboss setup if you want a finish.',
+    'We design the invitation as part of a set: the main card, an RSVP card, and an information card with the practical details, plus a digital version for WhatsApp so that guests far away can receive it on their phones. The design is drawn from scratch around your venue and style, whether that is garden, coastal, vineyard or formal, and the files are prepared for your printer, with foil or emboss setup if you want a finish.',
     'Cape Town to our Pretoria studio is a long way, and nothing about invitation design needs the trip. We work by video call, and you receive PDF proofs. Printing is bought from trade printers and quoted separately, so you can use a Cape Town printer and see paper samples in person.',
   ],
   servicesHeading: 'Invitation services for Cape Town couples',
@@ -39,7 +40,7 @@ const page: AreaPage = {
       title: 'Wedding and event invitation suite',
       priceId: 'invitation-suite',
       body:
-        'Invitation concept and final artwork, RSVP and information card designs, a WhatsApp version and print-ready files, with foil or emboss setup where needed. The price depends on how many pieces you need.',
+        'The full suite: invitation concept and final artwork, RSVP and information card designs, a WhatsApp version for guests who are far away, and print-ready files with foil or emboss setup where needed. The price depends on how many pieces you need.',
       href: '/wedding-and-event-invitation-design-pretoria',
       linkLabel: 'Wedding and event invitation design',
     },
@@ -48,16 +49,16 @@ const page: AreaPage = {
       priceId: 'digital-flyer',
       body:
         'A single digital invitation for phones, suited to engagements, showers and relaxed celebrations.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      href: '/wedding-and-event-invitation-design-pretoria',
+      linkLabel: 'Wedding and event invitation design',
     },
     {
       title: 'Thank-you and greeting cards',
       priceId: 'greeting-card',
       body:
         'Matching thank-you cards after the day, with outside and inside artwork and a digital version.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      href: '/wedding-and-event-invitation-design-pretoria',
+      linkLabel: 'Wedding and event invitation design',
     },
     {
       title: 'Event signage',
@@ -70,7 +71,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Where Cape Town weddings happen',
   districtsIntro:
-    'All served remotely. The kinds of weddings we design for, by part of the Western Cape.',
+    'Winelands, beach and city venues each set the tone of the invitation.',
   districts: [
     {
       name: 'Stellenbosch, Franschhoek and Paarl',
@@ -129,11 +130,11 @@ const page: AreaPage = {
     },
     {
       title: 'The full suite',
-      body: 'RSVP and information cards and the digital version, refined within the rounds of changes in your quote.',
+      body: 'The RSVP and information cards and the digital version follow, refined within the rounds of changes in your quote.',
     },
     {
       title: 'Files for your printer',
-      body: 'Print-ready files for your local printer. Printing is quoted separately. Native working files are not included in the price and can be quoted separately.',
+      body: 'Print-ready files for your local printer. Printing is quoted separately.',
     },
   ],
   faqs: [
@@ -143,7 +144,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does a wedding invitation suite cost?',
-      a: 'From R2,950, depending on how many pieces the suite needs. It includes the invitation concept and final artwork, RSVP and information card designs, a WhatsApp version and print-ready files. Printing is separate.',
+      a: `${rand('invitation-suite')}, depending on how many pieces the suite needs. It includes the invitation concept and final artwork, RSVP and information card designs, a WhatsApp version and print-ready files. Printing is separate.`,
     },
     {
       q: 'Can I use a Cape Town printer?',
@@ -154,9 +155,10 @@ const page: AreaPage = {
       a: 'No. Every invitation is designed from scratch.',
     },
   ],
+  faqHeading: 'Questions about wedding invitations for Cape Town couples',
   closingHeading: 'Tell us about your wedding',
   closing:
-    'Send the date, the venue and the pieces you need. We will set up a video call and confirm a fixed price.',
+    'Tell us the date and venue and which pieces you need. We will arrange a video call and confirm a fixed price.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/wedding-invitation-design-guide-south-africa', label: 'Wedding invitation design guide' },
     { href: '/creative-industry-blog-pretoria/digital-wedding-invitations-and-whatsapp-guide', label: 'Digital wedding invitations guide' },

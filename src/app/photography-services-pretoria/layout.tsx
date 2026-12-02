@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Commercial Photographer in Pretoria',
-  description:
-    'Commercial photographer in Pretoria: product, corporate headshot, event, food and property photography, shot and retouched in-house. Get a quote.',
+  description: META_DESCRIPTION,
   keywords: [
     'photography pretoria',
     'photographer pretoria',
@@ -12,7 +12,6 @@ export const metadata: Metadata = {
     'product photography pretoria',
     'corporate headshots pretoria',
     'event photographer pretoria',
-    'food photography pretoria',
     'property photography pretoria',
   ],
   alternates: {
@@ -20,8 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Commercial Photographer in Pretoria | WL CreationX',
-    description:
-      'Product, corporate, event and food photography in Pretoria. Shot and retouched in-house by WL CreationX.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/photography-services-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

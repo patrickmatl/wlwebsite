@@ -4,9 +4,12 @@ import { sharedViewport } from '../shared-metadata';
 
 export const viewport = sharedViewport;
 
-const pageTitle = 'Contact Us | Graphic Design Pretoria';
+// An intent title that names the place. The head term "graphic design Pretoria" belongs to the home page
+// (CRITIC section 2), so this conversion page does not compete for it. With the root layout's
+// " | WL CreationX" suffix the title is 58 characters.
+const pageTitle = 'Contact Us | Design Studio, Waterkloof Glen';
 const pageDescription =
-  'Contact WL CreationX in Waterkloof Glen, Pretoria for a free consultation and quote on graphic design, branding and web design. Call, WhatsApp or email.';
+  'Contact WL CreationX in Waterkloof Glen, Pretoria for a quote on graphic design, branding and web design. Call, WhatsApp or email.';
 
 export const metadata: Metadata = {
   title: pageTitle,

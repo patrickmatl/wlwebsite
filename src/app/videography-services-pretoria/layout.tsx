@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Videography & Video Production Pretoria',
-  description:
-    'Video production in Pretoria: corporate video, event coverage, brand films, drone and product video, shot and edited in-house by WL CreationX. Get a quote.',
+  description: META_DESCRIPTION,
   keywords: [
     'videography pretoria',
     'video production pretoria',
@@ -20,8 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Videography & Video Production Pretoria | WL CreationX',
-    description:
-      'Corporate video, event coverage, brand films and drone work in Pretoria. Filmed and edited in-house by WL CreationX.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/videography-services-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

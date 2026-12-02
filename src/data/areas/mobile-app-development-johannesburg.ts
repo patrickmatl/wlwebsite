@@ -1,11 +1,13 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Mobile app development, Johannesburg. REMOTE from the Pretoria studio.
- * Same price rules as the Pretoria page: discovery R25,000 first, native app
- * prices are FROM prices and only after discovery, enterprise scoped on a call,
- * never quote an app from an email alone. Do not copy this entry for another
- * city.
+ * Same price rules as the Pretoria page: every price is read from the
+ * catalogue, discovery comes first, native app prices are FROM prices and only
+ * after discovery, enterprise is scoped on a call, never quote an app from an
+ * email alone. The catalogue's code-handover line is not shown (D2,
+ * OWNER-DECISIONS row 10). Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'design-service',
@@ -17,7 +19,7 @@ const page: AreaPage = {
   linkLabel: 'Mobile app development in Johannesburg',
   metaTitle: 'Mobile App Development Johannesburg | WL CreationX',
   metaDescription:
-    'Mobile app design and development for Johannesburg and Sandton businesses: app discovery R25,000, progressive web apps from R23,890, native iOS and Android apps after a written specification.',
+    `Mobile app development for Johannesburg businesses: client portals, field tools and start-ups. A paid discovery stage at ${rand('app-discovery')} comes before any native build.`,
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Mobile App Development for Johannesburg Businesses',
   lead:
@@ -25,18 +27,18 @@ const page: AreaPage = {
   ctaLabel: 'Talk to us about your app',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
-    { label: 'Discovery stage', value: 'R25,000' },
-    { label: 'Progressive web app', value: 'R23,890' },
+    { label: 'Discovery stage', value: rand('app-discovery') },
+    { label: 'Progressive web app', value: rand('pwa') },
   ],
   introHeading: 'Johannesburg has plenty of app ideas. The skill is choosing the right first version.',
   intro: [
-    'Johannesburg is where many of the country\'s start-ups, financial services firms, logistics operators and retailers are based, and a great many of them have an app idea. Some are customer-facing: booking, ordering, loyalty, payments. Others are internal: field service, inspections, stock, driver tracking. The ideas are good. The usual problem is scope, because an app can be a single useful screen or a year of work, and the two look identical in a one-line description.',
-    'That is why we begin with discovery. In a series of video sessions we pin down what the app must do, who uses it and what they do first. We document the features and user flows, draw every screen and write a specification that a developer can build and quote from. It is a fixed-price step, and the specification is yours, whether you go on to build with us or not.',
-    'With the specification in hand, the choice is clearer. Many Johannesburg businesses find that a progressive web app, which installs to the home screen and works offline for content already loaded, or a mobile-first website covers the first release at much lower cost. When a native iOS and Android app is the right answer, we build one, submit it to the stores and hand over the source code.',
+    'Johannesburg is home to start-ups, financial services firms, logistics operators and retailers, and any of them might have an app idea. Some ideas are customer-facing: booking, ordering, loyalty, payments. Others are internal: field service, inspections, stock, driver tracking. The usual problem is scope, because an app can be a single useful screen or a long build, and the two look identical in a one-line description.',
+    'That is why we begin with discovery. In a series of video sessions we pin down what the app must do, who uses it and what they do first. We document the features and user flows, draw every screen and write a specification that a developer can build and quote from. It is a fixed-price step.',
+    'With the specification in hand, the choice is clearer. A progressive web app, which installs to the home screen and works offline for content already loaded, or a mobile-first website can cover a first release at a lower cost. When a native iOS and Android app is the right answer, we build one and submit it to the stores.',
   ],
   servicesHeading: 'App services for Johannesburg businesses',
   servicesIntro:
-    'From the price list. Native app prices are FROM prices and only confirmed after discovery.',
+    'From the price list. The native app price is a starting figure, and the real one is confirmed after discovery.',
   services: [
     {
       title: 'App discovery and specification',
@@ -52,15 +54,15 @@ const page: AreaPage = {
       body:
         'An app-like experience that installs to the home screen, works offline for content already loaded, supports push notifications and needs no app-store submission.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Progressive web app price',
     },
     {
       title: 'Native app for iOS and Android',
       priceId: 'app-native-mvp',
       body:
-        'A cross-platform MVP build with the core features agreed at discovery, submitted to the Apple and Google stores, with the source code handed over. A from price, only after discovery.',
+        'A cross-platform MVP build with the core features agreed at discovery, submitted to the Apple and Google stores. A from price, only after discovery.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Native app MVP price',
     },
     {
       title: 'Custom mobile solution for operations',
@@ -68,12 +70,12 @@ const page: AreaPage = {
       body:
         'A custom mobile-web build around your workflow, with integration to your existing systems, an admin area and training on handover.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Custom mobile solution price',
     },
   ],
   districtsHeading: 'Where Johannesburg\'s app ideas come from',
   districtsIntro:
-    'All served remotely. The kinds of app we are asked about, by part of the city.',
+    'A Sandton firm may want a client portal, and an East Rand depot a tool that replaces paper forms.',
   districts: [
     {
       name: 'Sandton and Rosebank',
@@ -124,7 +126,7 @@ const page: AreaPage = {
     },
     {
       title: 'Discovery and specification',
-      body: 'Structured sessions by video call, then a written specification with wireframes. Fixed price, and you keep the specification.',
+      body: 'Structured sessions by video call, then a written specification with wireframes. Fixed price.',
     },
     {
       title: 'Build quote and design',
@@ -132,7 +134,7 @@ const page: AreaPage = {
     },
     {
       title: 'Build, test and launch',
-      body: 'We build, test with you and submit to the stores. The source code is handed over where the package includes it.',
+      body: 'We build, test with you and submit to the stores.',
     },
   ],
   faqs: [
@@ -142,7 +144,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does a mobile app cost?',
-      a: 'Discovery is R25,000 and produces a written specification. A progressive web app is R23,890. A native iOS and Android MVP starts from R185,000 and a native app with a backend and user accounts from R320,000, both only after discovery. Enterprise apps are scoped on a call.',
+      a: `Discovery is ${rand('app-discovery')} and produces a written specification. A progressive web app is ${rand('pwa')}. A native iOS and Android MVP starts ${randInline('app-native-mvp')} and a native app with a backend and user accounts ${randInline('app-native-full')}, both only after discovery. Enterprise apps are scoped on a call.`,
     },
     {
       q: 'Can you quote my app from a short description?',
@@ -153,6 +155,7 @@ const page: AreaPage = {
       a: 'Yes, in our native builds. Approval is decided by Apple and Google.',
     },
   ],
+  faqHeading: 'Questions about app development for Johannesburg businesses',
   closingHeading: 'Tell us about your app',
   closing:
     'Send the idea in a few sentences and who it is for. We will set up a video call and tell you what the right first step is.',

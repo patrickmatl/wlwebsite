@@ -16,32 +16,32 @@ const page: AreaPage = {
   linkLabel: 'Web design in Johannesburg & Sandton',
   metaTitle: 'Web Design Johannesburg & Sandton | WL CreationX',
   metaDescription:
-    'Business websites, online shops and catalogue sites for Johannesburg, Sandton and Randburg companies. Published page-count prices, built by our Pretoria studio since 2013.',
+    'Web design and online shops for Johannesburg, Sandton and Randburg consultancies, suppliers and retailers, from a Pretoria studio founded in 2013.',
   eyebrow: 'Johannesburg & Sandton · built in Pretoria',
   h1: 'Web Design for Johannesburg & Sandton Businesses',
   lead:
-    'WL CreationX builds business websites and online shops for companies in Johannesburg, Sandton, Rosebank and Randburg. We work with you remotely, by video call, WhatsApp and email, and our studio in Waterkloof Glen, Pretoria, is about 45 to 60 minutes up the N1 if you would like to meet in person.',
+    'WL CreationX is a Pretoria studio that builds business websites and online shops, and Johannesburg, Sandton, Rosebank and Randburg companies can commission one without anyone making the trip. We brief by video call, WhatsApp and email, and our studio in Waterkloof Glen, Pretoria, is about 45 to 60 minutes up the N1 if you would like to meet in person.',
   ctaLabel: 'Get a Johannesburg website quote',
   quickFacts: [
     { label: 'From our studio', value: 'About 45–60 min via the N1' },
     { label: 'Meetings', value: 'Video call, or at our Pretoria studio' },
-    { label: 'Typical build', value: 'One to four weeks once content is ready' },
+    { label: 'Pricing', value: 'Published by page count' },
   ],
   introHeading: 'A Johannesburg website that is priced before it is built',
   intro: [
-    'Johannesburg, or Joburg as most people say, is the most crowded market in the country for web design, and most agencies there quote by the hour. We quote by the page. A three-page site, a six-page site and a nine-page site each have a published price, and a catalogue or online shop has its own. You see the number and the scope before anything starts, and the project does not drift.',
-    'A lot of our Johannesburg work is for companies that sell to other companies: consultancies, engineering and industrial suppliers, financial advisers, and firms that live on tenders and referrals. Their buyers read a website to decide whether a supplier is serious. That means clear service pages, named people, proof of what you have done, and a contact route that does not take hunting for.',
-    'We are a Pretoria studio, not a Johannesburg one. The upside is that a lot of the work happens on a call with a staging link open on your screen, which most busy teams prefer, and if you would like to meet in person, you are welcome at our Pretoria studio.',
+    'Johannesburg, or Joburg as most people say, has no shortage of web design agencies. We quote by the page. A three-page site, a six-page site and a nine-page site each have a published price, and a catalogue or online shop has its own. You see the number and the scope before anything starts.',
+    'Many Johannesburg companies sell to other companies: consultancies, engineering and industrial suppliers, financial advisers, and firms that live on tenders and referrals. Their buyers read a website to decide whether a supplier is serious. That means clear service pages, named people, proof of what you have done, and a contact route that does not take hunting for.',
+    'We are a Pretoria studio, not a Johannesburg one. The upside is that much of the work happens on a call with a staging link open on your screen, and if you would like to meet in person, you can book a time at our Pretoria studio.',
   ],
-  servicesHeading: 'Websites Johannesburg businesses ask us to build',
+  servicesHeading: 'Website options for Johannesburg businesses',
   servicesIntro:
-    'Ordered by how often we are asked. Each price is the published rate for that package.',
+    'Each price is the published rate for that package.',
   services: [
     {
       title: 'A nine-page business website',
       priceId: 'website-9',
       body:
-        'Johannesburg firms usually need more than a brochure: separate pages for each service, a team page, a case-study or portfolio page, and contact. Nine pages gives each service its own page, which also gives search engines more specific pages to rank.',
+        'A Johannesburg firm that sells several services needs more than a brochure: separate pages for each service, a team page, a case-study or portfolio page, and contact. Nine pages lets each service have a page of its own, which gives search engines something specific to rank.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website design packages and prices',
     },
@@ -86,9 +86,9 @@ const page: AreaPage = {
       linkLabel: 'SEO services and pricing',
     },
   ],
-  districtsHeading: 'Johannesburg business areas we build for',
+  districtsHeading: 'Johannesburg business areas and what each needs',
   districtsIntro:
-    'We work with companies across the north and centre of the city, remotely. If you would like to meet in person, our Pretoria studio is about 45 to 60 minutes away.',
+    'Everything is done remotely from Pretoria, wherever you are in the north or centre of the city. If you would like to meet in person, our Pretoria studio is about 45 to 60 minutes away.',
   districts: [
     {
       name: 'Sandton & Rosebank',
@@ -121,7 +121,7 @@ const page: AreaPage = {
     {
       name: 'Financial services',
       body:
-        'Clients look for credibility and clarity. Make regulatory and registration details easy to find, keep the language plain, and separate pages for separate products so each can be found in search.',
+        'Clients look for credibility and clarity. Keep the language plain, make it easy to see who you are and how to reach a person, and give separate products separate pages so each can be found in search.',
     },
     {
       name: 'Industrial and engineering suppliers',
@@ -139,50 +139,46 @@ const page: AreaPage = {
   process: [
     {
       title: 'A kick-off meeting and a written scope',
-      body: 'We meet on video, or at our Pretoria studio if you prefer, to go through the business, the audience and the content. A written scope follows with the pages, features and a fixed price.',
+      body: 'We meet on video, or at our Pretoria studio by arrangement, to go through the business, the audience and the content. A written scope follows with the pages, features and a fixed price.',
     },
     {
       title: 'Design shared on a staging link',
-      body: 'You review the design on a private link on your own devices. Changes are collected in one marked-up PDF or on a call, and revision rounds are included.',
+      body: 'You review the design on a private link on your own devices. Changes are collected in one marked-up PDF or on a call. Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Content, build and testing',
       body: 'We agree who supplies which text and photos and by when. The site is tested on mobile and desktop before launch.',
     },
     {
-      title: 'Launch, training and handover',
-      body: 'We take the site live, train you to edit it and hand over the administrator logins. Domain and hosting stay in your name.',
+      title: 'Launch and handover',
+      body: 'We take the site live and hand over the administrator logins. Content management is part of the three-, six- and nine-page packages.',
     },
   ],
   faqs: [
     {
       q: 'You are in Pretoria. Can you really build a site for a Johannesburg business?',
-      a: 'Yes. We work with Johannesburg and Sandton clients remotely, with a staging link open on your screen and a call to talk it through, which most busy teams prefer. If you would like to meet in person, our studio in Pretoria is about 45 to 60 minutes up the N1.',
+      a: 'Yes. Johannesburg and Sandton projects run remotely, with a staging link open on your screen and a call to talk it through. If you would like to meet in person, our studio in Pretoria is about 45 to 60 minutes up the N1.',
     },
     {
       q: 'Is there a WL CreationX office in Johannesburg?',
-      a: 'No. We have one studio, at 194 Bancor Ave, Waterkloof Glen, Pretoria. Every website is designed and built there by our own team.',
+      a: 'No. We have one studio, at 194 Bancor Ave, Waterkloof Glen, Pretoria.',
     },
     {
       q: 'How much does a website cost?',
-      a: 'The package prices on this page are the published rates, and they are the same for every client. Hosting and domain registration are paid separately to the provider. Our website cost guide explains what changes the price.',
-    },
-    {
-      q: 'How long will it take?',
-      a: 'Most projects take one to four weeks once your content is ready. Catalogue and e-commerce sites take longer. A rush service is available at 50% on top of the package price for delivery in five to seven business days.',
+      a: 'The package prices on this page are our published rates. Hosting and domain registration are paid separately to the provider. Our website cost guide explains what changes the price.',
     },
     {
       q: 'Can you rebuild or improve a website we already have?',
-      a: 'Yes. Start with a technical SEO audit if the aim is to be found in search, or brief a rebuild if the site no longer fits the business. We will tell you honestly which makes sense.',
+      a: 'Yes. Start with a technical SEO audit if the aim is to be found in search, or brief a rebuild if the site no longer fits the business. We will say which one we think makes sense.',
     },
     {
-      q: 'Will we own the site and the domain?',
-      a: 'Yes. Your domain should be in your name or your company name, and at handover you receive the administrator logins. The design belongs to your business once the project is paid for.',
+      q: 'Who holds the domain and the logins?',
+      a: 'The domain should be registered to you or your company, and we hand over the administrator logins when the site goes live.',
     },
   ],
   closingHeading: 'Let us scope your website',
   closing:
-    'Tell us what the site has to do and when you need it live. We will arrange a call or a meeting, then send a written scope and a fixed quote.',
+    'Tell us what the site has to do and the date you need it live. We will arrange a call or a meeting, then send a written scope and a fixed quote.',
 };
 
 export default page;

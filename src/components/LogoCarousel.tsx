@@ -7,7 +7,9 @@ import Image from 'next/image';
 const LOGO_COUNT = 18; // Updated to match actual number of images
 const LOGOS = Array.from({ length: LOGO_COUNT }, (_, i) => ({
   path: `/images/clients/Client${i + 1}.webp`,
-  alt: `Client logo ${i + 1} – graphic design agency Pretoria – WL CreationX`
+  // A plain label. The old alt text repeated a keyword phrase on all 36 images.
+  // Which of these marks are real, permitted clients is an open owner question (D6).
+  alt: `Client logo ${i + 1}`
 }));
 
 export default function LogoCarousel() {
@@ -43,9 +45,7 @@ export default function LogoCarousel() {
                 alt={logo.alt}
                 fill
                 sizes="(max-width: 768px) 80px, 128px"
-                className={`object-contain transition-opacity duration-300 ${
-                  isLoaded[logo.path] ? 'opacity-60 hover:opacity-100' : 'opacity-0'
-                }`}
+                className="object-contain transition-opacity duration-300 opacity-60 hover:opacity-100"
                 onLoad={() => handleImageLoad(logo.path)}
                 loading="lazy"
                 quality={75}
@@ -68,12 +68,10 @@ export default function LogoCarousel() {
               )}
               <Image
                 src={logo.path}
-                alt={logo.alt}
+                alt=""
                 fill
                 sizes="(max-width: 768px) 80px, 128px"
-                className={`object-contain transition-opacity duration-300 ${
-                  isLoaded[logo.path] ? 'opacity-60 hover:opacity-100' : 'opacity-0'
-                }`}
+                className="object-contain transition-opacity duration-300 opacity-60 hover:opacity-100"
                 onLoad={() => handleImageLoad(logo.path)}
                 loading="lazy"
                 quality={75}

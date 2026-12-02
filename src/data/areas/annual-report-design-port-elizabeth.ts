@@ -13,34 +13,34 @@ const page: AreaPage = {
   slug: 'annual-report-design-port-elizabeth',
   placeName: 'Gqeberha (Port Elizabeth)',
   linkLabel: 'Annual report design in Gqeberha',
-  metaTitle: 'Annual Report Design Gqeberha (Port Elizabeth) | WL CreationX',
+  metaTitle: 'Annual Report Design Port Elizabeth | WL CreationX',
   metaDescription:
-    'Annual report design for Gqeberha and Nelson Mandela Bay manufacturers, port and logistics businesses, municipal bodies and education institutions, run remotely from Pretoria.',
+    'Annual report design for Gqeberha (Port Elizabeth) manufacturers, port operators, municipal bodies and education institutions, run remotely from Pretoria.',
   eyebrow: 'Gqeberha & Nelson Mandela Bay · remote from Pretoria',
   h1: 'Annual Report Design in Gqeberha (Port Elizabeth)',
   lead:
     'WL CreationX designs annual reports, integrated reports and sustainability reports for organisations in Gqeberha, Kariega and the Nelson Mandela Bay metro: component and vehicle manufacturers, port and logistics operators, municipal bodies and education institutions. The studio is in Pretoria, so Eastern Cape projects run remotely.',
   ctaLabel: 'Get a Gqeberha report quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Operating since', value: '2013' },
+    { label: 'Studio', value: 'Pretoria, no Eastern Cape office' },
+    { label: 'Proofs', value: 'Numbered PDFs by email' },
+    { label: 'Founded', value: '2013' },
   ],
   introHeading: 'Reporting for a manufacturing and port economy',
   intro: [
     'Nelson Mandela Bay is known for its automotive and component manufacturing, its port and the special economic zone at Coega, and a municipal and education sector that reports to councils and funders. Many of its companies report upward to head offices or to international customers, who ask for specific data: output, safety, energy, water and local procurement.',
     'That shapes the design brief. Manufacturers need dense data made legible: production and safety figures on a consistent set of charts, process diagrams that explain a plant in one page, and ESG data that a customer’s procurement team can find without reading the whole document. Public bodies need prescribed structures made readable for residents.',
-    'We run every project from our Pretoria studio. Briefings and reviews take place by video call and email, proofs travel as numbered PDFs, and finished copies are printed here and couriered, or supplied as press files to an Eastern Cape printer.',
+    'A report for the Bay is run from our Pretoria studio, with calls and email for briefings and reviews and numbered PDFs for proofs. Printing is bought in from trade printers, so finished copies can be produced in Gauteng and couriered, or supplied as press files to an Eastern Cape printer.',
   ],
   servicesHeading: 'Reporting services for Gqeberha organisations',
   servicesIntro:
-    'These are the services Eastern Cape clients tend to ask for, in the order they usually appear in a project.',
+    'These suit Nelson Mandela Bay organisations, with the core report first and the supporting pieces after it.',
   services: [
     {
       title: 'Annual reports with full financials',
       priceId: 'annual-report-large',
       body:
-        'For companies, entities and public bodies publishing complete financial statements with operational and governance sections. Priced by page band, with the statements set from your finance team’s working files.',
+        'For a component manufacturer, a port operator or a public body that publishes complete financial statements with operational and governance sections. Pricing follows the page band, and the statements are typeset from the files your finance team and auditors work in.',
       href: '/pricing/annual-report-design-and-print-pretoria',
       linkLabel: 'Annual report design and print',
     },
@@ -48,7 +48,7 @@ const page: AreaPage = {
       title: 'Integrated reports',
       priceId: 'integrated-report',
       body:
-        'For larger groups reporting on strategy, material matters and risk with their financials. Scoped on a call, since the volume of content decides the work.',
+        'A larger group or a subsidiary reporting to a head office on strategy, material matters and risk. Scoped on a call, because the volume of content decides the work.',
       href: '/pricing/annual-report-design-and-print-pretoria',
       linkLabel: 'Integrated report scope',
     },
@@ -73,21 +73,21 @@ const page: AreaPage = {
       priceId: 'company-profile',
       body:
         'For suppliers who need to present capability, certifications and capacity to a customer’s procurement team or to a tender panel.',
-      href: '/pricing/marketing-materials-pretoria',
+      href: '/company-profile-design-pretoria',
       linkLabel: 'Company profile design',
     },
     {
       title: 'Results and AGM presentations',
       priceId: 'powerpoint',
       body:
-        'Board, council and funder slides that reuse the report’s own charts, so the screen and the page agree.',
+        'Slides for a board or a head-office review, with charts taken straight from the report so nothing has to be redrawn.',
       href: '/pricing/presentation-design-services-pretoria',
       linkLabel: 'Presentation design',
     },
   ],
   districtsHeading: 'Where Nelson Mandela Bay’s reports come from',
   districtsIntro:
-    'All served remotely. Each note describes the organisations clustered in that area and what their reports usually need.',
+    'Nothing changes with the suburb. The notes describe who is clustered where in the Bay and what their reports tend to need.',
   districts: [
     {
       name: 'Newton Park and Walmer',
@@ -125,7 +125,7 @@ const page: AreaPage = {
     {
       name: 'Municipal and provincial bodies',
       body:
-        'Keep the prescribed structure and add a short plain-language overview up front. Use one set of symbols for achieved and not achieved, and consider isiXhosa and Afrikaans summaries where your communities need them.',
+        'The prescribed structure stays as it is, with a short plain-language overview in front of it. One set of symbols for achieved and not achieved keeps the performance pages consistent, and isiXhosa and Afrikaans summaries are worth considering where your communities would read them.',
     },
     {
       name: 'Education and training institutions',
@@ -134,29 +134,29 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'The production timeline for a Gqeberha report',
+  processHeading: 'How a Gqeberha report moves from brief to print',
   process: [
     {
-      title: 'Briefing by video call',
-      body: 'We agree the audience, the contents and the approvers, then build a page plan with owners and dates.',
+      title: 'Brief and page plan',
+      body: 'A video call covers the audience, the contents and the approvers, including any head-office review. A page plan with owners and dates comes out of it.',
     },
     {
-      title: 'Design system and sample pages',
-      body: 'A cover, a section opener, a narrative page, a data page and a financial statement page, reviewed together before the rest is laid out.',
+      title: 'Sample pages',
+      body: 'Five sample pages go to you for review: a cover, an opener, a text page, a data page and a financials page. If a group template applies, the samples are built inside it.',
     },
     {
       title: 'Typesetting and correction rounds',
-      body: 'Content is laid out from your approved Word and Excel files. Corrections come back as comments on numbered PDF proofs.',
+      body: 'Content is laid out from the final files your finance team and auditors approve. Corrections come back as comments on numbered PDF proofs.',
     },
     {
       title: 'Print and delivery',
-      body: 'We print in Pretoria and courier the copies to Gqeberha, or send press-ready files to an Eastern Cape printer, and deliver accessible digital versions at the same time.',
+      body: 'Trade printers handle the printing, which is quoted separately. Copies are couriered to Gqeberha, or press-ready files go to an Eastern Cape printer. A screen PDF, any accessible PDF and the online edition are prepared alongside the print files.',
     },
   ],
   faqs: [
     {
       q: 'Do you have an office in Gqeberha?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. You deal directly with the designers here by video call, phone and email. If a site visit is needed, for example to photograph a plant, it can be arranged by agreement and is quoted separately.',
+      a: 'No. WL CreationX has one studio, the Pretoria one on Bancor Avenue, and nobody stationed in the Eastern Cape. Calls, phone and email cover the day-to-day. A visit to photograph a plant is possible by arrangement, with the travel costed and agreed first.',
     },
     {
       q: 'Our head office sets the report template. Can you work inside it?',
@@ -164,20 +164,20 @@ const page: AreaPage = {
     },
     {
       q: 'Can you set financial statements from our auditors’ files?',
-      a: 'Yes. Word and Excel versions are best, since they can be imported and styled without retyping. If only a PDF exists, we can still work from it, but it takes longer and every figure needs extra checking.',
+      a: 'Yes. The working files your auditors send are best, since they can be imported and styled without retyping. A PDF-only job can be done, but every figure has to be checked against the source again.',
     },
     {
-      q: 'How much time should we allow?',
-      a: 'Count backwards from the date the report must be published and allow for approvals, which usually take longer than layout. A mid-length report is a matter of weeks.',
+      q: 'How do we fit head-office approval into the schedule?',
+      a: 'Add the head-office review to the plan, and count backwards from the date the report must be published, because approvals usually take longer than layout. Tell us the date at the start and we will say honestly whether it is realistic.',
     },
     {
-      q: 'Can you deal with ESG data our customers request?',
-      a: 'We lay out and visualise the data you supply. The figures, their sources and any claims are your responsibility, and we do not provide assurance.',
+      q: 'Can you present the ESG data our customers request?',
+      a: 'The data stays yours to verify. We chart and lay out whatever you supply, and we give no assurance on figures or claims.',
     },
   ],
-  closingHeading: 'Tell us about your report',
+  closingHeading: 'Send the template and the publication date',
   closing:
-    'Send your year-end, your publication date and a copy of any previous report or group template. We will set up a video call, propose a plan and send a fixed quote.',
+    'Send your year-end, your publication date and a copy of any previous report or group template. A video call, a proposed plan and a fixed quote follow.',
 };
 
 export default page;

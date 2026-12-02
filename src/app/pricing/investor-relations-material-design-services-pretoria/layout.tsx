@@ -1,13 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { INVESTOR_RELATIONS_META_DESCRIPTION } from '@/data/faqs/pricing-investor-relations';
 
+// The description is built from pricing.ts, so it cannot quote a price the catalogue does not hold.
 export const metadata: Metadata = {
   title: 'Investor Relations Material Design Pretoria',
-  description: 'Investor relations design in Pretoria from R5,000. Investor decks, shareholder reports and AGM presentations with clear financial data visualization.',
+  description: INVESTOR_RELATIONS_META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/investor-relations-material-design-services-pretoria' },
   openGraph: {
     title: 'Investor Relations Material Design Pretoria',
-    description: 'Investor relations design in Pretoria from R5,000. Investor decks, shareholder reports and AGM presentations with clear financial data visualization.',
+    description: INVESTOR_RELATIONS_META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/investor-relations-material-design-services-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

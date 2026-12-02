@@ -12,6 +12,9 @@
 
 export const BUSINESS = {
   name: 'WL CreationX',
+  // The spelling Google shows for the business. It is the same name with
+  // different capitals, so listing it as an alternate name ties the two together.
+  alternateName: 'WL Creationx',
   legalName: 'WL CreationX',
   url: 'https://wlcreationx.co.za',
   logo: 'https://wlcreationx.co.za/images/brand/logo-512.png',
@@ -65,24 +68,17 @@ export const BUSINESS = {
     'https://www.linkedin.com/company/wlcreationx',
   ],
 
+  // Where the studio works. Same rule as the coverage wording on every page:
+  // in person only in the Pretoria metro (the owner confirmed on 2026-11-30 that
+  // Centurion and Pretoria East count as Pretoria), and everywhere else in
+  // South Africa remotely by default. On-site work outside the metro is by
+  // arrangement, with travel costed and agreed first, so no other city, suburb
+  // or province is listed here. Remote areas are described on their own pages.
   areaServed: [
-    'Pretoria',
-    'Pretoria East',
-    'Pretoria North',
-    'Pretoria West',
-    'Centurion',
-    'Hatfield',
-    'Brooklyn',
-    'Menlyn',
-    'Arcadia',
-    'Silver Lakes',
-    'Lynnwood',
-    'Waterkloof',
-    'Johannesburg',
-    'Sandton',
-    'Midrand',
-    'Gauteng',
-    'South Africa',
+    { '@type': 'City', name: 'Pretoria' },
+    { '@type': 'City', name: 'Centurion' },
+    { '@type': 'Place', name: 'Pretoria East' },
+    { '@type': 'Country', name: 'South Africa' }, // remote work
   ],
 } as const;
 
@@ -115,6 +111,28 @@ export const GEO = {
   longitude: BUSINESS.geo.longitude,
 } as const;
 
+/**
+ * Map and directions links for the studio, built from the verified pin and
+ * Place ID. New code that links to directions imports this object and builds
+ * nothing of its own.
+ *
+ * FindUs.tsx imports it too, so the map block, the footer and any new directions link
+ * read one copy.
+ *
+ * To use the listing's own embed URL from Google Maps ("Share, Embed a map"),
+ * change `embed` only.
+ */
+export const MAP_LINKS = {
+  /** Directions in Google Maps, tied to the verified Business Profile. */
+  google: `https://www.google.com/maps/dir/?api=1&destination=${BUSINESS.geo.latitude},${BUSINESS.geo.longitude}&destination_place_id=${BUSINESS.googlePlaceId}`,
+  /** Directions in Apple Maps. */
+  apple: `https://maps.apple.com/?daddr=${BUSINESS.geo.latitude},${BUSINESS.geo.longitude}&q=${encodeURIComponent(BUSINESS.name)}`,
+  /** Directions in Waze. */
+  waze: `https://waze.com/ul?ll=${BUSINESS.geo.latitude},${BUSINESS.geo.longitude}&navigate=yes`,
+  /** Source for the embedded map (an iframe), a pin at the studio. */
+  embed: `https://www.google.com/maps?q=${BUSINESS.geo.latitude},${BUSINESS.geo.longitude}&z=16&output=embed`,
+} as const;
+
 /** Schema.org OpeningHoursSpecification array. */
 export const OPENING_HOURS = BUSINESS.openingHours.map((h) => ({
   '@type': 'OpeningHoursSpecification',
@@ -131,6 +149,7 @@ export const LOCAL_BUSINESS = {
   '@type': 'LocalBusiness',
   '@id': `${BUSINESS.url}/#business`,
   name: BUSINESS.name,
+  alternateName: BUSINESS.alternateName,
   url: BUSINESS.url,
   image: BUSINESS.ogImage,
   telephone: BUSINESS.phoneDisplay,
@@ -138,6 +157,20 @@ export const LOCAL_BUSINESS = {
   address: POSTAL_ADDRESS,
   geo: GEO,
   openingHoursSpecification: OPENING_HOURS,
+  // How to reach the studio. The number, email and hours are the same ones
+  // published above; nothing here is a second set of contact details. The site
+  // is in English, so English is the only language listed.
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: BUSINESS.phoneDisplay,
+      email: BUSINESS.email,
+      areaServed: BUSINESS.address.countryCode,
+      availableLanguage: ['English'],
+      hoursAvailable: OPENING_HOURS,
+    },
+  ],
   sameAs: BUSINESS.sameAs,
   areaServed: BUSINESS.areaServed,
   foundingDate: String(BUSINESS.foundedYear),

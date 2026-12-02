@@ -1,8 +1,11 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Wedding and event invitation design, Johannesburg. REMOTE from the Pretoria
- * studio. Printing quoted separately. Do not copy this entry for another city.
+ * studio. Printing quoted separately. The certificate line that promises file
+ * fields is not shown (D2, OWNER-DECISIONS row 10). Do not copy this entry for
+ * another city.
  */
 const page: AreaPage = {
   kind: 'design-service',
@@ -14,7 +17,7 @@ const page: AreaPage = {
   linkLabel: 'Wedding invitation design for Johannesburg couples',
   metaTitle: 'Wedding Invitation Design Johannesburg | WL CreationX',
   metaDescription:
-    'Custom wedding and event invitation suites for Johannesburg and Sandton from R2,950: invitation, RSVP and information cards, a WhatsApp version and print-ready files.',
+    `Wedding and event invitations for Johannesburg ${randInline('invitation-suite')}, with RSVP and information cards for long guest lists. Proofs come as PDFs.`,
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Wedding and Event Invitation Design in Johannesburg',
   lead:
@@ -23,11 +26,11 @@ const page: AreaPage = {
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Video call, email, PDF proofs' },
-    { label: 'Invitation suite', value: 'From R2,950' },
+    { label: 'Invitation suite', value: rand('invitation-suite') },
   ],
   introHeading: 'Big guest lists, many languages, and a lot of moving parts',
   intro: [
-    'Johannesburg weddings and functions tend to be big. Guest lists run to hundreds, families come from several provinces and countries, and a single event often involves more than one ceremony: a traditional ceremony, a church or civil service, a reception. An invitation has to carry that complexity without looking crowded, and it often needs to be read by people in more than one language.',
+    'Johannesburg weddings and functions can be big. Guest lists can be long, families may come from several provinces and countries, and a single event can involve more than one ceremony: a traditional ceremony, a church or civil service, a reception. An invitation has to carry that complexity without looking crowded, and it may need to be read by people in more than one language.',
     'We design the suite to organise the information: a main invitation with the essentials, an RSVP card with a clear deadline and response route, and an information card for the programme, venues, dress and transport. A digital version for WhatsApp means the invitation reaches everyone quickly, which matters when the guest list is long and spread out. Corporate functions get the same care, with the host brand\'s colours and a link or QR code for responses.',
     'Johannesburg is close to our studio in Pretoria, but invitation design is a remote service. You send the wording and preferences, we send PDF proofs, and you review them on screen. Printing is quoted separately and can be done by a printer near you.',
   ],
@@ -48,29 +51,29 @@ const page: AreaPage = {
       priceId: 'digital-flyer',
       body:
         'Digital invitations for launches, award evenings and year-end functions, designed in your brand and sized for phones.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      href: '/wedding-and-event-invitation-design-pretoria',
+      linkLabel: 'Wedding and event invitation design',
     },
     {
-      title: 'Certificates and programmes',
+      title: 'Certificates',
       priceId: 'certificate-design',
       body:
-        'Award certificates for functions, with editable name and date fields and print-ready files.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+        'Award certificates for functions: two unique options and one final concept, with print-ready files and foil or seal setup where needed.',
+      href: '/wedding-and-event-invitation-design-pretoria',
+      linkLabel: 'Wedding and event invitation design',
     },
     {
-      title: 'Event banners and signage',
+      title: 'Event banners',
       priceId: 'pullup-banner',
       body:
-        'Welcome banners and directional signs, designed to match the invitation.',
+        'Welcome banners, designed to match the invitation.',
       href: '/banner-design-pretoria',
       linkLabel: 'Banner design',
     },
   ],
   districtsHeading: 'Where Johannesburg celebrations come from',
   districtsIntro:
-    'All served remotely. The kinds of events we design for, by part of the city.',
+    'Hotel, lodge and traditional ceremonies each have a different programme to fit on a card.',
   districts: [
     {
       name: 'Sandton, Bryanston and Rosebank',
@@ -133,7 +136,7 @@ const page: AreaPage = {
     },
     {
       title: 'Files for your printer',
-      body: 'Print-ready files for your printer. Printing is quoted separately. Native working files are not included in the price and can be quoted separately.',
+      body: 'Print-ready files for your printer. Printing is quoted separately.',
     },
   ],
   faqs: [
@@ -143,7 +146,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does a wedding invitation suite cost?',
-      a: 'From R2,950, depending on how many pieces the suite needs. Printing is separate.',
+      a: `${rand('invitation-suite')}, and the final price depends on the number of pieces. Printing is separate.`,
     },
     {
       q: 'Can the invitation be in more than one language?',
@@ -154,6 +157,7 @@ const page: AreaPage = {
       a: 'Yes, a WhatsApp version is part of the wedding and event suite.',
     },
   ],
+  faqHeading: 'Questions about invitations for Johannesburg events',
   closingHeading: 'Tell us about your event',
   closing:
     'Send the date, the venue and the pieces you need. We will set up a video call and confirm a fixed price.',

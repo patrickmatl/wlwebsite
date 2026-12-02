@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Footer from './Footer';
 import { AudioPlaybackProvider } from './AudioContext';
+import { isAppPath } from '@/lib/schema';
 
 const CustomCursor = dynamic(() => import('./CustomCursor'), {
   ssr: false,
@@ -16,6 +17,14 @@ const CustomCursor = dynamic(() => import('./CustomCursor'), {
 // not run JavaScript — saw no site structure at all on any of the 69 indexed
 // pages. The component reads no browser API during render; its only effect is
 // a route-change menu close.
+//
+// Still a dynamic import, not a static one, and that is deliberate. Navigation
+// imports framer-motion, and in the production build the dynamic import pulls in
+// that chunk (about 110 KB) next to the component's own ~10 KB. A static import
+// would move all of it into the layout's critical path, so every page would
+// download and run it before it hydrates. As it is, the browser fetches it at
+// low priority once the page is usable. The server HTML already holds every link
+// either way.
 const Navigation = dynamic(() => import('./Navigation'));
 
 interface ClientRootWrapperProps {
@@ -41,21 +50,24 @@ export default function ClientRootWrapper({ children, areaLinks = [] }: ClientRo
    * The SEO reason the nav is server-rendered at all does not apply here:
    * every route below is noindex, so there is nothing for a crawler to follow.
    */
-  const isApp = pathname?.startsWith('/studio') || pathname?.startsWith('/portal');
+  // The first path segment, not a string prefix: a marketing slug that merely
+  // starts with "studio" or "portal" (/studio-photography-pretoria) is a page of
+  // the site and must keep its navigation and footer. DeferredUI asks the same
+  // function.
+  const isApp = isAppPath(pathname);
 
-  const [mounted, setMounted] = useState(false);
+  // Both start false, so the server HTML and the first client render agree and
+  // the cursor slot is empty until the effect below has read the media queries.
+  // There is no separate "mounted" flag: hasFinePointer cannot be true before
+  // that effect has run.
   const [hasFinePointer, setHasFinePointer] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    // Handle hydration mismatch by deferring state updates
-    const timer = setTimeout(() => {
-      setMounted(true);
-      const finePointerMq = window.matchMedia('(pointer: fine)');
-      const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      setHasFinePointer(finePointerMq.matches);
-      setPrefersReducedMotion(reducedMotionMq.matches);
-    }, 0);
+    const finePointerMq = window.matchMedia('(pointer: fine)');
+    const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setHasFinePointer(finePointerMq.matches);
+    setPrefersReducedMotion(reducedMotionMq.matches);
 
     const handlePointerChange = (e: MediaQueryListEvent) => {
       setHasFinePointer(e.matches);
@@ -64,58 +76,54 @@ export default function ClientRootWrapper({ children, areaLinks = [] }: ClientRo
     const handleMotionChange = (e: MediaQueryListEvent) => {
       setPrefersReducedMotion(e.matches);
     };
-    
-    const finePointerMq = window.matchMedia('(pointer: fine)');
-    const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     finePointerMq.addEventListener('change', handlePointerChange);
     reducedMotionMq.addEventListener('change', handleMotionChange);
-    
+
     return () => {
-      clearTimeout(timer);
       finePointerMq.removeEventListener('change', handlePointerChange);
       reducedMotionMq.removeEventListener('change', handleMotionChange);
     };
   }, []);
 
-  // During SSR and initial mount, return a minimal layout.
-  //
-  // The Footer is included here as well as below: it has no browser-only
-  // dependencies, and leaving it out meant the site's internal links were
-  // absent from the server-rendered HTML entirely.
-  //
-  // Navigation is here for the same reason, and it is the bigger half of that
-  // bug. This branch is what a crawler receives, and until now it contained no
-  // navigation at all — so the site's entire internal link graph was whatever
-  // the footer happened to list. That is why an audit found the digital
-  // marketing page linked from 0 of 65 pages while sitting in the sitemap at
-  // priority 0.85.
-  //
-  // Navigation only needs the browser for its overlay, which is state-driven
-  // and starts closed, so rendering it on the server costs nothing and emits
-  // the visible desktop nav into the HTML where it can actually be followed.
-  // CustomCursor stays out: it genuinely requires pointer APIs.
   if (isApp) {
     return <AudioPlaybackProvider>{children}</AudioPlaybackProvider>;
   }
 
-  if (!mounted) {
-    return (
-      <AudioPlaybackProvider>
-        <Navigation />
-        {children}
-        <Footer areaLinks={areaLinks} />
-      </AudioPlaybackProvider>
-    );
-  }
-
+  // ONE return for every render, with a key on every slot.
+  //
+  // This used to be two returns. Before mount it gave Navigation, page,
+  // Footer. After mount it gave CustomCursor, Navigation, page, Footer. React
+  // matches unkeyed children by position, so the cursor slot appearing at the
+  // front moved every other child along by one. Each new child then met an
+  // old child of a different kind at its position, and React threw all three
+  // old subtrees away and built them again: Navigation, the whole page and
+  // Footer. That happened once per page load, right after hydration, so page
+  // effects ran twice and the hero video was created twice. Keys tie each
+  // child to its own identity, and the cursor, the only slot that comes and
+  // goes, sits last so nothing moves. This is reasoned from React's rules;
+  // confirm it in a browser (a mount count in a page-level client component)
+  // before relying on it.
+  //
+  // The server HTML is the same as before: until mount the cursor slot is
+  // empty, so a crawler still gets Navigation, page and Footer.
+  //
+  // Footer and Navigation are rendered on the server on purpose. Footer has no
+  // browser-only dependencies, and leaving it out meant the site's internal
+  // links were absent from the server HTML entirely. Navigation is the bigger
+  // half of that: an audit once found the digital marketing page linked from 0
+  // of 65 pages because the crawler's HTML held no navigation at all. It only
+  // needs the browser for its overlay, which is state-driven and starts
+  // closed, so rendering it on the server costs nothing and puts the desktop
+  // nav where it can be followed. Footer is visible on every page, homepage
+  // included. CustomCursor stays client-only: it genuinely requires pointer
+  // APIs.
   return (
     <AudioPlaybackProvider>
-      {hasFinePointer && !prefersReducedMotion && mounted && <CustomCursor />}
-      <Navigation />
-      {children}
-      {/* Visible on every page, homepage included. Previously the homepage got
-          only the `hidden` copy in layout.tsx, i.e. links for crawlers only. */}
-      <Footer areaLinks={areaLinks} />
+      <Navigation key="site-navigation" />
+      <Fragment key="page">{children}</Fragment>
+      <Footer key="site-footer" areaLinks={areaLinks} />
+      {hasFinePointer && !prefersReducedMotion ? <CustomCursor key="custom-cursor" /> : null}
     </AudioPlaybackProvider>
   );
 }

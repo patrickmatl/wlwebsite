@@ -1,4 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Video editing, Cape Town. Served REMOTELY from the Pretoria studio: the
@@ -14,22 +15,22 @@ const page: AreaPage = {
   linkLabel: 'Video editing services in Cape Town',
   metaTitle: 'Video Editing Services Cape Town | WL CreationX',
   metaDescription:
-    'Video editing for Cape Town tourism, wine, film and content businesses from R1,950: upload the footage, we cut, grade, caption and subtitle it. Run remotely from the Pretoria studio.',
+    `Cape Town wine estates and tour operators can send footage for cutting and grading ${randInline('video-edit-only')}, with English and Afrikaans subtitles ${randInline('video-subtitles')}.`,
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Video Editing Services in Cape Town',
   lead:
-    'WL CreationX edits video for tourism operators, wine estates, restaurants, creators and production companies in Cape Town and the Western Cape. You upload the footage, we cut, grade, caption and subtitle it, and you review online. The studio is in Pretoria, so Cape Town projects are fully remote.',
+    'WL CreationX edits video for tourism operators, wine estates, restaurants, creators and production companies in Cape Town and the Western Cape. You upload the footage, we cut and grade it, and you review online. The studio is in Pretoria, so Cape Town projects are fully remote.',
   ctaLabel: 'Get a Cape Town editing quote',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Upload, review online' },
-    { label: 'Edit-only from', value: 'R1,950' },
+    { label: 'Edit-only', value: rand('video-edit-only') },
   ],
   introHeading: 'Beautiful footage deserves a disciplined edit',
   intro: [
     'Cape Town is easy to film. The light, the mountain, the coast, the vineyards and the food all photograph well, and many businesses here collect more beautiful footage than they ever use. The problem is rarely the pictures. It is that a wine estate, a guesthouse or a tour operator has hours of clips and no time to shape them into something that says one clear thing.',
     'An edit gives the footage a point. A thirty-second film that makes a viewer want to book, a vertical reel for the season, a longer story about the estate with subtitles for overseas guests who watch with the sound off. We edit all of these from footage you supply, and we grade it so the clips from different cameras and different days look like one piece.',
-    'It is entirely remote. You send the files, we send back a private link to each version, and your comments are tied to exact moments. Cape Town to our Pretoria studio is a long way, and nothing about editing needs the trip.',
+    'It is entirely remote. You send the files, we send back a link to each version, and you note your changes against exact moments. Cape Town to our Pretoria studio is a long way, and nothing about editing needs the trip.',
   ],
   servicesHeading: 'Video services for Cape Town clients',
   servicesIntro:
@@ -47,7 +48,7 @@ const page: AreaPage = {
       title: 'Short-form social video edits',
       priceId: 'social-video-pack',
       body:
-        'Four vertical videos of up to 60 seconds each, with captions, on-screen text, licensed music and exports sized for each platform.',
+        'Four vertical videos, each up to 60 seconds, with captions, on-screen text, licensed music and exports sized for each platform.',
       href: '/pricing/social-media-pretoria',
       linkLabel: 'Social media pricing',
     },
@@ -63,14 +64,14 @@ const page: AreaPage = {
       title: 'Drone footage',
       priceId: 'drone-starter',
       body:
-        'Aerial footage edited into a highlight clip. Drone work outside Pretoria is by arrangement, with travel costed and agreed with you first.',
+        'Up to 1 hour of aerial filming and an edited highlight clip, delivered in Full HD. Drone work outside Pretoria is by arrangement, with travel costed and agreed with you first.',
       href: '/pricing/drone-video-pretoria',
       linkLabel: 'Drone video pricing',
     },
   ],
   districtsHeading: 'Where Cape Town\'s video comes from',
   districtsIntro:
-    'All served remotely. The kinds of footage we expect from each part of the Western Cape.',
+    'Harvest, tasting and tourism footage is cut differently from property and creator content.',
   districts: [
     {
       name: 'The City Bowl and the Waterfront',
@@ -86,7 +87,7 @@ const page: AreaPage = {
     },
     {
       name: 'Stellenbosch, Franschhoek and Paarl',
-      note: 'Wine estates and farms with harvest, cellar and tasting footage, often needing subtitles for international viewers.',
+      note: 'Wine estates and farms with harvest, cellar and tasting footage, where subtitles help international viewers follow.',
     },
   ],
   industriesHeading: 'Advice for Cape Town\'s video types',
@@ -117,7 +118,7 @@ const page: AreaPage = {
   process: [
     {
       title: 'Brief by call or email',
-      body: 'We agree the purpose, length, platforms and deadline.',
+      body: 'We agree what the video is for, how long it should run, where it will be shown and when you need it.',
     },
     {
       title: 'Upload the footage',
@@ -125,11 +126,11 @@ const page: AreaPage = {
     },
     {
       title: 'Review online',
-      body: 'A private link to the first cut. Your comments are tied to timecodes, and we make changes from one consolidated list.',
+      body: 'You get a link to the first cut and send your changes against timecodes. We work from one consolidated list.',
     },
     {
       title: 'Final files',
-      body: 'The finished video in the formats you need. Native project files are not included in the price and can be quoted separately.',
+      body: 'The finished video in the formats you need.',
     },
   ],
   faqs: [
@@ -139,7 +140,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does video editing cost?',
-      a: 'Edit-only and post production starts from R1,950, confirmed before we start. Four short vertical social videos are R4,850, extra cutdowns start at R1,150 and subtitles from R850.',
+      a: `The edit-only service starts ${randInline('video-edit-only')}, and we confirm the quote before work begins. Subtitles start ${randInline('video-subtitles')}, and a pack of four short vertical social videos is ${rand('social-video-pack')}.`,
     },
     {
       q: 'Can you edit footage from several cameras and drones?',
@@ -154,9 +155,10 @@ const page: AreaPage = {
       a: 'Filming outside Pretoria is by arrangement, and travel is costed and agreed with you before anything is booked.',
     },
   ],
+  faqHeading: 'Questions about video editing in Cape Town',
   closingHeading: 'Tell us about your video',
   closing:
-    'Send the length and amount of footage, where it will be shown and your deadline. We will confirm a fixed quote and set up the upload.',
+    'Tell us how much footage you have, where the film will be shown and when you need it. We will confirm a fixed quote and arrange the upload.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
     { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },

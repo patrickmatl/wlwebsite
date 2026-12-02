@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
   title: 'Custom Development Pricing Pretoria',
-  description: 'Custom software and web application development pricing from WL CreationX in Pretoria. Tailored builds, modern technologies and transparent project quotes.',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/custom-development-pretoria',
   },
   openGraph: {
     title: 'Custom Development Pricing Pretoria',
-    description: 'Custom software and web application development pricing from WL CreationX in Pretoria. Tailored builds, modern technologies and transparent project quotes.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/custom-development-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

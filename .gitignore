@@ -45,3 +45,14 @@ PortableGit-2.51.0-64-bit.7z.exe
 .env*
 
 .vercel
+
+# Search Console exports and the SEO research pack. They sit in the repo root while
+# the audit runs and must never be committed or deployed.
+/Chart.csv
+/Countries.csv
+/Devices.csv
+/Filters.csv
+/Pages.csv
+/Queries.csv
+/Search appearance.csv
+/wlcreationx-seo-pack/

@@ -1,4 +1,9 @@
 import type { AreaPage } from '@/data/area-pages';
+import { includedFigure, rand } from '@/data/faqs/catalogue';
+
+/** "24" and "12", read from the catalogue (book-layout note, lead-magnet name) so the copy cannot drift. */
+const MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
+const E_BOOK_PAGES = includedFigure('lead-magnet', /up to (\d+) pages/i);
 
 /**
  * Book layout, Cape Town. Served REMOTELY from the Pretoria studio: no office,
@@ -15,7 +20,7 @@ const page: AreaPage = {
   linkLabel: 'Book layout and typesetting in Cape Town',
   metaTitle: 'Book Layout & Typesetting Cape Town | WL CreationX',
   metaDescription:
-    'Book and e-book layout for Cape Town authors, publishers and wine and food writers from R650 per page, cover included. Run remotely from the Pretoria studio, print-ready files supplied.',
+    `Book and e-book layout in Cape Town at ${rand('book-layout')}, cover included: memoir, travel, food and wine, and illustrated books. Done remotely from Pretoria.`,
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Book Layout and Typesetting for Cape Town Authors',
   lead:
@@ -24,7 +29,7 @@ const page: AreaPage = {
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Price', value: 'R650 per page, cover included' },
+    { label: 'Price', value: `${rand('book-layout')}, cover included` },
   ],
   introHeading: 'Books from a city of writers, readers and illustrators',
   intro: [
@@ -40,7 +45,7 @@ const page: AreaPage = {
       title: 'Book and e-book layout',
       priceId: 'book-layout',
       body:
-        'Full interior typesetting, a matching cover design, and a print-ready PDF plus a screen PDF. Priced per page with a 24-page minimum. Native working files are not included and can be quoted separately.',
+        `Full interior typesetting, a matching cover design, and a print-ready PDF plus a screen PDF. Priced per page with a minimum of ${MIN_PAGES} pages.`,
       href: '/book-layout-design-pretoria',
       linkLabel: 'Book layout and typesetting',
     },
@@ -64,14 +69,14 @@ const page: AreaPage = {
       title: 'Short e-books and lead magnets',
       priceId: 'lead-magnet',
       body:
-        'A branded e-book of up to 12 pages for a business, guesthouse or farm, with a cover concept and a screen PDF sized for download.',
+        `A branded e-book of up to ${E_BOOK_PAGES} pages for a business, guesthouse or farm, with a cover concept and a screen PDF sized for download.`,
       href: '/pricing/content-marketing-pretoria',
       linkLabel: 'Content marketing prices',
     },
   ],
   districtsHeading: 'Where Cape Town\'s books come from',
   districtsIntro:
-    'All served remotely. Each note describes the books we expect from that part of the Western Cape.',
+    'Many of these books are visual, so image resolution and the gutter matter as much as the text. All of it runs remotely.',
   districts: [
     {
       name: 'The City Bowl and Gardens',
@@ -83,7 +88,7 @@ const page: AreaPage = {
     },
     {
       name: 'The Southern Suburbs',
-      note: 'Academics, memoirists and family-history authors, with a strong market for personal books.',
+      note: 'Academics, memoirists and family-history authors.',
     },
     {
       name: 'The Atlantic Seaboard and Constantia',
@@ -134,7 +139,7 @@ const page: AreaPage = {
     },
     {
       title: 'Files for your printer',
-      body: 'We supply a print-ready PDF built to your printer\'s specification, and a screen PDF. Native working files can be quoted separately.',
+      body: 'We supply a print-ready PDF built to your printer\'s specification, and a screen PDF.',
     },
   ],
   faqs: [
@@ -144,7 +149,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does book layout cost?',
-      a: 'R650 per page with a minimum of 24 pages, and the cover design is included. Printing is separate and quoted from a trade printer.',
+      a: `${rand('book-layout')} with a minimum of ${MIN_PAGES} pages, and the cover design is included. Printing is separate and quoted from a trade printer.`,
     },
     {
       q: 'Can I use a Cape Town printer?',
@@ -159,6 +164,7 @@ const page: AreaPage = {
       a: 'We offer copy editing and proofreading, priced per page of roughly 400 to 500 words. We do not offer structural or developmental editing.',
     },
   ],
+  faqHeading: 'Questions about book layout for Cape Town authors',
   closingHeading: 'Tell us about your book',
   closing:
     'Send the page count, the trim size you have in mind and a sample of the text and images. We will set up a video call and send a fixed quote.',

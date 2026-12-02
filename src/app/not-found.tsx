@@ -1,4 +1,19 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+/**
+ * Metadata for the 404 page. Without it the 404 inherited the homepage title
+ * and description, and the root layout's `index, follow` robots tags sat next
+ * to the `noindex` that Next adds to every error response. The response status
+ * is already 404; the tags now say the same thing instead of two things.
+ * Setting `robots` here replaces the layout's whole robots object, so the
+ * layout's googlebot tag is dropped as well.
+ */
+export const metadata: Metadata = {
+  title: 'Page not found',
+  description: 'This page does not exist. Go to the home page, the price list or the contact page.',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

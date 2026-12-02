@@ -43,6 +43,12 @@ const nextConfig = {
     // The Next server on Railway resizes images to AVIF/WebP and caches them
     // (~62 unique source images).
     formats: ['image/avif', 'image/webp'],
+    // Optimised images were answering with max-age=60 (Next's default), so a
+    // browser had to go back to the server for every resized image once the
+    // first minute was up. 30 days suits files that rarely change. When you
+    // replace an image, give the new file a new name instead of overwriting
+    // the old one, or the old resize can be served until this runs out.
+    minimumCacheTTL: 2592000,
   },
   webpack: (config) => {
     config.module.rules.push({
@@ -90,6 +96,22 @@ const nextConfig = {
       { source: '/annual-report-design-and-print-pretoria', destination: '/pricing/annual-report-design-and-print-pretoria', permanent: true },
 
       /*
+       * THE ONE EDITORIAL LINK THAT LANDED ON A 404.
+       *
+       * An outside blog post links to /the-history-of-graphic-design-in-south-africa/
+       * with a descriptive anchor. That path was never a route: the article lives
+       * under the blog. The slash variant already 308s to the slash-less path,
+       * which was a 404, so the link passed nothing.
+       *
+       * Next puts its own trailing-slash rule in front of every rule in this
+       * list, so the linked URL (with the slash) takes two permanent hops:
+       * slash to no slash, then this rule to the article. Both are 308s and
+       * the second one cannot loop, because the destination is a different path
+       * that no rule in this file matches.
+       */
+      { source: '/the-history-of-graphic-design-in-south-africa', destination: '/creative-industry-blog-pretoria/the-history-of-graphic-design-in-south-africa', permanent: true },
+
+      /*
        * LEGACY URL RECOVERY.
        *
        * Search Console still holds URLs from the pre-remediation site — it
@@ -123,6 +145,25 @@ const nextConfig = {
       // pages replace them (2026-11-27).
       { source: '/service-areas-pretoria/cape-town', destination: '/graphic-design-cape-town', permanent: true },
       { source: '/service-areas-pretoria/durban', destination: '/graphic-design-durban', permanent: true },
+      /*
+       * WEB DESIGN DOORWAY URLS (2026-12-01).
+       *
+       * These seven used to fall through to the wildcards below and land on a
+       * graphic design page, even though a web design page for the same place
+       * exists. A search for web design should end on the web design page.
+       * Rosebank is a Johannesburg suburb with no page of its own, so it goes to
+       * the Johannesburg page, the same as Sandton. (/pretoria/web-design is the
+       * eighth. It goes to the Pretoria web design page, a few lines down.)
+       *
+       * They must stay ABOVE the wildcards: the first matching rule wins.
+       */
+      { source: '/centurion/web-design', destination: '/web-design-centurion', permanent: true },
+      { source: '/menlyn/web-design', destination: '/web-design-pretoria-east', permanent: true },
+      { source: '/johannesburg/web-design', destination: '/web-design-johannesburg', permanent: true },
+      { source: '/sandton/web-design', destination: '/web-design-johannesburg', permanent: true },
+      { source: '/rosebank/web-design', destination: '/web-design-johannesburg', permanent: true },
+      { source: '/cape-town/web-design', destination: '/web-design-cape-town', permanent: true },
+      { source: '/durban/web-design', destination: '/web-design-durban', permanent: true },
       { source: '/cape-town/:service*', destination: '/graphic-design-cape-town', permanent: true },
       { source: '/durban/:service*', destination: '/graphic-design-durban', permanent: true },
       { source: '/centurion/:service*', destination: '/graphic-design-centurion', permanent: true },
@@ -131,17 +172,48 @@ const nextConfig = {
       { source: '/rosebank/:service*', destination: '/graphic-design-johannesburg', permanent: true },
       { source: '/johannesburg/:service*', destination: '/graphic-design-johannesburg', permanent: true },
       { source: '/pretoria/graphic-design', destination: '/pricing/graphic-design-pretoria', permanent: true },
-      { source: '/pretoria/web-design', destination: '/pricing/website-design-pretoria', permanent: true },
+      // A web design URL ends on the web design page. /pricing/website-design-pretoria
+      // answers price and package questions and keeps its own URL.
+      { source: '/pretoria/web-design', destination: '/web-design-pretoria', permanent: true },
       { source: '/pretoria/branding', destination: '/branding-solutions-pretoria', permanent: true },
       { source: '/pretoria/packaging-design', destination: '/pricing/packaging-design-pretoria', permanent: true },
       { source: '/pretoria/marketing-materials', destination: '/pricing/marketing-materials-pretoria', permanent: true },
 
+      /*
+       * RETIRED SERVICE PAGES (2026-12-01).
+       *
+       * /digital-marketing-services-pretoria/{service} was a dynamic route that
+       * rendered five templated pages: about 280 words each, an "Available
+       * Locations" block for four cities and the brand name twice in the title.
+       * They were indexable and nothing on the site linked to them, and each
+       * service already has a hand-written page. The route and its data are
+       * deleted, so each old URL now sends visitors and any link value to the
+       * page that does the job. Web design goes to the web design page, not to
+       * the price page.
+       */
+      { source: '/digital-marketing-services-pretoria/graphic-design', destination: '/pricing/graphic-design-pretoria', permanent: true },
+      { source: '/digital-marketing-services-pretoria/web-design', destination: '/web-design-pretoria', permanent: true },
+      { source: '/digital-marketing-services-pretoria/branding', destination: '/branding-solutions-pretoria', permanent: true },
+      { source: '/digital-marketing-services-pretoria/packaging-design', destination: '/pricing/packaging-design-pretoria', permanent: true },
+      { source: '/digital-marketing-services-pretoria/marketing-materials', destination: '/pricing/marketing-materials-pretoria', permanent: true },
+
+      /*
+       * VISUAL COMMUNICATION PAGE (2026-12-01).
+       *
+       * /visual-communication-services-pretoria is retired. The page file is
+       * deleted and the single items it listed now sit on the graphic design
+       * price page, so this URL sends visitors and any link value there. The
+       * sitemap and internal links should name the new address, not rely on
+       * this rule.
+       */
+      { source: '/visual-communication-services-pretoria', destination: '/pricing/graphic-design-pretoria', permanent: true },
+
       // Old /services/* pages -> their real equivalents
       { source: '/services/branding', destination: '/branding-solutions-pretoria', permanent: true },
-      { source: '/services/logo-design', destination: '/pricing/graphic-design-pretoria', permanent: true },
+      { source: '/services/logo-design', destination: '/logo-design-pretoria', permanent: true },
       { source: '/services/graphic-design', destination: '/pricing/graphic-design-pretoria', permanent: true },
-      { source: '/services/web-design', destination: '/pricing/website-design-pretoria', permanent: true },
-      { source: '/services/website-design', destination: '/pricing/website-design-pretoria', permanent: true },
+      { source: '/services/web-design', destination: '/web-design-pretoria', permanent: true },
+      { source: '/services/website-design', destination: '/web-design-pretoria', permanent: true },
       { source: '/services/packaging-design', destination: '/pricing/packaging-design-pretoria', permanent: true },
       { source: '/services/photography', destination: '/photography-services-pretoria', permanent: true },
       { source: '/services/video', destination: '/videography-services-pretoria', permanent: true },
@@ -172,7 +244,46 @@ const nextConfig = {
       { source: '/terms', destination: '/legal-terms-pretoria', permanent: true },
       { source: '/terms-of-service', destination: '/legal-terms-pretoria', permanent: true },
     ];
-  }
+  },
+
+  /**
+   * Browser security headers, on every response (pages, assets, API).
+   *
+   * Deliberately NOT here:
+   *  - Strict-Transport-Security. Cloudflare terminates HTTPS in front of this
+   *    app (see src/middleware.ts), so HSTS is switched on there, once, for the
+   *    whole domain. Setting it here too would give one policy two sources
+   *    with different settings, and the origin cannot tell whether a visitor
+   *    came in over HTTPS. The steps are in the off-site checklist.
+   *  - Content-Security-Policy. Every page carries inline JSON-LD and Next's
+   *    own inline scripts, so a policy that still blocks something useful
+   *    needs a fresh nonce per request. That would stop Next prerendering the
+   *    pages, which is a bigger cost than the protection is worth here.
+   *
+   * What these four do:
+   *  - nosniff: a file is only ever treated as the type the server declared.
+   *  - SAMEORIGIN: other sites cannot put WL pages inside a frame. The only
+   *    frame the site uses is its own embed of Google Maps, which this does
+   *    not affect.
+   *  - Referrer-Policy: other sites receive our origin, not the full path
+   *    and query of the page the visitor came from.
+   *  - Permissions-Policy: the site never asks for camera, microphone or
+   *    location, so the browser is told to refuse them for the page and for
+   *    anything embedded in it.
+   */
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

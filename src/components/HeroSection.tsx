@@ -2,14 +2,18 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { useAudioPlayback } from './AudioContext';
 import { GoogleRatingBadge } from './GoogleReviews';
+// A static import, not next/dynamic. The logo strip is real proof content and
+// has to be in the server HTML. A server-rendered dynamic() puts a Suspense
+// boundary around it, which leaves a stray "<!--/$-->" comment in the page, and
+// the strip is on screen at first paint anyway, so splitting it out saves
+// nothing. Any other dynamic() or <Suspense> that renders on the server here
+// would bring the marker back.
 
-// SSR enabled: the client-logo strip is real proof content and should exist in
-// the server HTML (it previously shipped zero <img> elements to crawlers).
-const LogoCarouselDyn = dynamic(() => import('./LogoCarousel'), { loading: () => null });
+// Client-only and rendered only while the audio is playing, so it never reaches
+// the server HTML and leaves no marker.
 const HeroParticlesDyn = dynamic(() => import('./HeroParticles'), { ssr: false, loading: () => null });
 
 interface HeroSectionProps {
@@ -31,23 +35,40 @@ interface HeroSectionProps {
 export default function HeroSection({
   title = "Design",
   subtitle = "Agency",
-  description = "A Pretoria graphic design studio crafting brands, websites and campaigns since 2013.",
+  description = "A Pretoria graphic design studio. Branding, websites and campaigns, since 2013.",
   headline,
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const { isPlaying } = useAudioPlayback();
 
+  // The background video is decoration. It plays unless the visitor has asked
+  // for reduced motion, and it stops if they ask for it while the page is open.
+  // There is no autoplay attribute: until this runs, and for good when motion is
+  // reduced, the poster is what shows.
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.play().catch(() => {
-        /* autoplay prevented — poster stays, which is fine */
-      });
-    }
+    if (!video) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      if (reducedMotion.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {
+          /* autoplay prevented — poster stays, which is fine */
+        });
+      }
+    };
+    sync();
+    reducedMotion.addEventListener('change', sync);
+    return () => reducedMotion.removeEventListener('change', sync);
   }, []);
 
+  // min-h, not h: the section is at least one screen tall and grows with its
+  // content. A fixed 100svh box clipped the headline (and pushed it under the
+  // fixed nav) on any window shorter than the roughly 730px content stack,
+  // which includes most laptop windows and short phones.
   return (
-    <section className="relative h-[100svh] w-full overflow-hidden bg-black">
+    <section className="relative min-h-[100svh] w-full overflow-hidden bg-black">
       {/* Particles overlay when audio is playing */}
       {isPlaying && (
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -55,11 +76,13 @@ export default function HeroSection({
         </div>
       )}
 
-      {/* Video background with poster so first paint never waits on the file */}
+      {/* Video background with poster so first paint never waits on the file.
+          Decorative, so it is hidden from assistive technology; playback is
+          started (or not) by the effect above. */}
       <div className="absolute inset-0 w-full h-full">
         <video
           ref={videoRef}
-          autoPlay
+          aria-hidden="true"
           loop
           muted
           playsInline
@@ -83,17 +106,21 @@ export default function HeroSection({
 
       {/* Main content */}
       {/*
-        lg:pt-24 keeps the headline clear of the fixed primary nav.
+        The top padding keeps the headline clear of the fixed navigation.
 
-        The nav sits at top-8 and runs to roughly 78px down. This block is
-        vertically centred in a full-height section, so with nothing pushing it
-        down the title landed at y=59 — underneath the nav pill. It only became
-        visible once the location badge was removed from above the headline,
-        which had been doing this job by accident. The padding is lg-only
-        because the nav is `hidden lg:flex`; below that breakpoint the hamburger
-        sits in the corner and the hero has the space to itself.
+        The hamburger is a 48px button at top-8 (32 to 80px) at every width, and
+        from lg up the nav pill sits at top-8 as well and runs to roughly 78px.
+        pt-20 (80px) clears the hamburger and lg:pt-28 (112px) clears the pill
+        with room to spare. Centring alone does not do it: the stack is about
+        730px tall, so it only cleared the nav in windows taller than about
+        790px, and below roughly 620px it was pushed above the top of the
+        section and clipped. This wrapper is at least one screen tall, centres
+        the stack while there is room and grows with it when there is not, so
+        the page scrolls instead of cutting the headline off.
+
+        The bottom padding keeps the logo strip clear of the "Scroll" cue.
       */}
-      <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pt-24 flex flex-col justify-center items-center">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col items-center justify-center px-4 pt-20 pb-12 sm:px-6 md:pb-16 lg:px-8 lg:pt-28">
         <div className="text-center w-full space-y-6 sm:space-y-8">
           {/* The "Pretoria · South Africa" badge that sat here was removed: on
               narrow viewports it collided with the headline, and it was purely
@@ -125,13 +152,13 @@ export default function HeroSection({
             </p>
           </div>
 
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-8"
-          >
+          {/* CTAs. Plain markup, no animated initial state: the link text is in
+              the server HTML at full opacity. An initial opacity of 0 here hid
+              both calls to action from anyone reading the page before
+              hydration, and this domain has had a hidden-text penalty. (A
+              framer-motion wrapper with initial={false} used to sit here. It
+              mounted in its final state, so its transition never ran.) */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-8">
             <Link
               href="/get-in-touch-pretoria"
               className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#FFD700] text-black rounded-full font-semibold transition-all duration-300 hover:bg-[#FFE44D] hover:shadow-[0_0_32px_rgba(255,215,0,0.35)]"
@@ -145,29 +172,20 @@ export default function HeroSection({
             >
               View Portfolio
             </Link>
-          </motion.div>
+          </div>
 
-          {/* Verified Google rating — real social proof above the fold */}
+          {/* Google rating badge. The rating and the count are read from
+              src/data/reviews.ts, so refresh them there. */}
           <div className="flex justify-center pt-2">
             <GoogleRatingBadge />
           </div>
-
-          {/* Client logos — server-rendered proof band */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-12"
-          >
-            <LogoCarouselDyn />
-          </motion.div>
         </div>
       </div>
 
       {/* Scroll cue */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2 text-white/40 pointer-events-none">
         <span className="text-[10px] tracking-[0.25em] uppercase">Scroll</span>
-        <span className="block w-px h-8 bg-gradient-to-b from-[#FFD700]/70 to-transparent animate-pulse" />
+        <span className="block w-px h-8 bg-gradient-to-b from-[#FFD700]/70 to-transparent animate-pulse motion-reduce:animate-none" />
       </div>
     </section>
   );

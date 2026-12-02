@@ -9,7 +9,7 @@ const page: AreaPage = {
   linkLabel: 'Graphic design for Pietermaritzburg & the Midlands',
   metaTitle: 'Graphic Design Pietermaritzburg | WL CreationX',
   metaDescription:
-    'School prospectuses, annual reports, dairy and food packaging, online shops and event branding for Pietermaritzburg and the Midlands, designed remotely.',
+    'School brochures, annual reports, dairy and food packaging, online shops and event branding for Pietermaritzburg and the Midlands, designed remotely.',
   eyebrow: 'Pietermaritzburg · remote from our Pretoria studio',
   h1: 'Graphic Design for Pietermaritzburg & the Midlands',
   lead:
@@ -17,24 +17,24 @@ const page: AreaPage = {
   ctaLabel: 'Request a Pietermaritzburg quote',
   quickFacts: [
     { label: 'Where we are', value: 'One studio, in Pretoria' },
-    { label: 'Reviews', value: 'By video call and PDF' },
+    { label: 'Proofs', value: 'By video call and PDF' },
     { label: 'Designing since', value: '2013' },
   ],
   introHeading: 'A capital city of institutions, with farmland at the door',
   intro: [
     'Pietermaritzburg is the capital of KwaZulu-Natal and home to the provincial legislature. Around that sit the organisations that tend to gather near a seat of government: departments, public entities, NGOs, consultancies and the firms that supply them. The University of KwaZulu-Natal has a campus here, and the city and the surrounding Midlands have a long tradition of independent and boarding schools.',
     'Up the N3, the Midlands is farming country, known for dairy, timber and the craft studios, farm stalls and restaurants along the Midlands Meander. The city also has its own sporting calendar, with the Comrades Marathon running between Pietermaritzburg and Durban and the Dusi Canoe Marathon starting from the city.',
-    'Put together, that means a lot of long-form and recurring work: annual reports for boards and funders, prospectuses for schools, packaging for food brands and branding for events that come round every year. We handle it all from our studio in Pretoria. There is no Pietermaritzburg office and we will not suggest otherwise. What you get is a direct line to the designer, proofs you can mark up, and files ready for a KwaZulu-Natal printer or print couriered from us.',
+    'Put together, that means a lot of long-form and recurring work: annual reports for boards and funders, brochures for schools, packaging for food brands and branding for events that come round every year. We handle it all from our studio in Pretoria. There is no Pietermaritzburg office and we will not suggest otherwise. What you get is a direct line to the designer, proofs you can mark up, and files ready for a KwaZulu-Natal printer, or a print run we arrange through a trade printer and courier down.',
   ],
-  servicesHeading: 'Services Pietermaritzburg organisations use',
+  servicesHeading: 'Design services for Pietermaritzburg organisations',
   servicesIntro:
     'Led by the documents that institutions in the city publish every year. Each links to the full service page and our standard price.',
   services: [
     {
-      title: 'School prospectuses and brochures',
+      title: 'School brochures',
       priceId: 'brochure',
       body:
-        'Folded brochures for open days, admissions packs and enrolment drives, designed around the questions parents actually ask: fees process, boarding, sport, results and how to visit. We match them to the school’s crest and colours.',
+        'Folded brochures for open days and enrolment drives, built around the questions parents actually ask: fees process, boarding, sport, results and how to visit. We match them to the school’s crest and colours.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Brochure and print design pricing',
     },
@@ -58,7 +58,7 @@ const page: AreaPage = {
       title: 'Online shops for Midlands makers',
       priceId: 'ecommerce',
       body:
-        'A basic online shop for a craft studio, deli or farm brand that already sells to Meander visitors and wants to keep selling once they have gone home. Store, product catalogue and payment gateway set up, then handed over to you.',
+        'A basic online shop for a craft studio, deli or farm brand that already sells to Meander visitors and wants to keep selling once they have gone home. Store, product catalogue and payment gateway set up and ready to trade.',
       href: '/pricing/ecommerce-pretoria',
       linkLabel: 'E-commerce website pricing',
     },
@@ -66,7 +66,7 @@ const page: AreaPage = {
       title: 'Event branding',
       priceId: 'event-branding',
       body:
-        'Banners, bibs, programmes, backdrops and social graphics for races, school festivals, conferences and fundraisers. Artwork is supplied to your printer’s sizes, so production can happen in KwaZulu-Natal close to the event.',
+        'Banners, programmes, backdrops, signage and name badges for races, school festivals, conferences and fundraisers. Artwork is supplied to your printer’s sizes, so production can happen in KwaZulu-Natal close to the event.',
       href: '/pricing/event-branding-design-pretoria',
       linkLabel: 'Event branding pack pricing',
     },
@@ -74,14 +74,14 @@ const page: AreaPage = {
       title: 'Logo design',
       priceId: 'logo-6',
       body:
-        'Six concepts for organisations that want a broad first look, such as a new trust, a merged association or a food brand weighing up very different directions. Presented over video call, with vector files you own.',
+        'Six unique concepts for organisations that want a broad first look, such as a new trust, a merged association or a food brand weighing up very different directions. We present them over video call, then finish one final logo as print-ready files.',
       href: '/logo-design-pretoria',
       linkLabel: 'Logo design detail and pricing',
     },
   ],
-  districtsHeading: 'Areas our Pietermaritzburg clients are based in',
+  districtsHeading: 'Where Pietermaritzburg’s organisations are based',
   districtsIntro:
-    'All our work here is remote, but the city’s districts are very different, and that affects the brief.',
+    'Everything is done remotely from Pretoria, but the city’s districts are very different, and that shapes the brief.',
   districts: [
     {
       name: 'City centre',
@@ -118,12 +118,12 @@ const page: AreaPage = {
     {
       name: 'NGOs, trusts and public entities',
       body:
-        'Funders and board members skim. Open the annual report with a single page of results, use the same chart style throughout, and leave a week in the schedule for late sign-offs, which almost always happen.',
+        'Funders and board members skim. Open the annual report with a single page of results, use the same chart style throughout, and leave room in the schedule for late sign-offs, which are common.',
     },
     {
       name: 'Dairy and food producers',
       body:
-        'Chilled products are judged in a crowded fridge under harsh light. Choose a strong colour that nobody else in the category uses, keep the product name readable from arm’s length, and check that the legal panel fits before falling in love with the front. If the range is growing, plan the colour system for future flavours now, so the tenth product still sits comfortably next to the first.',
+        'Chilled products are judged in a crowded fridge under harsh light. Choose a strong colour that nobody else in the category uses, keep the product name readable from arm’s length, and check that the back-panel information fits before falling in love with the front. If the range is growing, plan the colour system for future flavours now, so the tenth product still sits comfortably next to the first.',
     },
     {
       name: 'Midlands hospitality and craft',
@@ -144,17 +144,17 @@ const page: AreaPage = {
     },
     {
       title: 'Numbered proof rounds',
-      body: 'Each proof is a marked-up PDF with a version number. Two revision rounds are included, and corrections are checked against the last version.',
+      body: 'Each proof is a marked-up PDF with a version number. Two rounds of changes are built into the quoted price, and corrections are checked against the last version.',
     },
     {
       title: 'Print in KZN or by courier',
-      body: 'A printer in KwaZulu-Natal can work straight from our print-ready files, or the job is printed in Pretoria and couriered down. Digital versions are delivered online, including screen-friendly PDFs for reports and prospectuses that will mostly be emailed or posted on a website.',
+      body: 'A printer in KwaZulu-Natal can work straight from our print-ready files, or we arrange the print run through a trade printer in Gauteng and courier it down. Digital versions are delivered online, including screen-friendly PDFs for reports and brochures that will mostly be emailed or posted on a website.',
     },
   ],
   faqs: [
     {
       q: 'Where is your office in relation to Pietermaritzburg?',
-      a: 'Our only office is our studio in Waterkloof Glen, Pretoria, in Gauteng. We have no branch or staff in KwaZulu-Natal, and all Pietermaritzburg work is handled remotely.',
+      a: 'Our only office is our studio in Waterkloof Glen, Pretoria, in Gauteng. We have no branch or staff in KwaZulu-Natal, and anything for Pietermaritzburg is handled remotely.',
     },
     {
       q: 'Can a committee review proofs together?',
@@ -166,18 +166,18 @@ const page: AreaPage = {
     },
     {
       q: 'Can you design for an event we run every year?',
-      a: 'Yes. We set up the artwork so the date, sponsors and route or programme can be updated each year without starting again.',
+      a: 'Yes. We design the artwork with room for the date, sponsors and route or programme to change each year.',
     },
     {
       q: 'Would you come to Pietermaritzburg for a meeting or shoot?',
-      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first. Most clients find video calls cover everything the design needs.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first. A video call covers most of what a design job needs.',
     },
     {
       q: 'When are you available?',
       a: 'Weekdays 08:00–17:00 and Saturdays 08:00–15:00. Anything sent outside those hours is dealt with when the studio opens again.',
     },
   ],
-  closingHeading: 'Planning a report, a prospectus or an event?',
+  closingHeading: 'Planning a report, a brochure or an event?',
   closing:
     'Let us know the date it has to be ready and send the material you have so far. After a video call we will email a timetable and a firm price.',
 };

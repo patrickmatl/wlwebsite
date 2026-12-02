@@ -17,7 +17,7 @@ const page: AreaPage = {
   eyebrow: 'Cape Town · designed in Pretoria, delivered remotely',
   h1: 'Graphic Design for Cape Town, from a Pretoria Studio',
   lead:
-    'WL CreationX is a Pretoria design studio that works with Cape Town companies at a distance: wine and food labels, online shops, menus, start-up identities and pitch decks. Briefs and reviews happen on video call, WhatsApp and email, and finished work arrives online or by courier.',
+    'WL CreationX is a Pretoria design studio, and Cape Town companies can brief us at a distance for wine and food labels, online shops, menus, start-up identities and pitch decks. Briefs and reviews happen on video call, WhatsApp and email, and finished work arrives online or by courier.',
   ctaLabel: 'Brief us from Cape Town',
   quickFacts: [
     { label: 'Where we are', value: 'One studio, in Pretoria' },
@@ -26,11 +26,11 @@ const page: AreaPage = {
   ],
   introHeading: 'Why a Cape Town business would brief a studio up north',
   intro: [
-    'Cape Town has plenty of good designers, and we would not pretend otherwise. The Cape Town clients who come to us usually have a specific reason: they sell into Gauteng and want material that lands well with buyers there, they already use us for a Gauteng branch, or they want a published price list and a written scope before anything starts. Whatever the reason, we are a Pretoria studio with one office, and everything for Cape Town is done remotely.',
+    'Cape Town has plenty of good designers, and we would not pretend otherwise. A Cape Town business might brief a studio up north because it sells into Gauteng and wants material that lands well with buyers there, or because it wants a published price list and a written scope before anything starts. Whatever the reason, we are a Pretoria studio with one office, and everything for Cape Town is done remotely.',
     'The work itself follows the shape of the Cape economy. Hospitality and tourism plan around the summer season, so menus, brochures and booking pages need to be finished well before the December rush rather than in the middle of it. Wine and food producers need labels that hold their own on a crowded shelf and still carry every mandatory detail. The city’s start-ups and investment firms need decks and websites that explain something complicated to a reader in a hurry.',
-    'Distance changes the routine more than the result. You will not have us sitting in your office, so we make up for it with clear written briefs, marked-up PDF proofs and calls booked at times that suit you. Cape Town clients get the same hours as everyone else: weekdays from eight to five and Saturdays until three.',
+    'Distance changes the routine more than the result. You will not have us sitting in your office, so we make up for it with clear written briefs, marked-up PDF proofs and calls booked at times that suit you. The studio keeps the same hours for everyone: weekdays from eight to five and Saturdays until three.',
   ],
-  servicesHeading: 'What Cape Town clients ask us to design',
+  servicesHeading: 'What we can design for Cape Town businesses',
   servicesIntro:
     'Picked and ordered for the Cape’s mix of producers, hospitality venues and young companies. The rate on each card comes straight from our published list.',
   services: [
@@ -54,7 +54,7 @@ const page: AreaPage = {
       title: 'Menus and wine lists',
       priceId: 'menu-design',
       body:
-        'Restaurants and tasting rooms change what they offer with the season. We lay out menus and wine lists so dishes, vintages and prices can be swapped without starting again, and supply print-ready files for a printer near you.',
+        'Restaurants and tasting rooms change what they offer with the season. We lay out menus and wine lists with room for those changes, and supply print-ready files for a printer near you.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Menu and print design prices',
     },
@@ -62,7 +62,7 @@ const page: AreaPage = {
       title: 'Logos for new ventures',
       priceId: 'logo-4',
       body:
-        'Four original concepts for founders who want real options to compare before committing. You get vector files you own, equally usable on a pitch deck, an app icon and a shopfront.',
+        'Four original concepts for founders who want real options to compare before committing, then one final logo as print-ready files.',
       href: '/logo-design-pretoria',
       linkLabel: 'Logo design options and prices',
     },
@@ -70,7 +70,7 @@ const page: AreaPage = {
       title: 'Pitch decks and investor presentations',
       priceId: 'powerpoint',
       body:
-        'A deck is often sent ahead of the meeting and read without you there to explain it. We build PowerPoint concepts with a clear story order and charts that stay legible on a laptop screen, set up so your team can keep editing them.',
+        'A deck is often sent ahead of the meeting and read without you there to explain it. We build a presentation concept with a clear story order and charts that stay legible on a laptop screen.',
       href: '/pricing/presentation-design-services-pretoria',
       linkLabel: 'Presentation design pricing',
     },
@@ -83,9 +83,9 @@ const page: AreaPage = {
       linkLabel: 'SEO packages and prices',
     },
   ],
-  districtsHeading: 'Cape Town business areas we work with',
+  districtsHeading: 'Cape Town business areas and what each needs',
   districtsIntro:
-    'We serve every one of these remotely from Pretoria. The notes describe the kind of work each area tends to need; none of them is an office of ours.',
+    'Everything for these areas is handled remotely from Pretoria. The notes describe the kind of work each area tends to need; none of them is an office of ours.',
   districts: [
     {
       name: 'City Bowl & Foreshore',
@@ -97,7 +97,7 @@ const page: AreaPage = {
     },
     {
       name: 'Woodstock & Salt River',
-      note: 'Independent brands, food businesses and studios in converted warehouses. Clients here often arrive with a clear point of view, which makes for good briefs.',
+      note: 'Independent brands, food businesses and studios in converted warehouses.',
     },
     {
       name: 'Century City',
@@ -152,11 +152,11 @@ const page: AreaPage = {
     },
     {
       title: 'Changes and approval',
-      body: 'Two revision rounds are included. For seasonal work we fix the sign-off date at the start, so a summer menu is finished before the season and not during it.',
+      body: 'Two rounds of changes are built into the quoted price. For seasonal work we agree the sign-off date at the start, ahead of the season.',
     },
     {
-      title: 'Printed in Pretoria or by your printer',
-      body: 'For print you choose: we produce it in Pretoria and courier it to Cape Town, or we send print-ready files to the printer you already use. Websites and digital files are delivered online.',
+      title: 'Printed through us or by your printer',
+      body: 'For print you choose. We buy printing in from trade printers, so a job can be produced in Gauteng and couriered to Cape Town, or we send print-ready files to the printer you already use. Printing is quoted separately. Websites and digital files are delivered online.',
     },
   ],
   faqs: [
@@ -166,23 +166,23 @@ const page: AreaPage = {
     },
     {
       q: 'Can you come down for a photo shoot or an event?',
-      a: 'Only by arrangement. Travel to Cape Town has a cost, which we quote and agree with you before anything is booked. Most Cape Town clients book a local photographer and have us design with the images.',
+      a: 'Only by arrangement. Travel to Cape Town has a cost, which we quote and agree with you before anything is booked. You can book a local photographer and have us design with the images.',
     },
     {
       q: 'Will our labels be printed by you or by our own printer?',
-      a: 'Either. Many producers have a label printer they have used for years, and we are glad to supply artwork to that printer’s specifications. We can also produce print in Pretoria and courier it, but specialist papers and finishes are usually easier to proof with a printer close to you.',
+      a: 'Either. Many producers have a label printer they have used for years, and we are glad to supply artwork to that printer’s specifications. We can also arrange print through a trade printer in Gauteng and courier it, but specialist papers and finishes are usually easier to proof with a printer close to you.',
     },
     {
       q: 'How do we review designs if we never meet?',
       a: 'Proofs come as marked-up PDFs by email, and we talk them through on a video call or WhatsApp. For colour-critical print, such as a label on textured stock, ask your printer for a physical proof before the full run.',
     },
     {
-      q: 'Do Cape Town clients pay a different rate?',
-      a: 'No. You pay the same published rates as a client in Pretoria. The only extra cost that can come up is courier charges for print we send.',
+      q: 'Is the rate different for Cape Town?',
+      a: 'No. The published rates are the same as for a Pretoria business. Printing is quoted separately.',
     },
     {
       q: 'Can you finish our material before the summer season?',
-      a: 'Tell us the date the menu, brochure or site must be ready and we will say honestly whether it can be done properly in the time. Briefing in the quieter winter months gives you the most room.',
+      a: 'Tell us the date the menu, brochure or site must be ready and we will say honestly whether it can be done properly in the time. Briefing well ahead of the season gives you the most room.',
     },
   ],
   closingHeading: 'Planning ahead of the season?',

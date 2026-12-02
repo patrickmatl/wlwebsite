@@ -17,7 +17,7 @@ const page: AreaPage = {
   eyebrow: 'Durban · briefed from the coast, designed in Pretoria',
   h1: 'Graphic Design for Durban & Umhlanga Businesses',
   lead:
-    'Durban moves goods to the rest of the country, and much of what we design for Durban firms is meant to win business inland: company profiles, product catalogues, fleet artwork and exhibition graphics. WL CreationX is based in Pretoria and works with Durban clients remotely.',
+    'Durban moves goods to the rest of the country, and much of what a Durban firm needs designed is meant to win business inland: company profiles, product catalogues, fleet artwork and exhibition graphics. WL CreationX is based in Pretoria and serves Durban businesses remotely.',
   ctaLabel: 'Send us your Durban brief',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only, no Durban branch' },
@@ -27,10 +27,10 @@ const page: AreaPage = {
   introHeading: 'Selling up the N3 is partly a design problem',
   intro: [
     'Durban’s harbour is the busiest in the country, and a great deal of what lands there is trucked up the N3 to Gauteng. The forwarders, manufacturers and distributors who make that happen often pitch to buyers they seldom meet: procurement teams in Johannesburg, retail head offices in Midrand, mines and municipalities further north. The first impression they make is a PDF in someone’s inbox.',
-    'That is where a Gauteng studio can help. Our Pretoria and Johannesburg clients pitch to the same kind of procurement panels, so we know what those panels are used to reading. We design Durban companies’ material to stand up next to it: clear about what you supply, how quickly and from where, without padding.',
+    'That is where a studio in Gauteng can help, close to the buyers you are pitching to. We design Durban companies’ material to stand up in a buyer’s inbox: clear about what you supply and from where, without padding.',
     'We should be plain about the arrangement. WL CreationX has one studio, in Waterkloof Glen, Pretoria, and no presence in KwaZulu-Natal. Briefing happens over a video call or WhatsApp, proofs travel as marked-up PDFs, and print is either couriered from Pretoria or prepared as files for a printer in Durban.',
   ],
-  servicesHeading: 'Design work Durban firms send us',
+  servicesHeading: 'Design work for Durban firms',
   servicesIntro:
     'Chosen for a city built on trade, manufacturing and the visitors who arrive every holiday. Each card shows our published rate.',
   services: [
@@ -39,8 +39,8 @@ const page: AreaPage = {
       priceId: 'company-profile',
       body:
         'When a buyer adds a new supplier, someone reads your profile to decide whether you can handle the volume. We structure it around what they look for: capacity, certifications, delivery coverage and named contacts. It is priced per page, so a short profile stays affordable.',
-      href: '/pricing/marketing-materials-pretoria',
-      linkLabel: 'Company profile pricing',
+      href: '/company-profile-design-pretoria',
+      linkLabel: 'Company profile design',
     },
     {
       title: 'Product catalogues',
@@ -78,12 +78,12 @@ const page: AreaPage = {
       title: 'Signage and boards',
       priceId: 'signage',
       body:
-        'Warehouse, yard and shopfront signs designed for the coast: high contrast and generous sizes, with a note to your sign-maker about choosing materials that cope with humidity and salt air.',
+        'Warehouse, yard and shopfront signs with high contrast and generous lettering, supplied as print-ready files for your sign-maker.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Signage design pricing',
     },
   ],
-  districtsHeading: 'Durban business nodes we design for',
+  districtsHeading: 'Durban’s business nodes and what each needs',
   districtsIntro:
     'All of them handled remotely from Pretoria. Each note describes the kind of design that part of the metro tends to need.',
   districts: [
@@ -131,7 +131,7 @@ const page: AreaPage = {
     {
       name: 'Hospitality and tourism',
       body:
-        'Much of Durban’s holiday trade comes down the N3 from Gauteng during the school holidays. Have menus, specials boards and social posts ready a few weeks before the holidays begin, and remember that many of those visitors choose where to eat and stay on their phones before they leave home.',
+        'Much of Durban’s holiday trade comes down the N3 from Gauteng during the school holidays. Have menus, specials boards and social posts ready well before the holidays begin, and remember that many of those visitors choose where to eat and stay on their phones before they leave home.',
     },
     {
       name: 'Property and development',
@@ -152,11 +152,11 @@ const page: AreaPage = {
     },
     {
       title: 'Proofs marked up on screen',
-      body: 'Designs come as PDFs. Annotate them in any PDF reader or list your changes in an email. Two revision rounds are included.',
+      body: 'Designs come as PDFs. Annotate them in any PDF reader or list your changes in an email. Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Delivery to Durban',
-      body: 'Websites go live online and digital files arrive by email. Printed items are produced in Pretoria and couriered to you, or we send print-ready artwork to your own printer, sign-maker or wrap installer.',
+      body: 'Websites go live online and digital files arrive by email. Printing is bought in from trade printers, so printed items can be produced in Gauteng and couriered to you, or we send print-ready artwork to your own printer, sign-maker or wrap installer.',
     },
   ],
   faqs: [
@@ -170,11 +170,11 @@ const page: AreaPage = {
     },
     {
       q: 'Should we print in Pretoria or in Durban?',
-      a: 'It depends on the job. Brochures, cards and other flat print can be produced in Pretoria and couriered down. Large signage, vehicle wraps and anything bulky usually make more sense with a supplier in Durban. We prepare the files either way.',
+      a: 'It depends on the job. Brochures, cards and other flat print can be bought in from a trade printer in Gauteng and couriered down. Large signage, vehicle wraps and anything bulky usually make more sense with a supplier in Durban. We prepare the files either way.',
     },
     {
       q: 'Do our Gauteng buyers need different material from our KZN customers?',
-      a: 'Usually the same core material works for both, with a different emphasis. Buyers further away want reassurance about lead times and coverage, so we make those details prominent. Customers nearby already know where you are.',
+      a: 'The same core material can work for both, with a different emphasis. Buyers further away want reassurance about lead times and coverage, so we make those details prominent. Customers nearby already know where you are.',
     },
     {
       q: 'How long does a company profile take?',

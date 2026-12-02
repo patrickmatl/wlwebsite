@@ -1,18 +1,21 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { HUB_DESCRIPTION, HUB_TITLE, HUB_URL } from '@/data/guide-hub';
 
+// The hub's metadata. The guides below it (the [slug] route) and the history article set their own
+// title, description, canonical and social card, so none of this leaks into them. No `robots` key on
+// purpose: the root layout's index and follow rules, with their snippet and image limits, apply to the
+// hub and to every guide, and a `robots` object here would replace them for all of them.
 export const metadata: Metadata = {
-  title: 'Design & Marketing Blog Pretoria',
-  description:
-    'Practical guides on graphic design, branding, web design and marketing costs from WL CreationX, a Pretoria design agency working across South Africa.',
+  title: { absolute: HUB_TITLE },
+  description: HUB_DESCRIPTION,
   alternates: {
-    canonical: 'https://wlcreationx.co.za/creative-industry-blog-pretoria',
+    canonical: HUB_URL,
   },
   openGraph: {
-    title: 'Design & Marketing Blog Pretoria | WL CreationX',
-    description:
-      'Practical guides on graphic design, branding, web design and marketing costs from WL CreationX, a Pretoria design agency working across South Africa.',
-    url: 'https://wlcreationx.co.za/creative-industry-blog-pretoria',
+    title: HUB_TITLE,
+    description: HUB_DESCRIPTION,
+    url: HUB_URL,
     siteName: 'WL CreationX',
     locale: 'en_ZA',
     type: 'website',

@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
   title: 'Website Maintenance Pricing Pretoria',
-  description: 'Website maintenance pricing from WL CreationX in Pretoria. Updates, backups, security and support plans that keep your site fast, secure and up to date.',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/website-maintenance-pretoria',
   },
   openGraph: {
     title: 'Website Maintenance Pricing Pretoria',
-    description: 'Website maintenance pricing from WL CreationX in Pretoria. Updates, backups, security and support plans that keep your site fast, secure and up to date.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/website-maintenance-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

@@ -19,7 +19,12 @@ export default function robots(): MetadataRoute.Robots {
     // crawlers, and both would be a poor first impression in a search result.
     // /q and /i are the unguessable share links for quotes and invoices —
     // readable by anyone holding one, but never something to index.
-    disallow: ['/api/', '/studio', '/portal', '/q/', '/i/'],
+    //
+    // A Disallow value is a PREFIX match, so a bare '/studio' would also block a
+    // future public page such as /studio-photography-pretoria. Each private area
+    // is therefore listed as the folder ('/studio/') plus the exact address
+    // ('/studio$'). robots.test.ts fails if a public page is ever caught by a rule.
+    disallow: ['/api/', '/studio/', '/studio$', '/portal/', '/portal$', '/q/', '/i/'],
   };
 
   return {

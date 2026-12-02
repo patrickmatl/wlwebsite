@@ -1,4 +1,8 @@
 import type { AreaPage } from '@/data/area-pages';
+import { includedFigure, rand } from '@/data/faqs/catalogue';
+
+/** "24", read from the catalogue note "Minimum 24 pages" so the copy cannot drift. */
+const MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
 
 /**
  * Book layout, Johannesburg. Served REMOTELY from the Pretoria studio, about
@@ -15,7 +19,7 @@ const page: AreaPage = {
   linkLabel: 'Book layout and typesetting in Johannesburg',
   metaTitle: 'Book Layout & Typesetting Johannesburg | WL CreationX',
   metaDescription:
-    'Book and e-book layout for Johannesburg and Sandton authors, business leaders and institutions from R650 per page, cover included. Run remotely from Pretoria, print-ready files supplied.',
+    `Book layout for Johannesburg consultants and companies at ${rand('book-layout')}, cover included. Business, leadership and anniversary books, proofed by PDF.`,
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Book Layout and Typesetting for Johannesburg Authors',
   lead:
@@ -24,11 +28,11 @@ const page: AreaPage = {
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Price', value: 'R650 per page, cover included' },
+    { label: 'Price', value: `${rand('book-layout')}, cover included` },
   ],
   introHeading: 'Books that do a job for the person who wrote them',
   intro: [
-    'In Johannesburg, a great many books are written for a purpose beyond the bookshop. A consultant writes a book to explain a method and win clients. A founder writes the story of the company for its anniversary. A professional publishes a handbook for their field. These books must look credible next to the author\'s other material, which means the layout has to match the author\'s brand and the cover has to hold its own on a desk.',
+    'In Johannesburg, many books are written for a purpose beyond the bookshop. A consultant writes a book to explain a method and win clients. A founder writes the story of the company for its anniversary. A professional publishes a handbook for their field. These books must look credible next to the author\'s other material, which means the layout has to match the author\'s brand and the cover has to hold its own on a desk.',
     'That calls for restraint and consistency: a clean text page, clear heading levels, callouts and tables that look the same from chapter to chapter, and a cover that works as a business card. We set the interior and the cover together, so the book can be handed to a client without apology.',
     'Johannesburg is close to our studio, but we run it remotely like other cities outside Pretoria. Proofs are numbered PDFs, calls are by video, and the files go straight to your printer. If an in-person meeting is needed, it can be arranged by agreement, with travel costed and agreed first.',
   ],
@@ -40,7 +44,7 @@ const page: AreaPage = {
       title: 'Book and e-book layout',
       priceId: 'book-layout',
       body:
-        'Full interior layout, a matching cover design, and a print-ready PDF plus a screen PDF. Priced per page with a 24-page minimum. Native working files are not included and can be quoted separately.',
+        `Full interior layout, a matching cover design, and a print-ready PDF plus a screen PDF. Priced per page with a minimum of ${MIN_PAGES} pages.`,
       href: '/book-layout-design-pretoria',
       linkLabel: 'Book layout and typesetting',
     },
@@ -71,7 +75,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Where Johannesburg\'s business books come from',
   districtsIntro:
-    'All served remotely. Each note describes the books we expect from that part of the city.',
+    'A business book has to match its author\'s brand and do a job, whether that is winning clients or marking an anniversary.',
   districts: [
     {
       name: 'Sandton and Rosebank',
@@ -130,7 +134,7 @@ const page: AreaPage = {
     },
     {
       title: 'Files for the printer',
-      body: 'A print-ready PDF built to the printer\'s specification, and a screen PDF. Native working files can be quoted separately.',
+      body: 'A print-ready PDF built to the printer\'s specification, and a screen PDF.',
     },
   ],
   faqs: [
@@ -140,7 +144,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does book layout cost?',
-      a: 'R650 per page with a minimum of 24 pages, and the cover design is included. Printing is separate and quoted from a trade printer.',
+      a: `The price is ${rand('book-layout')}, with a minimum of ${MIN_PAGES} pages and the cover design included. Printing is separate and quoted from a trade printer.`,
     },
     {
       q: 'Can the book match our company brand?',
@@ -148,13 +152,14 @@ const page: AreaPage = {
     },
     {
       q: 'Do you edit the text?',
-      a: 'We offer copy editing and proofreading, priced per page of roughly 400 to 500 words. We do not offer structural or developmental editing.',
+      a: 'Copy editing and proofreading is a separate service, priced per page of roughly 400 to 500 words. Structural and developmental editing are not part of what we offer.',
     },
     {
       q: 'Do you handle ISBNs and distribution?',
       a: 'No. Those are the publisher\'s responsibility. See our self-publishing guide for the steps.',
     },
   ],
+  faqHeading: 'Questions about book layout for Johannesburg authors',
   closingHeading: 'Tell us about your book',
   closing:
     'Send the purpose of the book, the page count and a sample of the text. We will set up a video call and send a fixed quote.',

@@ -12,7 +12,8 @@
  * This file is plain data (no fs), so client components can import it.
  */
 
-export type Guide = { slug: string; label: string };
+/** learner: written for people entering the trade, so the home, About and contact pages leave it out. */
+export type Guide = { slug: string; label: string; learner?: boolean };
 export type Hub = { href: string; label: string };
 
 export type Cluster = {
@@ -31,17 +32,19 @@ export const CLUSTERS: Cluster[] = [
       { href: '/logo-design-pretoria', label: 'Logo design' },
       { href: '/branding-solutions-pretoria', label: 'Branding solutions' },
       { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+      { href: '/company-profile-design-pretoria', label: 'Company profile design' },
     ],
     guides: [
       { slug: 'how-much-does-a-logo-cost-south-africa-2026', label: 'How much does a logo cost in South Africa?' },
       { slug: 'how-to-write-a-logo-design-brief', label: 'How to write a logo design brief' },
       { slug: 'logo-file-formats-explained', label: 'Logo file formats explained' },
       { slug: 'what-a-brand-identity-includes', label: 'What a brand identity includes' },
-      { slug: 'brand-identity-package-cost-south-africa', label: 'Brand identity package cost' },
+      { slug: 'brand-identity-package-cost-south-africa', label: 'How much does branding cost in South Africa?' },
+      { slug: 'startup-brand-identity-south-africa', label: 'Brand identity for a startup' },
       { slug: 'how-to-create-brand-guidelines', label: 'How to create brand guidelines' },
       { slug: 'rebranding-your-business-when-and-how', label: 'Rebranding: when and how' },
       { slug: 'corporate-branding-south-africa', label: 'Corporate branding in South Africa' },
-      { slug: 'canva-vs-professional-graphic-designer-south-africa', label: 'Canva vs a professional designer' },
+      { slug: 'canva-vs-professional-graphic-designer-south-africa', label: 'DIY design tools vs a professional designer' },
       { slug: 'types-of-graphic-design-explained', label: 'Types of graphic design explained' },
       { slug: 'graphic-design-software-and-tools', label: 'Graphic design software and tools' },
       { slug: 'the-history-of-graphic-design-in-south-africa', label: 'The history of graphic design in South Africa' },
@@ -52,20 +55,21 @@ export const CLUSTERS: Cluster[] = [
     label: 'Hiring and briefing a designer',
     hubs: [
       { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+      { href: '/logo-design-pretoria', label: 'Logo design' },
       { href: '/about-graphic-design-company-pretoria', label: 'About WL CreationX' },
-      { href: '/visual-communication-services-pretoria', label: 'Visual communication services' },
       { href: '/service-areas-pretoria', label: 'Areas we serve' },
     ],
     guides: [
       { slug: 'how-to-choose-graphic-design-company-pretoria', label: 'How to choose a graphic design company' },
+      { slug: 'startup-brand-identity-south-africa', label: 'Brand identity for a startup' },
       { slug: 'how-to-brief-a-graphic-designer', label: 'How to brief a graphic designer' },
       { slug: 'graphic-design-cost-pretoria-2026', label: 'What graphic design costs in Pretoria' },
-      { slug: 'graphic-design-services-south-africa-what-they-include', label: 'Graphic design services and what they cost' },
-      { slug: 'canva-vs-professional-graphic-designer-south-africa', label: 'Canva vs a professional designer' },
+      { slug: 'graphic-design-services-south-africa-what-they-include', label: 'Graphic design services: what you can buy' },
+      { slug: 'canva-vs-professional-graphic-designer-south-africa', label: 'DIY design tools vs a professional designer' },
       { slug: 'how-to-write-a-logo-design-brief', label: 'How to write a logo design brief' },
       { slug: 'types-of-graphic-design-explained', label: 'Types of graphic design explained' },
-      { slug: 'how-to-become-a-graphic-designer-south-africa', label: 'How to become a graphic designer' },
-      { slug: 'graphic-design-software-and-tools', label: 'Graphic design software and tools' },
+      { slug: 'how-to-become-a-graphic-designer-south-africa', label: 'How to become a graphic designer', learner: true },
+      { slug: 'graphic-design-software-and-tools', label: 'Graphic design software and tools', learner: true },
     ],
   },
   {
@@ -92,7 +96,9 @@ export const CLUSTERS: Cluster[] = [
   {
     id: 'web',
     label: 'Websites and getting found',
+    // The pillar stays first: hubs are capped at eight and this list is exactly eight.
     hubs: [
+      { href: '/web-design-pretoria', label: 'Web design in Pretoria' },
       { href: '/pricing/website-design-pretoria', label: 'Website design prices' },
       { href: '/pricing/seo-pretoria', label: 'SEO prices' },
       { href: '/pricing/ecommerce-pretoria', label: 'E-commerce prices' },
@@ -102,14 +108,16 @@ export const CLUSTERS: Cluster[] = [
       { href: '/pricing/copywriting-services-pretoria-johannesburg', label: 'Copywriting services' },
     ],
     guides: [
-      { slug: 'website-design-cost-pretoria-2026', label: 'What a website costs in Pretoria' },
+      { slug: 'website-design-cost-pretoria-2026', label: 'What a website costs in South Africa' },
       { slug: 'how-to-choose-a-web-design-company-pretoria', label: 'How to choose a web design company' },
+      { slug: 'web-design-vs-web-development', label: 'Web design vs web development' },
       { slug: 'web-design-for-small-business-south-africa', label: 'Web design for small business' },
       { slug: 'types-of-websites-which-does-your-business-need', label: 'Types of websites' },
       { slug: 'website-content-checklist-south-africa', label: 'Website content checklist' },
       { slug: 'website-project-checklist-south-africa', label: 'Website project checklist' },
       { slug: 'website-redesign-when-and-how-south-africa', label: 'Website redesign: when and how' },
       { slug: 'google-business-profile-guide-south-africa', label: 'Google Business Profile guide' },
+      { slug: 'seo-cost-south-africa', label: 'SEO cost in South Africa' },
       { slug: 'website-builder-vs-web-designer-south-africa', label: 'Website builder vs web designer' },
       { slug: 'online-shop-cost-south-africa', label: 'Online shop cost in South Africa' },
       { slug: 'website-maintenance-what-it-includes-and-costs', label: 'Website maintenance and costs' },
@@ -143,18 +151,18 @@ export const CLUSTERS: Cluster[] = [
     hubs: [
       { href: '/photography-services-pretoria', label: 'Photography services' },
       { href: '/videography-services-pretoria', label: 'Videography services' },
+      { href: '/pricing/photography-pretoria', label: 'Photography prices' },
       { href: '/pricing/drone-video-pretoria', label: 'Drone video prices' },
       { href: '/pricing/corporate-video-pretoria', label: 'Corporate video prices' },
       { href: '/pricing/product-photography-pretoria', label: 'Product photography prices' },
       { href: '/video-editing-services-pretoria', label: 'Video editing services' },
+      { href: '/pricing/transcription-services-pretoria-johannesburg', label: 'Transcription services' },
       { href: '/video-editing-johannesburg', label: 'Video editing in Johannesburg' },
       { href: '/video-editing-cape-town', label: 'Video editing in Cape Town' },
       { href: '/video-editing-durban', label: 'Video editing in Durban' },
-      { href: '/pricing/photography-pretoria', label: 'Photography prices' },
-      { href: '/pricing/transcription-services-pretoria-johannesburg', label: 'Transcription services' },
     ],
     guides: [
-      { slug: 'business-photography-cost-pretoria', label: 'Business photography cost' },
+      { slug: 'business-photography-cost-pretoria', label: 'Commercial photographer cost' },
       { slug: 'drone-video-cost-south-africa', label: 'Drone video cost' },
       { slug: 'corporate-video-production-cost-pretoria', label: 'Corporate video production cost' },
       { slug: 'video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
@@ -180,6 +188,7 @@ export const CLUSTERS: Cluster[] = [
       { slug: 'social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
       { slug: 'what-is-digital-marketing-south-africa', label: 'What is digital marketing?' },
       { slug: 'seo-tips-for-small-businesses-south-africa', label: 'SEO tips for small businesses' },
+      { slug: 'seo-cost-south-africa', label: 'SEO cost in South Africa' },
       { slug: 'types-of-google-ads-explained', label: 'Types of Google Ads explained' },
     ],
   },
@@ -209,6 +218,7 @@ export const CLUSTERS: Cluster[] = [
     label: 'Signage, invitations, banners and more',
     hubs: [
       { href: '/signage-design-pretoria', label: 'Signage and vehicle branding design' },
+      { href: '/corporate-gift-and-merchandise-artwork-pretoria', label: 'Corporate gift and merchandise artwork' },
       { href: '/signage-design-johannesburg', label: 'Signage design in Johannesburg' },
       { href: '/signage-design-cape-town', label: 'Signage design in Cape Town' },
       { href: '/wedding-and-event-invitation-design-pretoria', label: 'Wedding and event invitation design' },
@@ -216,7 +226,6 @@ export const CLUSTERS: Cluster[] = [
       { href: '/wedding-invitation-design-cape-town', label: 'Wedding invitations in Cape Town' },
       { href: '/cv-design-pretoria', label: 'CV and resume design' },
       { href: '/banner-design-pretoria', label: 'Pull-up and web banner design' },
-      { href: '/corporate-gift-and-merchandise-artwork-pretoria', label: 'Corporate gift and merchandise artwork' },
     ],
     guides: [
       { slug: 'signage-design-guide-south-africa', label: 'Signage design guide' },
@@ -244,6 +253,7 @@ export const CLUSTERS: Cluster[] = [
       { slug: 'how-to-build-a-mobile-app-south-africa', label: 'How to build a mobile app' },
       { slug: 'pwa-vs-native-app-which-to-build', label: 'PWA vs native app' },
       { slug: 'types-of-websites-which-does-your-business-need', label: 'Types of websites' },
+      { slug: 'web-design-vs-web-development', label: 'Web design vs web development' },
       { slug: 'web-hosting-for-your-business-south-africa-what-to-look-for', label: 'Web hosting and CMS explained' },
     ],
   },
@@ -252,6 +262,7 @@ export const CLUSTERS: Cluster[] = [
     label: 'Design for your industry',
     hubs: [
       { href: '/pricing/graphic-design-pretoria', label: 'Graphic design prices' },
+      { href: '/logo-design-pretoria', label: 'Logo design' },
       { href: '/branding-solutions-pretoria', label: 'Branding solutions' },
       { href: '/project-showcase-pretoria', label: 'Project showcase' },
       { href: '/service-bundles-pretoria', label: 'Service bundles' },
@@ -259,19 +270,19 @@ export const CLUSTERS: Cluster[] = [
       { href: '/pricing/event-branding-design-pretoria', label: 'Event branding design' },
     ],
     guides: [
-      { slug: 'graphic-design-for-restaurants-south-africa', label: 'Restaurants and cafés' },
-      { slug: 'graphic-design-for-law-firms-south-africa', label: 'Law firms and professional practices' },
-      { slug: 'graphic-design-for-construction-companies-south-africa', label: 'Construction and engineering' },
-      { slug: 'graphic-design-for-medical-practices-south-africa', label: 'Medical practices and clinics' },
-      { slug: 'graphic-design-for-schools-south-africa', label: 'Schools and training providers' },
-      { slug: 'graphic-design-for-retail-businesses-south-africa', label: 'Retail businesses and shops' },
-      { slug: 'graphic-design-for-ngos-nonprofits-south-africa', label: 'NGOs and non-profits' },
-      { slug: 'graphic-design-for-real-estate-south-africa', label: 'Estate agents and developers' },
-      { slug: 'graphic-design-for-agriculture-south-africa', label: 'Farms and agri-businesses' },
-      { slug: 'graphic-design-for-hospitality-and-guesthouses-south-africa', label: 'Guesthouses and hospitality' },
-      { slug: 'graphic-design-for-fitness-and-wellness-south-africa', label: 'Gyms and wellness businesses' },
-      { slug: 'graphic-design-for-automotive-businesses-south-africa', label: 'Automotive businesses' },
-      { slug: 'graphic-design-for-manufacturers-and-engineering-south-africa', label: 'Manufacturers and engineering' },
+      { slug: 'graphic-design-for-restaurants-south-africa', label: 'Graphic design for restaurants and cafés' },
+      { slug: 'graphic-design-for-law-firms-south-africa', label: 'Graphic design and websites for law firms' },
+      { slug: 'graphic-design-for-construction-companies-south-africa', label: 'Graphic design for construction companies' },
+      { slug: 'graphic-design-for-medical-practices-south-africa', label: 'Branding and web design for medical practices' },
+      { slug: 'graphic-design-for-schools-south-africa', label: 'Graphic design for schools and training providers' },
+      { slug: 'graphic-design-for-retail-businesses-south-africa', label: 'Graphic design for retail businesses' },
+      { slug: 'graphic-design-for-ngos-nonprofits-south-africa', label: 'Graphic design for NGOs and non-profits' },
+      { slug: 'graphic-design-for-real-estate-south-africa', label: 'Graphic design for estate agents and developers' },
+      { slug: 'graphic-design-for-agriculture-south-africa', label: 'Graphic design for farms and agri-businesses' },
+      { slug: 'graphic-design-for-hospitality-and-guesthouses-south-africa', label: 'Graphic design for guesthouses and hospitality' },
+      { slug: 'graphic-design-for-fitness-and-wellness-south-africa', label: 'Graphic design for gyms and wellness businesses' },
+      { slug: 'graphic-design-for-automotive-businesses-south-africa', label: 'Graphic design for car dealers and automotive businesses' },
+      { slug: 'graphic-design-for-manufacturers-and-engineering-south-africa', label: 'Graphic design for manufacturers and engineering' },
     ],
   },
 ];
@@ -291,22 +302,23 @@ export function clusterIdsForPath(path: string): string[] {
   const exact: Record<string, string[]> = {
     '/': ['design-buying', 'web'],
     '/about-graphic-design-company-pretoria': ['design-buying'],
-    '/visual-communication-services-pretoria': ['design-buying', 'print'],
     '/service-areas-pretoria': ['design-buying', 'industries'],
     '/service-bundles-pretoria': ['industries', 'design-buying'],
     '/project-showcase-pretoria': ['industries', 'logo-brand'],
     '/get-in-touch-pretoria': ['design-buying'],
     '/pricing': ['design-buying', 'web', 'print'],
     '/logo-design-pretoria': ['logo-brand'],
-    '/branding-solutions-pretoria': ['logo-brand', 'industries', 'design-services'],
+    '/branding-solutions-pretoria': ['logo-brand', 'design-services'],
     '/company-profile-design-pretoria': ['print', 'reports'],
     '/digital-marketing-services-pretoria': ['social', 'web'],
     '/photography-services-pretoria': ['media'],
     '/videography-services-pretoria': ['media'],
-    '/pricing/graphic-design-pretoria': ['logo-brand', 'design-buying', 'design-services', 'industries'],
+    // The page now lists the print pieces the retired visual communication page used to carry.
+    '/pricing/graphic-design-pretoria': ['logo-brand', 'design-buying', 'design-services', 'industries', 'print'],
     '/pricing/print-design-pretoria': ['print', 'design-services'],
     '/pricing/marketing-materials-pretoria': ['print', 'reports'],
     '/pricing/packaging-design-pretoria': ['print'],
+    '/web-design-pretoria': ['web'],
     '/pricing/website-design-pretoria': ['web'],
     '/pricing/seo-pretoria': ['web', 'social'],
     '/pricing/ecommerce-pretoria': ['web'],
@@ -348,35 +360,32 @@ export function clusterIdsForPath(path: string): string[] {
 
 /** Guides to show on a page, other guides in its clusters first, capped. */
 export function guidesForPath(path: string, cap = 14): Guide[] {
-  const ids = clusterIdsForPath(path);
   const self = path.startsWith(BLOG) ? path.slice(BLOG.length).replace(/\/+$/, '') : null;
-  const out: Guide[] = [];
-  const seen = new Set<string>(self ? [self] : []);
-  for (const id of ids) {
-    const c = CLUSTERS.find((x) => x.id === id);
-    if (!c) continue;
-    for (const g of c.guides) {
-      if (seen.has(g.slug)) continue;
-      seen.add(g.slug);
-      out.push(g);
+  const buyer = ['/', '/about-graphic-design-company-pretoria', '/get-in-touch-pretoria'].includes(path.replace(/\/+$/, '') || '/');
+  const lists = clusterIdsForPath(path).map((id) => (CLUSTERS.find((x) => x.id === id)?.guides ?? []).filter((g) => !(buyer && g.learner)));
+  return interleave(lists, cap, (g) => g.slug, new Set<string>(self ? [self] : []));
+}
+
+/** Round-robin across lists, so a page that lists several clusters shows each of them before the cap cuts. */
+function interleave<T>(lists: T[][], cap: number, key: (x: T) => string, skip: Set<string>): T[] {
+  const out: T[] = [];
+  const seen = new Set(skip);
+  for (let i = 0; out.length < cap && lists.some((l) => i < l.length); i++) {
+    for (const l of lists) {
+      if (i >= l.length) continue;
+      const k = key(l[i]);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(l[i]);
+      if (out.length >= cap) break;
     }
   }
-  return out.slice(0, cap);
+  return out;
 }
 
 /** Service pages to show on a page (blog posts show their cluster's hubs). */
 export function hubsForPath(path: string, cap = 8): Hub[] {
   const self = path.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-  const out: Hub[] = [];
-  const seen = new Set<string>([self]);
-  for (const id of clusterIdsForPath(path)) {
-    const c = CLUSTERS.find((x) => x.id === id);
-    if (!c) continue;
-    for (const h of c.hubs) {
-      if (seen.has(h.href)) continue;
-      seen.add(h.href);
-      out.push(h);
-    }
-  }
-  return out.slice(0, cap);
+  const lists = clusterIdsForPath(path).map((id) => CLUSTERS.find((x) => x.id === id)?.hubs ?? []);
+  return interleave(lists, cap, (h) => h.href, new Set<string>([self]));
 }

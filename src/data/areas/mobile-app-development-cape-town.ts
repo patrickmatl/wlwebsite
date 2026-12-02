@@ -1,10 +1,16 @@
 import type { AreaPage } from '@/data/area-pages';
+import { includedFigure, rand, randInline } from '@/data/faqs/catalogue';
+
+/** "5", read from the catalogue line "Up to 5 pages" so the copy cannot drift. */
+const SITE_PAGES = includedFigure('mobile-first-site', /Up to (\d+) pages/i);
 
 /**
  * Mobile app development, Cape Town. REMOTE from the Pretoria studio. Same
- * price rules as the Pretoria page: discovery R25,000 first, native app prices
- * are FROM prices and only after discovery, enterprise scoped on a call, never
- * quote an app from an email alone. Do not copy this entry for another city.
+ * price rules as the Pretoria page: every price is read from the catalogue,
+ * discovery comes first, native app prices are FROM prices and only after
+ * discovery, enterprise is scoped on a call, never quote an app from an email
+ * alone. The catalogue's code-handover line is not shown (D2, OWNER-DECISIONS
+ * row 10). Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'design-service',
@@ -16,7 +22,7 @@ const page: AreaPage = {
   linkLabel: 'Mobile app development in Cape Town',
   metaTitle: 'Mobile App Development Cape Town | WL CreationX',
   metaDescription:
-    'Mobile app design and development for Cape Town start-ups, tourism and hospitality businesses: app discovery R25,000, progressive web apps R23,890, native apps after a written specification.',
+    `Mobile app development for Cape Town tourism and wine businesses. Progressive web apps at ${rand('pwa')}, mobile-first sites at ${rand('mobile-first-site')}, native apps after discovery.`,
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Mobile App Development for Cape Town Businesses',
   lead:
@@ -24,13 +30,13 @@ const page: AreaPage = {
   ctaLabel: 'Talk to us about your app',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
-    { label: 'Discovery stage', value: 'R25,000' },
-    { label: 'Progressive web app', value: 'R23,890' },
+    { label: 'Discovery stage', value: rand('app-discovery') },
+    { label: 'Progressive web app', value: rand('pwa') },
   ],
-  introHeading: 'Cape Town has a strong appetite for apps, and a lot of ideas that fit a simpler first step',
+  introHeading: 'An app idea in Cape Town often fits a simpler first step',
   intro: [
     'Cape Town has an active start-up scene and a visitor economy that lives on phones: guests book tours and tables, look up directions, buy tickets and check opening hours on the move. That produces many sensible app ideas, from a booking app for a tour operator to a loyalty app for a restaurant group, from an ordering tool for a farm stall to a product concept from a founder in a co-working space.',
-    'The cost of a mistake is high, because a native app is a significant investment. So we start with discovery: structured video sessions to pin down what the app must do, who uses it and what happens in the first minute, then documented features and flows, wireframes of every screen and a written specification. It is a fixed-price step, and you keep the specification, whether or not you build with us.',
+    'The cost of a mistake is high, because a native app is a significant investment. So we start with discovery: structured video sessions to pin down what the app must do, who uses it and what happens in the first minute, then documented features and flows, wireframes of every screen and a written specification. It is a fixed-price step.',
     'For many Cape Town businesses, the answer is not a native app. A progressive web app installs to the phone\'s home screen, works offline for content already loaded, supports push notifications and needs no app-store submission, which suits visitors who will not download an app for a single trip. When a native iOS and Android app is right, we build one and submit it to both stores.',
   ],
   servicesHeading: 'App services for Cape Town businesses',
@@ -51,28 +57,28 @@ const page: AreaPage = {
       body:
         'An installable, app-like experience that works offline for content already loaded and needs no app-store submission, suited to visitors who will not download a full app.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Progressive web app price',
     },
     {
       title: 'Mobile-first website',
       priceId: 'mobile-first-site',
       body:
-        'A site designed for phone screens first, up to five pages, with fast, touch-friendly layouts, a contact form and click-to-call. Often the right first step.',
+        `A site designed for phone screens first, up to ${SITE_PAGES} pages, with fast, touch-friendly layouts, a contact form and click-to-call. Often the right first step.`,
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Mobile-first website price',
     },
     {
       title: 'Native app for iOS and Android',
       priceId: 'app-native-mvp',
       body:
-        'A cross-platform MVP build with the core features agreed at discovery, submitted to the Apple and Google stores with the source code handed over. A from price, only after discovery.',
+        'One cross-platform build that runs on iOS and Android, with the core features agreed at discovery and submission to both stores. A from price, only after discovery.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Native app MVP price',
     },
   ],
   districtsHeading: 'Where Cape Town\'s app ideas come from',
   districtsIntro:
-    'All served remotely. The kinds of app we are asked about, by part of the Western Cape.',
+    'Bookings for tourists and memberships for wine estates call for different first versions.',
   districts: [
     {
       name: 'The City Bowl, Woodstock and the start-up precinct',
@@ -105,12 +111,12 @@ const page: AreaPage = {
     {
       name: 'Restaurants and wine businesses',
       body:
-        'Loyalty, bookings and orders are the common asks. Start with the one customers will use most, and check how many would actually install an app.',
+        'Loyalty, bookings and orders are the usual first ideas. Start with the one customers will use most, and check how many would actually install an app.',
     },
     {
       name: 'Start-up products',
       body:
-        'Decide what must exist on day one. Discovery gives you a specification you own, which is also useful when you talk to investors or developers.',
+        'Decide what must exist on day one. Discovery gives you a written specification, which is also useful when you talk to investors or developers.',
     },
     {
       name: 'Service businesses',
@@ -123,19 +129,19 @@ const page: AreaPage = {
   process: [
     {
       title: 'A first video call',
-      body: 'Tell us the idea and who it is for. We say honestly whether a website, a progressive web app or a native app fits.',
+      body: 'Describe the idea and who will use it. We tell you plainly whether a website, a progressive web app or a native app is the better fit.',
     },
     {
       title: 'Discovery and specification',
-      body: 'Structured sessions by video call, then a written specification with wireframes. Fixed price, and you keep the specification.',
+      body: 'A set of structured video sessions, then a written specification with wireframes, at a fixed price.',
     },
     {
       title: 'Build quote and design',
-      body: 'We quote the build against the specification, design the interface and agree milestones.',
+      body: 'With the specification done, we quote the build, design the interface and agree milestones.',
     },
     {
       title: 'Build, test and launch',
-      body: 'We build, test with you and submit to the stores. The source code is handed over where the package includes it.',
+      body: 'We build the app, test it with you and submit it to the stores.',
     },
   ],
   faqs: [
@@ -145,7 +151,7 @@ const page: AreaPage = {
     },
     {
       q: 'How much does a mobile app cost?',
-      a: 'Discovery is R25,000 and produces a written specification. A progressive web app is R23,890 and a mobile-first website R16,780. A native iOS and Android MVP starts from R185,000 and a native app with a backend and user accounts from R320,000, both only after discovery.',
+      a: `A progressive web app is ${rand('pwa')} and a mobile-first website ${rand('mobile-first-site')}. For a native app, discovery comes first at ${rand('app-discovery')} and produces a written specification. A native iOS and Android MVP starts ${randInline('app-native-mvp')} and a native app with a backend and user accounts ${randInline('app-native-full')}, both only after discovery.`,
     },
     {
       q: 'Why do I need discovery first?',
@@ -156,9 +162,10 @@ const page: AreaPage = {
       a: 'Often a mobile-first site or a progressive web app is enough. We tell you honestly which fits.',
     },
   ],
+  faqHeading: 'Questions about app development for Cape Town businesses',
   closingHeading: 'Tell us about your app',
   closing:
-    'Send the idea in a few sentences and who it is for. We will set up a video call and tell you what the right first step is.',
+    'Describe the idea in a few sentences and name the people who would use it. We will book a video call and say whether discovery, a progressive web app or a mobile-first website is the right first step.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/mobile-app-development-cost-south-africa', label: 'Mobile app development cost in South Africa' },
     { href: '/creative-industry-blog-pretoria/how-to-build-a-mobile-app-south-africa', label: 'How to build a mobile app' },

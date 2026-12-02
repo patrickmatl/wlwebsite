@@ -18,7 +18,7 @@ const page: AreaPage = {
   eyebrow: 'Cape Town · designed remotely from Pretoria',
   h1: 'Annual Report Design for Cape Town',
   lead:
-    'We design annual reports, integrated reports, impact reports and fund documents for organisations in the City Bowl, Century City, Claremont and Stellenbosch. WL CreationX is a Pretoria studio and works with Cape Town clients remotely: briefings by video call, proofs as marked-up PDFs, and finished reports delivered as files or couriered in print.',
+    'We design annual reports, integrated reports, impact reports and fund documents for organisations in the City Bowl, Century City, Claremont and Stellenbosch. WL CreationX is a Pretoria studio, so Cape Town projects run remotely: briefings by video call, proofs as marked-up PDFs, and finished reports delivered as files or couriered in print.',
   ctaLabel: 'Brief us on your report',
   quickFacts: [
     { label: 'Where we are', value: 'Pretoria studio, working remotely' },
@@ -28,8 +28,8 @@ const page: AreaPage = {
   introHeading: 'A Cape Town report, made in Pretoria',
   intro: [
     'Cape Town has a strong design culture, and its reports show it. Fund managers, insurers, retailers and wine and agricultural groups regularly publish work that is visibly art-directed. If you are considering a studio from outside the city, the fair question is whether both the work and the process will hold up. In our view that depends far more on how the project is run than on the distance.',
-    'Annual reporting already happens mostly on screen. Copy moves between your team, your auditors and the designer as documents and PDFs, and approvals happen in comment threads and calls. We run Cape Town projects that way deliberately from day one: a video kick-off, a shared schedule, numbered PDF proofs with all comments in one place, and a call at each sign-off point so decisions are recorded instead of scattered across inboxes.',
-    'What we cannot do from Pretoria is drop into your office on a Tuesday afternoon. If you need someone in the room, for a board presentation or a photography day, a visit can be arranged and the travel quoted separately. The design work itself does not depend on one.',
+    'Annual reporting already happens mostly on screen. Copy moves between your team, your auditors and the designer as documents and PDFs, and approvals happen in comment threads and calls. We would run a Cape Town project that way deliberately from day one: a video kick-off, a shared schedule, numbered PDF proofs with all comments in one place, and a call at each sign-off point so decisions are recorded instead of scattered across inboxes.',
+    'What we cannot do from Pretoria is drop into your office on a Tuesday afternoon. If you need someone in the room, for a board presentation or a photography day, a visit can be arranged, with the travel costed and agreed first. The design work itself does not depend on one.',
   ],
   servicesHeading: 'What Cape Town organisations can brief us on',
   servicesIntro:
@@ -39,7 +39,7 @@ const page: AreaPage = {
       title: 'Investor and fund reporting',
       priceId: 'investor-relations',
       body:
-        'Quarterly commentaries, fact sheets, investor letters and results presentations for asset managers and insurers, designed as templates your team can refresh each period without disturbing the layout.',
+        'Results presentations and investor decks for asset managers and insurers, with the charts and data tables styled to one consistent layout from period to period.',
       href: '/pricing/investor-relations-material-design-services-pretoria',
       linkLabel: 'Investor reporting material',
     },
@@ -63,7 +63,7 @@ const page: AreaPage = {
       title: 'Data visualisation sets',
       priceId: 'data-visualisation',
       body:
-        'A family of charts, maps and diagrams: vineyard and farm footprints, store networks, fund performance, research output. Designed to read the same way in the report, the presentation and on the website.',
+        'A set of charts built from your data in one consistent visual system: fund performance, research output, store networks or farm footprints. Designed to read the same way in the report, the presentation and on the website.',
       href: '/pricing/infographic-data-visualization-design-pretoria',
       linkLabel: 'Data visualisation design',
     },
@@ -71,7 +71,7 @@ const page: AreaPage = {
       title: 'Interactive publications',
       priceId: 'interactive-pdf',
       body:
-        'Interactive PDFs with clickable contents, section tabs and links out to fund documents or research papers, for organisations whose stakeholders mostly read on a laptop or phone.',
+        'Interactive PDFs with a clickable contents page, working navigation and internal links, for organisations whose stakeholders mostly read on a laptop or phone.',
       href: '/pricing/interactive-digital-publication-interactive-pdf-design-pretoria',
       linkLabel: 'Interactive publication design',
     },
@@ -79,14 +79,14 @@ const page: AreaPage = {
       title: 'Prepress for a Cape Town printer',
       priceId: 'prepress',
       body:
-        'If you would rather print locally, we prepare press-ready files to your printer’s specification and go through their proofs with you on a call. Otherwise we print in Pretoria and courier the copies down.',
+        'If you would rather print locally, we prepare press-ready files to your printer’s specification and go through their proofs with you on a call. Otherwise printing is bought in from a trade printer in Gauteng and the copies are couriered down. Printing is quoted separately.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Prepress and print preparation',
     },
   ],
   districtsHeading: 'Report-producing districts across the peninsula and Winelands',
   districtsIntro:
-    'We serve all of these remotely. The notes describe the kind of organisation each area is known for and the reports they tend to need.',
+    'All of these areas are handled remotely. The notes describe the kind of organisation each area is known for and the reports they tend to need.',
   districts: [
     {
       name: 'City Bowl and the Foreshore',
@@ -133,7 +133,7 @@ const page: AreaPage = {
     {
       name: 'NPOs, foundations and universities',
       body:
-        'Funders read impact reports quickly and look for evidence. Lead with what changed, give each number its source, and keep the audited financial summary honest and easy to find. A university may need a formal report for the Department of Higher Education and Training and a shorter public review; plan both from one content base.',
+        'Funders read impact reports quickly and look for evidence. Lead with what changed, give each number its source, and keep the audited financial summary honest and easy to find. If a university publishes both a formal report and a shorter public review, plan both from one content base.',
     },
   ],
   localWork: [],
@@ -141,7 +141,7 @@ const page: AreaPage = {
   process: [
     {
       title: 'Video kick-off and content plan',
-      body: 'An hour on Teams, Zoom or Google Meet with your reporting lead. We agree the contents, page budget, image needs and the dates that cannot move, then send a written plan and schedule.',
+      body: 'An hour on a video call with your reporting lead. We agree the contents, page budget, image needs and the dates that cannot move, then send a written plan and schedule.',
     },
     {
       title: 'Design direction, walked through on screen',
@@ -153,13 +153,13 @@ const page: AreaPage = {
     },
     {
       title: 'Release: courier, printer files or online',
-      body: 'You receive a press-ready PDF, an accessible PDF and any online edition. Hard copies come off a Pretoria press and travel to you by courier, or the press files go to your own printer in the Western Cape.',
+      body: 'You receive a press-ready PDF, a screen PDF and any online edition, plus an accessible PDF if it was scoped in your quote. Printing is bought in from trade printers, so hard copies can be produced in Gauteng and couriered to you, or the press files go to your own printer in the Western Cape.',
     },
   ],
   faqs: [
     {
       q: 'Will anyone from your studio meet us in Cape Town?',
-      a: 'Not as a matter of course. WL CreationX has a single studio, in Waterkloof Glen, Pretoria, and no office or staff in the Western Cape. Cape Town projects run by video call and email. If a visit would genuinely help, we can arrange one by agreement and quote the travel separately.',
+      a: 'Not as a matter of course. WL CreationX has a single studio, in Waterkloof Glen, Pretoria, and no office or staff in the Western Cape. Cape Town projects run by video call and email. If a visit would genuinely help, we can arrange one by agreement, with the travel costed and agreed with you first.',
     },
     {
       q: 'How do proofs and approvals work if we never meet?',
@@ -167,15 +167,15 @@ const page: AreaPage = {
     },
     {
       q: 'Should we print through you or use a printer here?',
-      a: 'Whichever suits you. A print run from Pretoria arrives by courier; a local printer gets files built to their own specifications, and we check their proofs with you before anything goes on press.',
+      a: 'Whichever suits you. A print run we arrange through a trade printer in Gauteng arrives by courier; a local printer gets files built to their own specifications, and we check their proofs with you before anything goes on press.',
     },
     {
       q: 'Our audited financials arrive late. Will that break the schedule?',
-      a: 'Late audit sign-off is normal, and the schedule should assume it. We set up the financial section early using draft numbers, so the final figures become a controlled update rather than a fresh typesetting job. Allow a few days after the auditors finish for your own final proof check.',
+      a: 'Late audit sign-off is normal, and the schedule should assume it. We set up the financial section early using draft numbers, so the final figures become a controlled update rather than a fresh typesetting job. Allow time after the auditors finish for your own final proof check.',
     },
     {
       q: 'Can the report work for readers who use screen readers?',
-      a: 'Yes. We can tag the PDF, set the reading order, add bookmarks and include alternative text your team has approved for charts and images. It is worth deciding on this at the start, because retrofitting accessibility into a finished file takes longer.',
+      a: 'Yes. An accessible PDF is tagged, has a set reading order and bookmarks, and carries alternative text your team has approved for charts and images. It can be added and is scoped in your quote. It is worth deciding on this at the start, because retrofitting accessibility into a finished file takes longer.',
     },
     {
       q: 'We are a small NPO. Is a designed annual report worth it?',

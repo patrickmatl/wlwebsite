@@ -5,6 +5,14 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    // INLINE_LINK_CLASS in src/lib/inline-links.tsx is a class string. Without this line it is
+    // generated only while another scanned file happens to spell the same classes out.
+    './src/lib/**/*.{js,ts,jsx,tsx,mdx}',
+    // Tests and server code carry no markup. Scanning them would add utilities nothing uses:
+    // the hidden-text tests name "max-h-0", "invisible" and "scale-0", and the CSS has no reason to.
+    '!./src/lib/**/__tests__/**',
+    '!./src/lib/server/**',
+    '!./src/lib/crm/**',
   ],
   theme: {
     extend: {

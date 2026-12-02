@@ -6,7 +6,7 @@ export const viewport = sharedViewport;
 
 const title = 'Design Portfolio Pretoria';
 const description =
-  'Browse the WL CreationX portfolio: logo design and packaging design projects created in Pretoria for businesses across South Africa since 2013.';
+  'Logo and packaging design from the WL CreationX studio in Waterkloof Glen, Pretoria, founded in 2013. Browse sample designs, then ask for a quote.';
 
 export const metadata: Metadata = {
   title,

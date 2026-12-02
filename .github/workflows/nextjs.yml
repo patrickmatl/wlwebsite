@@ -1,8 +1,8 @@
-# CI: verify the site typechecks and builds on every push and PR.
+# CI: verify the site typechecks, passes its tests and builds on every push and PR.
 #
 # NOTE: the previous workflow here tried to deploy to GitHub Pages by
-# uploading ./out — but the app is built with `output: 'standalone'` (a Node
-# server build) and uses API routes, so a static GitHub Pages deploy can never
+# uploading ./out — but the app is a Node server build (not a static
+# export) and uses API routes, so a static GitHub Pages deploy can never
 # work and the workflow failed on every push. The site is hosted on its own
 # server at wlcreationx.co.za; CI's job is to prove the build is green before
 # that deploy happens.
@@ -28,7 +28,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Restore Next.js cache
@@ -45,5 +45,14 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      # The guards that keep the site's rules true: every rand amount comes from the price catalogue,
+      # no banned claims, the structured data matches the visible text, every page is linked and listed.
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      # Reads the pages the build just wrote and checks the same rules and structured data again.
+      - name: Check the built pages
+        run: npm run check:built

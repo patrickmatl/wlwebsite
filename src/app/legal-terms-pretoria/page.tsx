@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
-import { BUSINESS } from '@/data/business';
+import { BUSINESS, FULL_ADDRESS } from '@/data/business';
+import FaqSection from '@/components/FaqSection';
+import { TERMS_SUMMARY, TERMS_SUMMARY_HEADING, TERMS_SUMMARY_INTRO } from '@/data/faqs/legal-terms';
+import { clause } from '@/data/faqs/terms-clauses';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -19,24 +22,41 @@ export const metadata: Metadata = {
 };
 
 export default function TermsOfService() {
-  const lastUpdated = '13 December 2023';
+  // No visible "last updated" date on this page for now. The old one was out of
+  // date (the page has since gained the deposit and cancellation wording), so it
+  // was removed. A date comes back from the page dates data, never typed here.
 
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Hero Section */}
-      <section className="relative py-20">
+      <section className="relative pt-28 pb-20">
         <div className="absolute inset-0 bg-gradient-to-b from-zinc-900 to-black" />
         <div className="relative z-10 container mx-auto px-4 max-w-4xl">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FFD700]">Terms of Service</h1>
-          <p className="text-gray-300">Last Updated: {lastUpdated}</p>
+          <p className="text-gray-300">
+            The terms that apply to our quotes and projects. A plain-language summary of the quote terms comes first,
+            followed by the terms of service.
+          </p>
         </div>
       </section>
 
       {/* Content Section */}
       <section className="py-12 md:py-20">
         <div className="container mx-auto px-4 max-w-4xl">
+          {/* The summary is the quote terms in src/data/terms.ts, clause for clause. It is always open and its
+              FAQPage JSON-LD is built from the same list. */}
+          <FaqSection
+            id="plain-language-summary"
+            heading={TERMS_SUMMARY_HEADING}
+            intro={TERMS_SUMMARY_INTRO}
+            faqs={TERMS_SUMMARY}
+            variant="list"
+            className="mb-16"
+          />
           <div className="prose prose-invert max-w-none">
             <div className="mb-12">
+              {/* Without this heading the opening paragraph falls under the last question of the summary. */}
+              <h2 className="mt-0 mb-4 text-2xl font-bold text-[#FFD700]">Terms of service</h2>
               <p className="text-lg text-gray-300 leading-relaxed">
                 These Terms of Service ("Terms") govern your use of services provided by WL CreationX (Registration Number: K2016514024) ("we", "us", "our"). By accessing our website or using our services, you agree to be bound by these Terms.
               </p>
@@ -45,11 +65,11 @@ export default function TermsOfService() {
             <div className="space-y-12">
               {[
                 {
-                  title: '1. Acceptance of Terms',
+                  title: 'Acceptance of Terms',
                   content: `By accessing our website or using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree with any part of these Terms, you must not use our services.`
                 },
                 {
-                  title: '2. Services',
+                  title: 'Services',
                   content: `We provide creative design services including but not limited to:
 
 • Web design and development
@@ -62,7 +82,7 @@ export default function TermsOfService() {
 The specific details, deliverables, and timelines for each service will be outlined in a separate service agreement or proposal.`
                 },
                 {
-                  title: '3. Client Obligations',
+                  title: 'Client Obligations',
                   content: `As a client, you agree to:
 
 • Provide accurate and complete information
@@ -73,23 +93,25 @@ The specific details, deliverables, and timelines for each service will be outli
 • Comply with all applicable laws and regulations`
                 },
                 {
-                  title: '4. Intellectual Property Rights',
+                  title: 'Intellectual Property Rights',
                   content: `• We retain ownership of all intellectual property rights in our design concepts until full payment is received
-• Upon full payment, you receive ownership of the final deliverables as specified in the service agreement
+• ${clause(7)}
 • We retain the right to use completed work in our portfolio
 • You warrant that any content provided to us does not infringe on third-party rights
 • Our design tools, processes, and methodologies remain our exclusive property`
                 },
                 {
-                  title: '5. Payment Terms',
-                  content: `• A 50% deposit books the work into our schedule; the balance is due on handover
-• If you cancel after paying, we keep the value of work already done plus a 20% cancellation fee — together never more than you have paid — and refund the rest
+                  title: 'Payment Terms',
+                  // The first two lines are clauses 4 and 6 of the quote terms (src/data/terms.ts), like the
+                  // revisions line below, so the quote, the summary above and this section cannot differ.
+                  content: `• ${clause(4)}
+• ${clause(6)}
 • Late payments may incur additional charges
 • All prices are quoted in South African Rand (ZAR)
 • Bank charges for international payments are the client's responsibility`
                 },
                 {
-                  title: '6. Project Timeline and Delivery',
+                  title: 'Project Timeline and Delivery',
                   content: `• Project timelines will be outlined in the service agreement
 • Delays caused by late client feedback may affect final delivery dates
 • Rush fees may apply for expedited services
@@ -97,14 +119,17 @@ The specific details, deliverables, and timelines for each service will be outli
 • Final deliverables will be provided upon receipt of full payment`
                 },
                 {
-                  title: '7. Revisions and Changes',
-                  content: `• Number of revisions included will be specified in the service agreement
+                  title: 'Revisions and Changes',
+                  // The first line is clause 5 of the quote terms (src/data/terms.ts), so this section and
+                  // the plain-language summary above cannot say two different things about revisions.
+                  content: `• ${clause(5)}
+• Some packages list their own number of rounds, and the package shows it
 • Additional revisions may incur extra charges
 • Substantial changes to project scope may require a new quote
 • Change requests must be submitted in writing`
                 },
                 {
-                  title: '8. Termination',
+                  title: 'Termination',
                   content: `Either party may terminate the service agreement if:
 
 • The other party breaches these Terms
@@ -117,7 +142,7 @@ Upon termination:
 • Partially completed work remains our property`
                 },
                 {
-                  title: '9. Limitation of Liability',
+                  title: 'Limitation of Liability',
                   content: `• Our liability is limited to the amount paid for services
 • We are not liable for indirect, consequential, or special damages
 • We do not guarantee specific business results
@@ -125,7 +150,7 @@ Upon termination:
 • Force majeure events exclude us from liability`
                 },
                 {
-                  title: '10. Confidentiality',
+                  title: 'Confidentiality',
                   content: `Both parties agree to:
 
 • Keep confidential information secure
@@ -135,14 +160,14 @@ Upon termination:
 • Maintain confidentiality after service completion`
                 },
                 {
-                  title: '11. Warranties and Representations',
+                  title: 'Warranties and Representations',
                   content: `• Services are provided "as is" without warranty
 • We do not guarantee third-party services or products
 • You warrant that provided content is owned by you or licensed
 • You warrant compliance with applicable laws`
                 },
                 {
-                  title: '12. Dispute Resolution',
+                  title: 'Dispute Resolution',
                   content: `• Disputes will be resolved through negotiation
 • Mediation may be used if negotiation fails
 • South African law governs these Terms
@@ -150,7 +175,7 @@ Upon termination:
 • The prevailing party may recover legal costs`
                 },
                 {
-                  title: '13. Indemnification',
+                  title: 'Indemnification',
                   content: `You agree to indemnify us against claims arising from:
 
 • Your breach of these Terms
@@ -159,11 +184,11 @@ Upon termination:
 • Third-party claims related to your business`
                 },
                 {
-                  title: '14. Changes to Terms',
+                  title: 'Changes to Terms',
                   content: `We reserve the right to modify these Terms at any time. Changes will be effective upon posting to our website. Continued use of our services constitutes acceptance of modified Terms.`
                 },
                 {
-                  title: '15. Contact Information',
+                  title: 'Contact Information',
                   content: `For questions about these Terms, contact us at:
 
 • Company: WL CreationX
@@ -171,11 +196,12 @@ Upon termination:
 • Contact: Tebogo Mazibuko
 • Email: tebogo@wlcreationx.co.za
 • Phone: ${BUSINESS.phoneDisplay}
-• Address: Park Lane West Building, 194 Bancor Ave, Waterkloof Glen, Pretoria, 0181`
+• Address: ${FULL_ADDRESS}`
                 }
-              ].map((section) => (
+              ].map((section, sectionIndex) => (
                 <div key={section.title} className="space-y-4">
-                  <h2 className="text-2xl font-bold text-[#FFD700]">{section.title}</h2>
+                  {/* Numbered from the list position, so the numbers can never skip or repeat. */}
+                  <h2 className="text-2xl font-bold text-[#FFD700]">{sectionIndex + 1}. {section.title}</h2>
                   <div className="text-gray-300 space-y-4">
                     {section.content.split('\n\n').map((paragraph, index) => (
                       <div key={index}>

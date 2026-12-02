@@ -21,7 +21,7 @@ const page: AreaPage = {
   eyebrow: 'Kimberley · designed in Pretoria, delivered online',
   h1: 'Graphic Design for Kimberley Organisations',
   lead:
-    'WL CreationX is a Pretoria design studio working remotely with Kimberley government entities, mining and energy companies, NGOs and small businesses. We design annual and sustainability reports, interactive documents, identities and websites, and deliver them online or by courier.',
+    'WL CreationX is a Pretoria design studio, and Kimberley organisations can brief us remotely. We design annual and sustainability reports, interactive documents, identities and websites, and deliver them online or by courier.',
   ctaLabel: 'Get a Kimberley quote',
   quickFacts: [
     { label: 'Our only studio', value: 'Pretoria, Gauteng' },
@@ -31,12 +31,12 @@ const page: AreaPage = {
   introHeading: 'Design for a capital that serves a very large province',
   intro: [
     'Kimberley grew out of the diamond rush, and the Big Hole is still the first thing many South Africans picture when they hear the name. Today the city earns its living differently. It is the capital of the Northern Cape and the seat of the provincial government, home to Sol Plaatje University, and the administrative base for organisations whose operations are spread across mines, solar plants, irrigated farms and small towns hundreds of kilometres apart.',
-    'That spread is the reason distance matters less here than in most places. A Kimberley organisation is already used to managing people and projects it cannot drive to in an afternoon, so working with a design studio by video call is a familiar arrangement. What the work usually needs is reliability with long, formal documents: annual reports for public entities, sustainability reports for mining and renewable energy projects, community newsletters, and presentations for stakeholder meetings in towns across the province.',
+    'That spread is the reason distance matters less here than in most places. A Kimberley organisation is already used to managing people and projects it cannot drive to in an afternoon, so working with a design studio by video call is a familiar arrangement. These organisations need reliability with long, formal documents: annual reports for public entities, sustainability reports for mining and renewable energy projects, community newsletters, and presentations for stakeholder meetings in towns across the province.',
     'We should be clear about where we are. The studio is in Waterkloof Glen, Pretoria, and there is nobody from WL CreationX based in Kimberley. Kimberley is linked to Gauteng by the N12, which makes courier delivery of printed reports straightforward, and anything digital is sent the moment it is approved. The prices shown below are the same published rates every client pays.',
   ],
-  servicesHeading: 'Services Kimberley organisations use',
+  servicesHeading: 'Design services for Kimberley organisations',
   servicesIntro:
-    'Led by reporting and long-form documents, which is where a remote studio is most useful to Northern Cape clients. Each service links to its full price page.',
+    'Led by reporting and long-form documents, which is where a remote studio is most useful to Northern Cape organisations. Each service links to its full price page.',
   services: [
     {
       title: 'Annual reports for public entities and NGOs',
@@ -50,7 +50,7 @@ const page: AreaPage = {
       title: 'Sustainability and ESG reports',
       priceId: 'esg-report',
       body:
-        'Mining houses and energy producers report on water, land, employment and community spend. We turn those datasets into readable charts and sections that follow the reporting framework you name, with plain summaries for community readers.',
+        'Mining houses and energy producers report on water, land, employment and community spend. We turn those datasets into readable charts and sections that follow the reporting framework you name, with room for a plain-language summary for community readers.',
       href: '/pricing/sustainability-esg-report-design-services-pretoria',
       linkLabel: 'Report design pricing, including ESG',
     },
@@ -58,7 +58,7 @@ const page: AreaPage = {
       title: 'Interactive PDFs',
       priceId: 'interactive-pdf',
       body:
-        'Clickable contents pages, linked sections and embedded forms in a file that opens offline. Handy for stakeholders on a weak signal far from town, who can download once and read without reconnecting.',
+        'Clickable contents pages, linked sections and cross-references in a file that opens offline. Handy for stakeholders on a weak signal far from town, who can download once and read without reconnecting.',
       href: '/pricing/interactive-digital-publication-interactive-pdf-design-pretoria',
       linkLabel: 'Digital document and marketing material pricing',
     },
@@ -67,14 +67,14 @@ const page: AreaPage = {
       priceId: 'ci-1',
       body:
         'Logo, business cards, letterhead and email signature for a new Kimberley business, a contractor registering on a supplier database, or a community organisation that needs to look credible to funders.',
-      href: '/visual-communication-services-pretoria',
+      href: '/pricing/graphic-design-pretoria#corporate-identity-packs',
       linkLabel: 'Corporate identity packages',
     },
     {
       title: 'Business websites',
       priceId: 'website',
       body:
-        'A compact, fast site that explains what you do, where you operate in the province and how to reach you. Built and launched online, and yours to keep.',
+        'A compact site that explains what you do, where you operate in the province and how to reach you. Built and launched online, with responsive design, content management and basic SEO setup.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website packages and prices',
     },
@@ -82,14 +82,14 @@ const page: AreaPage = {
       title: 'Pull-up banners for roadshows and meetings',
       priceId: 'pullup-banner',
       body:
-        'Public participation meetings, career days and project open days often move from town to town. A pull-up packs into a car boot, stands up in a community hall in minutes, and can be printed in Pretoria and couriered or produced by a Kimberley printer from our files.',
+        'Public participation meetings, career days and project open days often move from town to town. A pull-up packs into a car boot, stands up in a community hall in minutes, and can be produced by a trade printer in Gauteng and couriered, or by a Kimberley printer from our print-ready artwork.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Banner and print design pricing',
     },
   ],
-  districtsHeading: 'Kimberley areas and nodes we design for',
+  districtsHeading: 'Kimberley’s areas and what each needs',
   districtsIntro:
-    'We serve Kimberley remotely, so these notes describe who works where rather than streets we visit. Clients elsewhere in the Northern Cape are welcome on the same terms.',
+    'The work is remote, so these notes describe who works where, not streets we visit. Anywhere else in the Northern Cape, the same terms apply.',
   districts: [
     {
       name: 'Kimberley CBD',
@@ -113,7 +113,7 @@ const page: AreaPage = {
     },
     {
       name: 'Galeshewe',
-      note: 'One of the city’s largest residential areas, with a growing number of owner-run shops, services and community organisations that usually start with a logo and printed flyers.',
+      note: 'One of the city’s largest residential areas, with owner-run shops, services and community organisations. A logo and printed flyers are a sensible first step.',
     },
   ],
   industriesHeading: 'What works for Kimberley’s main sectors',
@@ -121,17 +121,17 @@ const page: AreaPage = {
     {
       name: 'Provincial government and public entities',
       body:
-        'Annual reports are judged on compliance first. Build the template around the prescribed section order from day one, leave space for audit findings you cannot predict, and agree a print deadline that allows for one last round of changes.',
+        'Annual reports for public entities follow a prescribed section order. Build the layout around it from day one, leave space for audit findings you cannot predict, and agree a print deadline that allows for one last round of changes.',
     },
     {
       name: 'Mining and mining suppliers',
       body:
-        'Communities, regulators and investors read the same report for different reasons. Put a short plain-language summary up front, keep technical tables in an appendix, and translate key community messages where your stakeholders need it.',
+        'Communities, regulators and investors read the same report for different reasons. Put a short plain-language summary up front, keep technical tables in an appendix, and have key community messages translated where your stakeholders need it.',
     },
     {
       name: 'Solar and renewable energy projects',
       body:
-        'Projects in remote parts of the province have to explain jobs, training and local spending to people who may never visit the site. Simple infographics and a newsletter template your team can refill every quarter carry that message better than a long report.',
+        'Projects in remote parts of the province have to explain jobs, training and local spending to people who may never visit the site. Simple infographics and a short regular newsletter carry that message better than a long report.',
     },
     {
       name: 'Agriculture and heritage tourism',
@@ -156,7 +156,7 @@ const page: AreaPage = {
     },
     {
       title: 'Online delivery, courier or local print',
-      body: 'Digital reports, interactive PDFs and websites are delivered online. Printed copies are produced in Pretoria and couriered to Kimberley, or we send press-ready files to your preferred Kimberley printer.',
+      body: 'Digital reports, interactive PDFs and websites are delivered online. Printing is bought in from trade printers, so printed copies can be produced in Gauteng and couriered to Kimberley, or we send press-ready files to your preferred Kimberley printer.',
     },
   ],
   faqs: [
@@ -170,11 +170,11 @@ const page: AreaPage = {
     },
     {
       q: 'How do printed reports get to Kimberley?',
-      a: 'Either we arrange printing in Pretoria and courier the boxes to your office, or we supply press-ready files to a printer in Kimberley. We will include courier lead time in the schedule if we print.',
+      a: 'Either we arrange printing through a trade printer in Gauteng and courier the boxes to your office, or we supply press-ready files to a printer in Kimberley. If we arrange the printing, we include the courier lead time in the schedule. Printing is quoted separately.',
     },
     {
       q: 'Can you attend our stakeholder meeting or photograph our site?',
-      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, and a visit depends on our schedule. Many clients send us their own photographs, and we design around them.',
+      a: 'Only by arrangement. Travel has a cost, which we quote and agree with you first, and a visit depends on our schedule. You can send us your own photographs, and we design around them.',
     },
     {
       q: 'Can a report be published in more than one language?',

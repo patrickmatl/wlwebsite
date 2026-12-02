@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
   title: 'E-commerce Website Pricing Pretoria',
-  description: 'E-commerce website development pricing from WL CreationX in Pretoria. Online store builds, payment integration and product setup with clear package costs.',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/ecommerce-pretoria',
   },
   openGraph: {
     title: 'E-commerce Website Pricing Pretoria',
-    description: 'E-commerce website development pricing from WL CreationX in Pretoria. Online store builds, payment integration and product setup with clear package costs.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/ecommerce-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

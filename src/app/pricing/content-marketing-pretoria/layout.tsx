@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
-  title: 'Content Marketing Pricing Pretoria',
-  description: 'SEO content marketing packages for Pretoria businesses from R3,850/month. Blog writing, keyword research, content strategy and monthly performance reports.',
+  title: 'Content Creation & Marketing Prices Pretoria',
+  description: META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/content-marketing-pretoria' },
   openGraph: {
-    title: 'Content Marketing Pricing Pretoria',
-    description: 'SEO content marketing packages for Pretoria businesses from R3,850/month. Blog writing, keyword research, content strategy and monthly performance reports.',
+    title: 'Content Creation & Marketing Prices Pretoria',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/content-marketing-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

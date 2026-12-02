@@ -1,4 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Signage design, Johannesburg. REMOTE from the Pretoria studio. We design the
@@ -14,23 +15,25 @@ const page: AreaPage = {
   slug: 'signage-design-johannesburg',
   placeName: 'Johannesburg',
   linkLabel: 'Signage and vehicle branding design in Johannesburg',
-  metaTitle: 'Signage & Vehicle Branding Design Johannesburg | WL CreationX',
+  // 'Signage & Vehicle Branding Design Johannesburg | WL CreationX' is 61 characters and titles are kept to 60,
+  // so the keyword part is shortened and the brand stays.
+  metaTitle: 'Signage & Vehicle Branding Johannesburg | WL CreationX',
   metaDescription:
-    'Signage design from R1,560 and vehicle branding R2,950 for Johannesburg and Sandton businesses. We design the artwork on your photos; your local fabricator produces and fits it.',
+    `Signage design ${randInline('signage')} for Johannesburg shopfronts and office towers, vehicle branding at ${rand('vehicle-branding')} for fleets. We design; your fabricator fits.`,
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Signage and Vehicle Branding Design for Johannesburg Businesses',
   lead:
-    'WL CreationX designs signage for businesses in Johannesburg, Sandton and the surrounding metro: shopfronts, office towers, industrial premises, fleets and event banners. We design the artwork from your photographs and measurements, show it on your own building or vehicle, and prepare the files for the fabricator or installer you choose in Johannesburg.',
+    'WL CreationX designs signage for businesses in Johannesburg, Sandton and the surrounding metro: shopfronts, office towers, industrial premises, fleets and event banners. We design the artwork from your photographs and measurements and prepare the files for the fabricator or installer you choose in Johannesburg.',
   ctaLabel: 'Get a Johannesburg signage quote',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Photos, measurements, video call' },
-    { label: 'Signage design', value: 'From R1,560' },
+    { label: 'Signage design', value: rand('signage') },
   ],
   introHeading: 'Design here, fabricate there',
   intro: [
     'Johannesburg has a large and competitive signage trade, with fabricators and installers in every part of the city. What businesses often lack is good artwork to give them. A fabricator will build whatever file they are sent, so a weak design gets built just as faithfully as a strong one, and an expensive sign that cannot be read from the road is a poor investment.',
-    'We solve the design half. You send photographs of the building or vehicle and the measurements, along with your logo and any landlord or centre guidelines. We design two options and show them on your own photograph, so you can judge scale, contrast and legibility in place. We then prepare the artwork to your fabricator\'s template, so you can compare quotes from several suppliers using the same file.',
+    'We solve the design half. You send photographs of the building or vehicle and the measurements, along with your logo and any landlord or centre guidelines. We design two options for a board, and for vehicle branding and wall graphics we visualise the design on your own photographs, so you can judge scale, contrast and legibility in place. We then prepare the artwork to your fabricator\'s template, so you can compare quotes from several suppliers using the same file.',
     'Johannesburg is close to our Pretoria studio, but signage design does not need a visit. Everything is done by photographs, measurements and video calls, and if a site meeting would genuinely help, it can be arranged by agreement, with travel costed and agreed with you first.',
   ],
   servicesHeading: 'Signage services for Johannesburg businesses',
@@ -51,7 +54,7 @@ const page: AreaPage = {
       body:
         'Artwork laid out to your wrap installer\'s template, with every side of the vehicle visualised, for fleets and company cars.',
       href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      linkLabel: 'Vehicle branding design price',
     },
     {
       title: 'Office and reception branding',
@@ -72,7 +75,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Where Johannesburg signage comes from',
   districtsIntro:
-    'All served remotely. The kinds of signage we expect from each part of the city.',
+    'Malls, office towers, main roads and depots each ask for a different kind of sign.',
   districts: [
     {
       name: 'Sandton and Rosebank',
@@ -126,8 +129,8 @@ const page: AreaPage = {
       body: 'Send photographs, measurements, your logo and any landlord guidelines.',
     },
     {
-      title: 'Options on your photograph',
-      body: 'Two options, shown on your own building or vehicle.',
+      title: 'Options and visualisation',
+      body: 'A board gets two options to compare. Vehicle branding and wall graphics are visualised on photographs of your vehicle or space.',
     },
     {
       title: 'Final concept',
@@ -135,7 +138,7 @@ const page: AreaPage = {
     },
     {
       title: 'Files for your fabricator',
-      body: 'Print-ready artwork to your supplier\'s template. Native working files are not included in the price and can be quoted separately.',
+      body: 'Print-ready artwork to your supplier\'s template.',
     },
   ],
   faqs: [
@@ -149,16 +152,17 @@ const page: AreaPage = {
     },
     {
       q: 'How much does signage design cost?',
-      a: 'From R1,560, depending on the size of the board. Vehicle branding design is R2,950 and wall graphics start from R4,850.',
+      a: `${rand('signage')}, depending on the size of the board. Vehicle branding design is ${rand('vehicle-branding')} and wall graphics start ${randInline('office-branding')}.`,
     },
     {
       q: 'Can you work to a landlord\'s guidelines?',
-      a: 'Yes. Send them at the start and we design within them. Approval remains with the landlord and the municipality.',
+      a: 'Yes. Send them at the start and we design within them. Ask the landlord and the municipality about approval before you order. We do not give regulatory advice.',
     },
   ],
+  faqHeading: 'Questions about signage design for Johannesburg businesses',
   closingHeading: 'Tell us about your sign',
   closing:
-    'Send photographs, the size and where it will be seen. We will confirm a fixed price and show the design on your own premises or vehicle.',
+    'Send photographs, the size and where it will be seen. We will confirm a fixed price.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/signage-design-guide-south-africa', label: 'Signage design guide' },
     { href: '/creative-industry-blog-pretoria/signage-for-restaurants-and-shops-south-africa', label: 'Signage for restaurants and shops' },

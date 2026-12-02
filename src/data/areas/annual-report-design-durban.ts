@@ -21,25 +21,25 @@ const page: AreaPage = {
     'WL CreationX designs annual reports, integrated reports and financial statements for logistics, manufacturing, agri-processing and public-sector organisations in Durban, Umhlanga and the surrounding metro. The studio is in Pretoria, so Durban projects run remotely, with printed reports couriered down or press files sent to your printer.',
   ctaLabel: 'Get a Durban report quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Operating since', value: '2013' },
+    { label: 'Studio', value: 'Pretoria, no Durban office' },
+    { label: 'Proofs', value: 'Numbered, marked-up PDFs' },
+    { label: 'Founded', value: '2013' },
   ],
   introHeading: 'From the first formal report to the twentieth',
   intro: [
     'Durban’s reporting market is unusually mixed. There is the port and the logistics trade around it, manufacturers in Pinetown and the southern industrial areas, sugar and agri-processing groups along the coast, municipal and provincial bodies in the city, and a good number of family-owned companies that have grown large enough for lenders, partners or new shareholders to expect proper annual reporting.',
     'That last group is where a designer can be most useful. A company moving from a management-accounts pack to its first published annual report has to decide what the document is for, who will read it and how much to disclose, and the layout choices follow from those answers. We help shape the content plan as well as design it, while the accounting and legal judgements stay with your auditors and advisers.',
-    'Everything is run from our studio in Pretoria. Briefings and reviews take place by video call and email, proofs travel as marked-up PDFs, and finished copies are either printed here and couriered to you or supplied as press-ready files to a KwaZulu-Natal printer of your choosing.',
+    'The studio is in Pretoria and every Durban report is run from there. Video calls and email carry the briefings and reviews, and the proofs are marked-up PDFs. Printing is bought in from trade printers, so finished copies can be produced in Gauteng and couriered to you, or supplied as press-ready files to a KwaZulu-Natal printer of your choosing.',
   ],
   servicesHeading: 'Reporting services for Durban organisations',
   servicesIntro:
-    'Arranged roughly in the order Durban clients need them, starting with the core report and ending with the material that travels alongside it.',
+    'Arranged from the core report to the material that travels alongside it.',
   services: [
     {
       title: 'Annual reports with full financials',
       priceId: 'annual-report-large',
       body:
-        'For companies and public bodies whose report carries complete financial statements alongside governance and operational sections. Priced by page band, with the statements set from your finance team’s working files.',
+        'A company or public body whose report carries complete financial statements alongside governance and operational sections. Pricing follows the page band, and the statements come from your finance team’s working files.',
       href: '/pricing/annual-report-design-and-print-pretoria',
       linkLabel: 'Annual report design and print',
     },
@@ -72,7 +72,7 @@ const page: AreaPage = {
       priceId: 'company-profile',
       body:
         'For a family group not yet ready for a full annual report, a well-structured profile covering operations, leadership and governance can bridge the gap with banks, empowerment partners and major customers.',
-      href: '/pricing/marketing-materials-pretoria',
+      href: '/company-profile-design-pretoria',
       linkLabel: 'Company profile design',
     },
     {
@@ -87,14 +87,14 @@ const page: AreaPage = {
       title: 'Digital editions',
       priceId: 'digital-editions',
       body:
-        'Web-ready, accessible and mobile-friendly versions of the report, delivered digitally for your website, shareholder portal or public download page.',
+        'A high-resolution master PDF, a compressed version sized for your website and a further compressed version sized for email, supplied for each language edition.',
       href: '/pricing/interactive-digital-publication-interactive-pdf-design-pretoria',
       linkLabel: 'Digital publication versions',
     },
   ],
   districtsHeading: 'Durban business districts and the reports they produce',
   districtsIntro:
-    'All served remotely. Each note describes the organisations clustered in that area and what their reports usually need.',
+    'Distance makes no difference to the work. The notes cover the organisations clustered in each area and what their reports usually need.',
   districts: [
     {
       name: 'Umhlanga Ridge and Ridgeside',
@@ -136,7 +136,7 @@ const page: AreaPage = {
     {
       name: 'Municipalities and provincial entities',
       body:
-        'Councillors, oversight committees and residents all read the same report with very different needs. Keep the required structure, but add a short plain-language overview at the front, use the same symbols for achieved, partly achieved and not achieved throughout the performance section, and consider an isiZulu version of the summary.',
+        'Councillors, oversight committees and residents read the same report for different reasons. The required structure stays, a short plain-language overview goes at the front, and the performance section uses the same symbols for achieved, partly achieved and not achieved throughout. An isiZulu version of the summary is worth considering.',
     },
     {
       name: 'Family-owned groups',
@@ -145,29 +145,29 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'The production timeline for a Durban report',
+  processHeading: 'Producing a Durban report, from the first call',
   process: [
     {
       title: 'Content plan by video call',
       body: 'We start with who reads the report and what it must contain, then build a page-by-page plan with owners and dates. For a first-time report this may take two calls rather than one.',
     },
     {
-      title: 'Design system and sample pages',
-      body: 'A cover, a section opener, a narrative spread, a data spread and a financial statement page, sent as a PDF and discussed on a call. Those five pages set the rules for everything that follows.',
+      title: 'Design system on five pages',
+      body: 'Five pages go out as a PDF and are discussed on a call: a cover, a section opener, a narrative spread, a data spread and a financial statement page. They set the rules for everything that follows.',
     },
     {
       title: 'Typesetting and correction rounds',
-      body: 'Narrative and financials are laid out from your approved Word and Excel files. Corrections come back as comments on numbered PDF proofs, and the final audited figures replace the drafts in a single tracked update.',
+      body: 'Narrative and financials are laid out from the final files your finance team and auditors approve. Corrections come back as comments on numbered PDF proofs, and the final audited figures replace the drafts in a single tracked update.',
     },
     {
-      title: 'Print in Pretoria, or press files for Durban',
-      body: 'We print and courier the copies to your office, or send press-ready files to your local printer, and deliver the online and accessible versions digitally at the same time.',
+      title: 'Print through a trade printer, or press files for Durban',
+      body: 'Trade printers do the printing, and it is quoted separately. Copies are couriered to your office, or press-ready files go to your local printer. Any accessible PDF and the online edition are prepared alongside the print files.',
     },
   ],
   faqs: [
     {
       q: 'Do you have someone based in Durban we can call on?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue, and nobody on our team is based in KwaZulu-Natal. You deal directly with the designers here by video call, phone and email. If a site visit is needed, for example to photograph an operation, it can be arranged by agreement and is quoted separately.',
+      a: 'No. Nobody on our team is based in KwaZulu-Natal, and WL CreationX works from one place, the Pretoria studio on Bancor Avenue. Video calls, phone and email cover the day-to-day. If a site visit is needed, for example to photograph an operation, it can be arranged by agreement, with the travel costed and agreed with you first.',
     },
     {
       q: 'This is our first proper annual report. Where do we begin?',
@@ -175,19 +175,19 @@ const page: AreaPage = {
     },
     {
       q: 'Can you set our financial statements from the files the auditors send?',
-      a: 'Yes. Send Word and Excel versions rather than a PDF wherever possible, because they can be imported and styled without retyping. If only a PDF exists we can still work from it, but it takes longer and every figure needs extra checking.',
+      a: 'Yes. Send the files themselves rather than a PDF wherever possible, because they can be imported and styled without retyping. A PDF alone is workable too, though each figure then needs an extra check.',
     },
     {
-      q: 'How much time should we allow?',
-      a: 'For a mid-length report with financial statements, plan in weeks rather than days, and count backwards from the date the audit opinion is expected. Most of the time goes on content and approvals rather than layout, so the schedule depends heavily on how quickly your reviewers respond.',
+      q: 'How should we plan the schedule?',
+      a: 'Count backwards from the date the audit opinion is expected, and allow for content and approvals, which take more time than layout, so the schedule depends heavily on how quickly your reviewers respond. Tell us your publication or AGM date at the start and we will say honestly whether it is realistic.',
     },
     {
       q: 'Can the report be printed and delivered to Durban?',
-      a: 'Yes. The print run is produced in Pretoria and couriered to your address, or we prepare press-ready files for a Durban printer if you prefer to keep printing local.',
+      a: 'Yes. We buy printing in from trade printers, so the print run can be produced in Gauteng and couriered to your address, or we prepare press-ready files for a Durban printer if you prefer to keep printing local. Printing is quoted separately.',
     },
     {
       q: 'Will the online version work for people using assistive technology?',
-      a: 'It can. We produce tagged PDFs with proper headings, a correct reading order and alternative text, which matters particularly for public bodies whose reports are downloaded by residents. Plan for it at the start of the project, not after print approval.',
+      a: 'It can. An accessible PDF is tagged, with proper headings, a correct reading order and alternative text, which matters particularly for public bodies whose reports are downloaded by residents. It can be added and is scoped in your quote. Plan for it at the start of the project, not after print approval.',
     },
   ],
   closingHeading: 'Tell us about your report',

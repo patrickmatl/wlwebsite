@@ -1,13 +1,16 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
- * Mobile app design and development, Pretoria. Prices from the catalogue: app
- * discovery and specification R25,000 (the paid first step on any native app,
- * always quoted BEFORE a build price); native MVP from R185,000 and native app
- * with backend from R320,000 are FROM prices and only after discovery; PWA
- * R23,890; mobile-first website R16,780; custom mobile solution R32,980; app
- * icon R2,080; enterprise apps are scoped on a call and never given a number.
- * Never quote an app from an email alone. In person at the studio, remote
+ * Mobile app design and development, Pretoria. Every price is read from the
+ * catalogue through the rand helpers (app-discovery, pwa, mobile-first-site,
+ * app-native-mvp, app-native-full, mobile-custom, app-icon), so none is typed
+ * here. App discovery is the paid first step on any native app and is always
+ * quoted BEFORE a build price; the two native prices are FROM prices and only
+ * after discovery; enterprise apps are scoped on a call and never given a
+ * number. Never quote an app from an email alone. Store submission is the only
+ * handover wording on this page: the catalogue's code-handover line is not
+ * shown (D2, OWNER-DECISIONS row 10). In person at the studio, remote
  * elsewhere. Do not copy this entry for another city.
  */
 const page: AreaPage = {
@@ -20,21 +23,21 @@ const page: AreaPage = {
   linkLabel: 'Mobile app development in Pretoria',
   metaTitle: 'Mobile App Development Pretoria | WL CreationX',
   metaDescription:
-    'Mobile app design and development in Pretoria: app discovery R25,000, progressive web apps from R23,890, and native iOS and Android apps built after a written specification.',
+    `Mobile app development in Pretoria: app discovery at ${rand('app-discovery')}, progressive web apps at ${rand('pwa')}, and native iOS and Android apps after a written specification.`,
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'Mobile App Development in Pretoria',
   lead:
-    'WL CreationX designs and builds mobile apps for businesses in Pretoria and across South Africa, from progressive web apps that install like an app to native iOS and Android apps. Every native app starts with a paid discovery stage, so that what gets built and what it costs are known before a line of code is written. The studio is in Waterkloof Glen, and you are welcome to talk it through in person.',
+    'WL CreationX designs and builds mobile apps for businesses in Pretoria and across South Africa, from progressive web apps that install like an app to native iOS and Android apps. Every native app starts with a paid discovery stage, so that what gets built and what it costs are known before a line of code is written. The studio is in Waterkloof Glen, and you can arrange to talk it through in person.',
   ctaLabel: 'Talk to us about your app',
   quickFacts: [
-    { label: 'Discovery stage', value: 'R25,000' },
-    { label: 'Progressive web app', value: 'R23,890' },
+    { label: 'Discovery stage', value: rand('app-discovery') },
+    { label: 'Progressive web app', value: rand('pwa') },
     { label: 'Native app', value: 'Scoped after discovery' },
   ],
   introHeading: 'The expensive mistake is building before you know what to build',
   intro: [
     'Most failed apps do not fail because the code was bad. They fail because the idea was never pinned down: what the app must do on day one, who uses it, what they do in the first minute, and which features can wait. A price quoted from a one-line email is a guess, and a guess on an app tends to turn into a bigger bill later.',
-    'That is why we start every native app with discovery. Over a series of structured sessions we pin down what the app must actually do, document the features and user flows, draw every screen as a wireframe, and write a specification that a developer can build and quote from. It is a paid, fixed-price step, and you keep the specification whether or not you build with us.',
+    'That is why we start every native app with discovery. Over a series of structured sessions we pin down what the app must actually do, document the features and user flows, draw every screen as a wireframe, and write a specification that a developer can build and quote from. It is a paid, fixed-price step.',
     'After discovery you have a real basis for a build price, and the choice of what to build is yours. For many businesses the right answer is not a native app at all. A progressive web app installs to the home screen, works offline for content already loaded and needs no app-store submission, and a mobile-first website is a simpler first step. We tell you plainly which fits, even if it is the cheaper one.',
   ],
   servicesHeading: 'What we build',
@@ -47,7 +50,7 @@ const page: AreaPage = {
       body:
         'The paid first step on any native app: structured sessions, a documented feature list and user flows, screen-by-screen wireframes and a written specification a developer can build and quote from.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'App discovery price',
     },
     {
       title: 'Progressive web app (PWA)',
@@ -55,15 +58,15 @@ const page: AreaPage = {
       body:
         'An app-like experience from the web: it installs to the home screen, works offline for content already loaded, supports push notifications and needs no app-store submission.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Progressive web app price',
     },
     {
       title: 'Native app: MVP build for iOS and Android',
       priceId: 'app-native-mvp',
       body:
-        'A cross-platform build that runs on both iOS and Android, with the core feature set agreed at discovery, the interface designed and built, submission to the Apple and Google stores and the source code handed over. A from price only, and only after discovery.',
+        'A cross-platform build that runs on both iOS and Android, with the core feature set agreed at discovery, the interface designed and built, and submission to the Apple and Google stores. A from price only, and only after discovery.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Native app MVP price',
     },
     {
       title: 'Native app with backend and user accounts',
@@ -71,7 +74,7 @@ const page: AreaPage = {
       body:
         'Everything in the MVP build, plus user registration, login and profiles, a server, database and admin dashboard, and third-party integrations such as payments, maps or messaging. A from price only, and only after discovery.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Native app with backend price',
     },
     {
       title: 'Custom mobile solution and mobile-first website',
@@ -79,7 +82,7 @@ const page: AreaPage = {
       body:
         'A custom mobile-web build around your workflow, with integration to your existing systems and an admin area. For a simpler start, our mobile-first website is designed for phone screens first.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Mobile solutions pricing',
+      linkLabel: 'Custom mobile solution and mobile-first website prices',
     },
     {
       title: 'App icon design',
@@ -90,9 +93,9 @@ const page: AreaPage = {
       linkLabel: 'Logo design',
     },
   ],
-  districtsHeading: 'Who we build apps for in Pretoria',
+  districtsHeading: 'App needs across Pretoria',
   districtsIntro:
-    'The kinds of app we are asked about, by part of the city.',
+    'App ideas start from different problems: bookings, field work, internal tools or a first product.',
   districts: [
     {
       name: 'Hatfield and the university area',
@@ -147,7 +150,7 @@ const page: AreaPage = {
     },
     {
       title: 'Discovery and specification',
-      body: 'Structured sessions, then documented features and user flows, wireframes and a written specification. A fixed price, and you keep the specification.',
+      body: 'Structured sessions, then documented features and user flows, wireframes and a written specification. A fixed price.',
     },
     {
       title: 'Build quote and design',
@@ -155,21 +158,21 @@ const page: AreaPage = {
     },
     {
       title: 'Build, test and launch',
-      body: 'We build, test with you, and submit the app to the Apple and Google stores. Source code is handed over where the package includes it.',
+      body: 'We build, test with you, and submit the app to the Apple and Google stores.',
     },
   ],
   faqs: [
     {
       q: 'How much does a mobile app cost?',
-      a: 'It depends on what the app does, which is why we start with discovery at R25,000, a fixed price that produces a written specification. A progressive web app is R23,890 and a mobile-first website is R16,780. A native iOS and Android MVP starts from R185,000 and a native app with a backend and user accounts from R320,000, both only after discovery. Enterprise apps are scoped on a call.',
+      a: `It depends on what the app does, which is why we start with discovery at ${rand('app-discovery')}, a fixed price that produces a written specification. A progressive web app is ${rand('pwa')} and a mobile-first website is ${rand('mobile-first-site')}. A native iOS and Android MVP starts ${randInline('app-native-mvp')} and a native app with a backend and user accounts ${randInline('app-native-full')}, both only after discovery. Enterprise apps are scoped on a call.`,
     },
     {
       q: 'Why can\'t you quote a native app from an email?',
       a: 'Because scope drives the price more than anything else, and the same sentence can describe a simple app or a complex one. Quoting before discovery would be a guess, and we would rather be accurate than quick.',
     },
     {
-      q: 'Do I keep the specification if I do not build with you?',
-      a: 'Yes. Discovery produces a written specification that a developer can build and quote from, and it is yours.',
+      q: 'What do I get from discovery?',
+      a: 'Structured sessions to pin down what the app must do, a documented feature list and user flows, screen-by-screen wireframes and a written specification that a developer can build and quote from.',
     },
     {
       q: 'Should I build an app or a website?',

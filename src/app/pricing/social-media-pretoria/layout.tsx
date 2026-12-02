@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
-  title: 'Social Media Management Pricing Pretoria',
-  description: 'Social media management pricing from WL CreationX in Pretoria. Content creation, scheduling and channel management packages with clear monthly rates.',
+  title: 'Social Media Design Pricing Pretoria',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/social-media-pretoria',
   },
   openGraph: {
-    title: 'Social Media Management Pricing Pretoria',
-    description: 'Social media management pricing from WL CreationX in Pretoria. Content creation, scheduling and channel management packages with clear monthly rates.',
+    title: 'Social Media Design Pricing Pretoria',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/social-media-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

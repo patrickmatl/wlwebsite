@@ -5,7 +5,9 @@
  * READ THIS BEFORE ADDING AN AREA.
  *
  * This domain has had a Google manual action, partly for templated city pages
- * that differed only by the city name (see src/data/service-areas.ts). These
+ * that differed only by the city name. (A later audit of the old /[city]/[service]
+ * pages found them 83 to 85 percent identical to each other, which is why that
+ * route and its data are deleted and its URLs now redirect.) These
  * pages exist only because each one is written for its own area: its own intro,
  * its own choice and order of services, its own districts, industries, process
  * notes and FAQs. AreaLandingPage renders almost nothing that is not in the
@@ -18,8 +20,8 @@
  *    East stay in-person) and every other area is `coverage: 'remote'`. For a
  *    remote area the page must say plainly that the work is done from Pretoria
  *    by video call, email and courier, may invite people to the Pretoria
- *    studio, and may say that on-site work (a shoot, a drone flight, an
- *    important meeting) is possible BY ARRANGEMENT because travel has a cost
+ *    studio, and may say that on-site work (a shoot or a drone flight, for
+ *    example) is possible BY ARRANGEMENT because travel has a cost
  *    that is quoted and agreed with the client first. It must never promise
  *    visits as a matter of course, or "no travel charge", outside Pretoria.
  *  - Never claim an office, phone number or staff member in the area. There is
@@ -123,6 +125,11 @@ export type AreaPage = {
   processHeading: string;
   process: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
+  /**
+   * Optional H2 above the FAQ. When absent the page prints "Frequently asked questions". Set it where
+   * the audience is not "businesses" (a CV, an invitation, a book), so the heading names the subject.
+   */
+  faqHeading?: string;
   closingHeading: string;
   closing: string;
   /** Extra hand-written sections rendered after the sector notes. Plain text; [label](/path) links are allowed. */
@@ -140,40 +147,40 @@ const centurion: AreaPage = {
   linkLabel: 'Graphic design in Centurion',
   metaTitle: 'Graphic Design Company Centurion | WL CreationX',
   metaDescription:
-    'Logos, corporate identity, websites, packaging and signage for Centurion businesses. Studio 20 minutes away in Pretoria, published prices, since 2013.',
-  eyebrow: 'Centurion · 20 minutes up the N1',
+    'Logos, corporate identity, websites, packaging and signage for Centurion businesses. Studio about 20 minutes away in Pretoria, published prices, since 2013.',
+  eyebrow: 'Centurion · about 20 minutes up the N1',
   h1: 'Graphic Design Company in Centurion',
   lead:
-    'WL CreationX designs logos, corporate identities, websites, packaging and signage for Centurion businesses. Our studio is in Waterkloof Glen, about twenty minutes away, so we meet you at your office in Highveld, Irene or Lyttelton, or you come to us.',
+    'WL CreationX designs logos, corporate identities, websites, packaging and signage for Centurion businesses. Our studio is in Waterkloof Glen, about twenty minutes away, so you can come to us, or we can talk by video call.',
   ctaLabel: 'Get a Centurion quote',
   quickFacts: [
     { label: 'From our studio', value: 'About 20 min via the N1' },
-    { label: 'Meetings', value: 'At your office or ours' },
-    { label: 'Logo + identity', value: 'Usually 2–3 weeks' },
+    { label: 'Meetings', value: 'At the studio or by video call' },
+    { label: 'Changes', value: 'Two rounds built into the quote' },
   ],
   introHeading: 'Design for a city that sits between two markets',
   intro: [
     'Centurion businesses sell to Pretoria and Johannesburg at the same time. A logistics company in Hennopspark quotes for clients in Midrand. A consulting firm in Highveld Techno Park pitches to a department in the Pretoria CBD in the morning and a bank in Sandton in the afternoon. The design has to hold up in both rooms, and it has to be ready when the tender closes, not a week after.',
-    'That is most of what we do for Centurion clients: a clear identity that works on a tender cover, a vehicle, a website and a site board, delivered on a date we agree in writing before we start. We have been doing it from our Pretoria studio since 2013, and we price it openly. The rates below are the same ones on our price list.',
-    'Because we are twenty minutes away, the first meeting is usually at your premises. Seeing your building, your vehicles and your existing material tells us more than a brief form does.',
+    'What that takes is a clear identity that works on a tender cover, a vehicle, a website and a site board, delivered on a date we agree in writing before we start. We have been designing from our Pretoria studio since 2013, and we price it openly. The rates below are the same ones on our price list.',
+    'Because we are twenty minutes away, the first meeting can be at the studio. Bring your existing material, photographs of your building and vehicles, and any old brochures. They tell us more than a brief form does.',
   ],
   servicesHeading: 'What Centurion businesses hire us for',
   servicesIntro:
-    'Ordered by how often we are asked. Each links to the full detail and price list for that service.',
+    'Each links to the full detail and price list for that service.',
   services: [
     {
       title: 'Corporate identity packs',
       priceId: 'ci-1',
       body:
-        'A logo plus the stationery a company actually uses: business cards, letterhead and email signature, designed as one system. This is the usual starting point for a new Centurion firm or one that has outgrown a logo made in a hurry.',
-      href: '/visual-communication-services-pretoria',
+        'A logo plus the stationery a company actually uses: business cards, letterhead and email signature, designed as one system. A good starting point for a new Centurion firm or one that has outgrown a logo made in a hurry.',
+      href: '/pricing/graphic-design-pretoria#corporate-identity-packs',
       linkLabel: 'See corporate identity packs and prices',
     },
     {
       title: 'Logo design',
       priceId: 'logo-2',
       body:
-        'Two, four or six original concepts, two revision rounds, and print-ready vector files you own outright. We never start from a template.',
+        'Two, four or six original concepts, one final logo and print-ready files, with two revision rounds. We never start from a template.',
       href: '/logo-design-pretoria',
       linkLabel: 'Logo design detail and pricing',
     },
@@ -182,8 +189,8 @@ const centurion: AreaPage = {
       priceId: 'company-profile',
       body:
         'A company profile is often the first thing a procurement panel reads. We lay out profiles, capability statements and tender covers so the important parts are easy to find and the document looks like it came from a serious supplier.',
-      href: '/pricing/marketing-materials-pretoria',
-      linkLabel: 'Company profile and marketing material pricing',
+      href: '/company-profile-design-pretoria',
+      linkLabel: 'Company profile design',
     },
     {
       title: 'Vehicle branding and signage',
@@ -197,7 +204,7 @@ const centurion: AreaPage = {
       title: 'Business websites',
       priceId: 'website',
       body:
-        'Fast, mobile-first websites with the basic SEO set up before launch, so a search for your service in Centurion has something to find. Fixed price by page count, and you own the site.',
+        'Fast, mobile-first websites with the basic SEO set up before launch, so a search for your service in Centurion has something to find. Fixed price by page count.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website packages and prices',
     },
@@ -210,9 +217,9 @@ const centurion: AreaPage = {
       linkLabel: 'Packaging design pricing',
     },
   ],
-  districtsHeading: 'Where we work in Centurion',
+  districtsHeading: 'Centurion business areas',
   districtsIntro:
-    'Centurion covers very different kinds of business within a few kilometres. These are the parts we visit most.',
+    'Centurion covers very different kinds of business within a few kilometres. These are the main business areas.',
   districts: [
     {
       name: 'Highveld & Highveld Techno Park',
@@ -224,7 +231,7 @@ const centurion: AreaPage = {
     },
     {
       name: 'Irene',
-      note: 'Corporate parks off the R21 and independent businesses around Irene Village. Brand refreshes and print for events are common requests.',
+      note: 'Corporate parks off the R21 and independent businesses around Irene Village. Brand refreshes and print for events suit these parks.',
     },
     {
       name: 'Lyttelton & Hennopspark',
@@ -239,7 +246,7 @@ const centurion: AreaPage = {
       note: 'Home-based and owner-run businesses. Usually a logo, business cards and a simple website to start with.',
     },
   ],
-  industriesHeading: 'Advice for the businesses we see most in Centurion',
+  industriesHeading: 'Advice for businesses in Centurion',
   industries: [
     {
       name: 'Logistics and transport',
@@ -266,34 +273,34 @@ const centurion: AreaPage = {
   processHeading: 'How a Centurion project runs',
   process: [
     {
-      title: 'Meeting at your premises',
-      body: 'We come to you, usually within the same week you call. It takes about an hour and you leave with a written scope and a fixed quote.',
+      title: 'Meeting at the studio or on a call',
+      body: 'Come to the studio in Waterkloof Glen or talk to us by video call. A written quote with a fixed price and a defined scope follows, before any work begins.',
     },
     {
       title: 'Concepts in your inbox',
-      body: 'First concepts by email, with a short note on the thinking behind each. Feedback by email, a call or another visit, whichever suits you.',
+      body: 'First concepts by email, with a short note on the thinking behind each. Feedback by email or on a call, whichever suits you.',
     },
     {
       title: 'Two revision rounds',
-      body: 'Included in the price. Most identities are signed off within two to three weeks of the first meeting.',
+      body: 'Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Files and print',
-      body: 'You receive every file in open formats. If you want us to manage printing or vehicle wraps, we brief the supplier and check the proofs.',
+      body: 'Print-ready setup is checked before anything goes to press. If you want us to arrange printing or vehicle wraps, we brief the supplier and check the proofs.',
     },
   ],
   faqs: [
     {
       q: 'Do you have an office in Centurion?',
-      a: 'No. We have one studio, in Waterkloof Glen, Pretoria, about twenty minutes from central Centurion via the N1. We come to Centurion for meetings and shoots, and you are welcome at the studio.',
+      a: 'No. We have one studio, in Waterkloof Glen, Pretoria, about twenty minutes from central Centurion via the N1. Shoots on location in Centurion are part of the Pretoria area, and you can book a time at the studio.',
     },
     {
       q: 'Do you charge for travelling to Centurion?',
-      a: 'No. Meetings and shoots in Centurion, as part of the Pretoria area, carry no travel charge.',
+      a: 'No. Shoots and site visits in Centurion, as part of the Pretoria area, carry no travel charge.',
     },
     {
       q: 'How quickly can you turn around a logo for a tender deadline?',
-      a: 'A logo and basic identity usually takes two to three weeks. If a tender closes sooner, tell us the date at the first meeting and we will say honestly whether it can be done well in that time.',
+      a: 'Tell us the closing date when you first get in touch, and we will say honestly whether it can be done well in that time.',
     },
     {
       q: 'Can you design for our vehicle fleet?',
@@ -306,7 +313,7 @@ const centurion: AreaPage = {
   ],
   closingHeading: 'Talk to us about your Centurion project',
   closing:
-    'Tell us what you need and when you need it. We will arrange a visit to your premises, or a call if that is easier, and send a fixed quote.',
+    'Tell us what you need and when you need it. We will arrange a time at the studio, or a call if that is easier, and send a fixed quote.',
 };
 
 const pretoriaEast: AreaPage = {
@@ -322,28 +329,28 @@ const pretoriaEast: AreaPage = {
   eyebrow: 'Pretoria East · our own neighbourhood',
   h1: 'Graphic Design in Pretoria East & Menlyn',
   lead:
-    'Our studio is in Waterkloof Glen, a few minutes from Menlyn Maine. If your business is in Lynnwood, Brooklyn, Garsfontein, Faerie Glen or Moreleta Park, you can sit down with the designer doing your work, look at real samples and leave with a quote.',
+    'Our studio is in Waterkloof Glen, about ten minutes from Menlyn. If your business is in Lynnwood, Brooklyn, Garsfontein, Faerie Glen or Moreleta Park, you can sit down with the designer doing your work, look at real samples and leave with a quote.',
   ctaLabel: 'Book a studio visit',
   quickFacts: [
-    { label: 'From Menlyn', value: 'Under 10 minutes' },
+    { label: 'From Menlyn', value: 'About 10 minutes' },
     { label: 'Studio hours', value: 'Mon–Fri 8–5, Sat 8–3' },
     { label: 'Designing here since', value: '2013' },
   ],
   introHeading: 'A studio down the road, not a call centre',
   intro: [
-    'Pretoria East is where we work every day. The studio is in the Park Lane West Building on Bancor Avenue, so most clients in this part of the city are a short drive away. That changes how a project goes. You can drop off old brochures, bring the product we are photographing, or approve a menu proof in person on your way past.',
+    'Pretoria East is where we work every day. The studio is in the Park Lane West Building on Bancor Avenue, so this part of the city is a short drive away. That changes how a project goes. By arrangement you can drop off old brochures, bring the product we are photographing, or approve a menu proof in person.',
     'The businesses here are mostly ones where the owner is the brand: a medical or dental practice in Lynnwood, an accounting firm in Brooklyn, a restaurant near Menlyn, a boutique in a Garsfontein centre. People choose them partly on trust, so the design has to look professional without looking like a chain.',
-    'We do that work at published prices, with two revision rounds included and the final files handed over to you. Nothing is outsourced, and the person you meet is the person designing.',
+    'We do that work at published prices, and two rounds of changes are built into the quoted price.',
   ],
   servicesHeading: 'What Pretoria East businesses ask us for',
   servicesIntro:
-    'Practices, shops and restaurants need different things. These are the services we are asked for most in this part of the city.',
+    'Practices, shops and restaurants need different things.',
   services: [
     {
       title: 'Brand identity for practices and firms',
       priceId: 'ci-2',
       body:
-        'Logo, stationery, appointment cards and email signatures for medical, dental, legal and financial practices. Calm and trustworthy is usually the brief, and it is harder to get right than loud.',
+        'Logo, business card, letterhead and email signature for medical, dental, legal and financial practices. Calm and trustworthy is usually the brief, and it is harder to get right than loud.',
       href: '/branding-solutions-pretoria',
       linkLabel: 'Branding solutions',
     },
@@ -372,10 +379,10 @@ const pretoriaEast: AreaPage = {
       linkLabel: 'Photography services',
     },
     {
-      title: 'Social media management',
+      title: 'Social media design',
       priceId: 'social-essential',
       body:
-        'Monthly content for restaurants, salons and shops that want a steady presence without doing it themselves. Designed in the same style as the rest of your brand.',
+        'Monthly social media artwork for restaurants, salons and shops, designed in the same style as the rest of your brand.',
       href: '/pricing/social-media-pretoria',
       linkLabel: 'Social media packages',
     },
@@ -390,7 +397,7 @@ const pretoriaEast: AreaPage = {
   ],
   districtsHeading: 'The Pretoria East suburbs we serve',
   districtsIntro:
-    'All of these are within a short drive of the studio, so we can meet at your premises or ours.',
+    'All of these are within a short drive of the studio, so it is easy to come in and talk through a brief.',
   districts: [
     {
       name: 'Menlyn & Menlyn Maine',
@@ -417,7 +424,7 @@ const pretoriaEast: AreaPage = {
       note: 'Owner-run businesses, estates and service providers further east along Atterbury Road and Solomon Mahlangu Drive.',
     },
   ],
-  industriesHeading: 'What we have learned designing for Pretoria East',
+  industriesHeading: 'What matters to Pretoria East businesses',
   industries: [
     {
       name: 'Medical and dental practices',
@@ -437,7 +444,7 @@ const pretoriaEast: AreaPage = {
     {
       name: 'Boutiques and salons',
       body:
-        'Your Instagram grid and your shopfront should look like the same business. We design a small set of templates so the posts you make yourself stay on-brand.',
+        'Your Instagram grid and your shopfront should look like the same business. We design monthly social media artwork in the same style as the rest of your brand.',
     },
   ],
   localWork: [],
@@ -445,25 +452,25 @@ const pretoriaEast: AreaPage = {
   process: [
     {
       title: 'Come to the studio',
-      body: 'Book a time, bring what you have, and see samples of printed work on different papers and finishes. We are open on Saturday mornings too.',
+      body: 'Book a time, bring what you have. We are open on Saturday mornings too.',
     },
     {
-      title: 'Fixed quote the same week',
+      title: 'Fixed quote before work starts',
       body: 'A written scope and price, so you know exactly what you are getting before anything starts.',
     },
     {
       title: 'Proofs you can hold',
-      body: 'For menus, cards and signage we can print proofs at the studio so you see the real size and colour before the full run.',
+      body: 'For menus, cards and signage we send the files to a trade printer and check their proof with you before the full run.',
     },
     {
       title: 'Hand-over and updates',
-      body: 'You get every file. When prices change or a new practitioner joins, updates are quick because we already have the artwork.',
+      body: 'When prices change or a new practitioner joins, updates are quick because we already have the artwork.',
     },
   ],
   faqs: [
     {
       q: 'Where exactly is your studio?',
-      a: 'Park Lane West Building, 194 Bancor Ave, Waterkloof Glen, Pretoria, 0181. It is a few minutes from Menlyn Maine, with parking on site.',
+      a: 'Park Lane West Building, 194 Bancor Ave, Waterkloof Glen, Pretoria, 0181. It is about ten minutes from Menlyn.',
     },
     {
       q: 'Can I just walk in?',
@@ -471,11 +478,11 @@ const pretoriaEast: AreaPage = {
     },
     {
       q: 'Do you design for medical practices?',
-      a: 'Yes. Practice identities, appointment cards, signage and websites are a large part of our work in Pretoria East. Check any professional-body rules on advertising with us at the start and we will design within them.',
+      a: 'Yes. We design practice identities, signage and websites. Tell us which professional-body advertising rules apply to you and send the guidance; the content stays your responsibility.',
     },
     {
       q: 'Can you update our menu when prices change?',
-      a: 'Yes. We design menus so that prices and items can be changed without redesigning the layout, and we keep the files, so updates are quick and charged at a small fixed fee.',
+      a: 'Yes. We design menus so that prices and items can be changed without redesigning the layout, so updates are quick. We quote an update before we start it.',
     },
     {
       q: 'Do you manage printing as well?',
@@ -484,7 +491,7 @@ const pretoriaEast: AreaPage = {
   ],
   closingHeading: 'Visit the studio',
   closing:
-    'We are in your part of town. Book a time to come in, or ask us to come to you, and we will talk through what your business needs.',
+    'We are in your part of town. Book a time to come in, or ask for a call, and we will talk through what your business needs.',
 };
 
 const midrand: AreaPage = {
@@ -505,17 +512,17 @@ const midrand: AreaPage = {
   quickFacts: [
     { label: 'From our studio', value: 'About 35 min via the N1' },
     { label: 'Event work', value: 'Planned back from build-up day' },
-    { label: 'Website build', value: 'Usually 6–8 weeks' },
+    { label: 'Prices', value: 'Published, in rand' },
   ],
   introHeading: 'Design that has to be ready on the day',
   intro: [
-    'A lot of Midrand design work has a fixed date attached. The exhibition opens at Gallagher on Tuesday, the conference at Kyalami starts at eight, the new head office in Waterfall has staff arriving on the first of the month. Missing that date is not an option, so we plan every Midrand event job backwards from build-up day and tell you at the start what we need from you and when.',
+    'Design work for Midrand events and openings has a fixed date attached. The exhibition opens at Gallagher on Tuesday, the conference at Kyalami starts at eight, the new head office in Waterfall has staff arriving on the first of the month. Missing that date is not an option for the client, so we plan an event job backwards from build-up day and tell you at the start what we need from you and when.',
     'The other half of the work is corporate. Midrand is full of national and regional head offices, and their marketing, HR and investor teams need presentations, internal campaigns and video that look the same whether they are shown in a boardroom in Waterfall or a branch in Polokwane.',
-    'We have been doing this from Pretoria since 2013. Our prices are published, our team is in-house, and we work with Midrand clients remotely, with the studio about 35 minutes away if you would like to meet.',
+    'We have been doing this from Pretoria since 2013. Our prices are published, Midrand companies can work with us remotely, and the studio is about 35 minutes away if you would like to meet.',
   ],
   servicesHeading: 'Services Midrand companies use most',
   servicesIntro:
-    'Weighted toward events and corporate communication, because that is what Midrand asks for.',
+    'Weighted toward events and corporate communication.',
   services: [
     {
       title: 'Exhibition and event branding',
@@ -529,7 +536,7 @@ const midrand: AreaPage = {
       title: 'Presentation design',
       priceId: 'powerpoint',
       body:
-        'PowerPoint templates and pitch decks that your team can edit without breaking. Useful for sales teams presenting all over the country from a Midrand base.',
+        'Presentation design for sales teams presenting all over the country from a Midrand base.',
       href: '/pricing/presentation-design-services-pretoria',
       linkLabel: 'Presentation design services',
     },
@@ -553,7 +560,7 @@ const midrand: AreaPage = {
       title: 'Pull-up banners and conference print',
       priceId: 'pullup-banner',
       body:
-        'The small things that are always needed the week before an event: pull-ups, name badges, programmes and table cards.',
+        'Pull-up banners are the thing most often needed the week before an event.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Print design pricing',
     },
@@ -561,14 +568,14 @@ const midrand: AreaPage = {
       title: 'Event coverage and highlight videos',
       priceId: 'video-event',
       body:
-        'Event coverage, conference highlights and brand films, shot and edited in-house. We often film the same event we designed the branding for, so everything matches. Travel to Midrand has a cost, which we quote and agree with you before booking.',
+        'Event coverage, conference highlights and brand films. When one studio designs and films an event, the footage matches the banners, stands and screens. Travel to Midrand has a cost, which we quote and agree with you before booking.',
       href: '/videography-services-pretoria',
       linkLabel: 'Videography services',
     },
   ],
-  districtsHeading: 'Parts of Midrand we work in',
+  districtsHeading: 'Parts of Midrand and what each one needs',
   districtsIntro:
-    'Midrand is spread out, so it helps to know where you are. These are the areas we work with most.',
+    'Midrand is spread out, so it helps to know where you are. These are its main business areas.',
   districts: [
     {
       name: 'Waterfall City',
@@ -600,7 +607,7 @@ const midrand: AreaPage = {
     {
       name: 'Exhibitors',
       body:
-        'Your stand gets about three seconds of attention from someone walking past. One large, simple message beats a wall of bullet points. Put your name and what you do at eye level and above the heads of the crowd.',
+        'A passing visitor gives a stand very little time. One large, simple message beats a wall of bullet points. Put your name and what you do at eye level and above the heads of the crowd.',
     },
     {
       name: 'Head offices',
@@ -635,17 +642,17 @@ const midrand: AreaPage = {
     },
     {
       title: 'On the day',
-      body: 'Finished files go to your stand builder, printer or venue in the formats they need, and we stay reachable on the day by phone and WhatsApp.',
+      body: 'Finished files go to your stand builder, printer or venue in the formats they need, and we are reachable by phone and WhatsApp during studio hours.',
     },
   ],
   faqs: [
     {
       q: 'Are you based in Midrand?',
-      a: 'No. Our only studio is in Waterkloof Glen, Pretoria, about 35 minutes from Midrand on the N1. We work with Midrand clients remotely, and you are welcome to visit the studio.',
+      a: 'No. Our only studio is in Waterkloof Glen, Pretoria, about 35 minutes from Midrand on the N1. Midrand projects run remotely, and you can book a time to visit the studio.',
     },
     {
       q: 'How far ahead should we brief you for an exhibition at Gallagher?',
-      a: 'Four to six weeks before build-up is comfortable. Less is possible, but tell us the build-up date at the start so we can say honestly what can be done properly in the time.',
+      a: 'Tell us the build-up date at the start, so we can say honestly what can be done properly in the time.',
     },
     {
       q: 'Can you work with our stand builder?',
@@ -653,11 +660,11 @@ const midrand: AreaPage = {
     },
     {
       q: 'Can you film the event as well as brand it?',
-      a: 'Yes, by arrangement. We offer event coverage and highlight videos, shot and edited in-house so the footage matches the branding. Travel to Midrand has a cost, which we quote and agree with you first.',
+      a: 'Yes, by arrangement. We offer event coverage and highlight videos. Travel to Midrand has a cost, which we quote and agree with you first.',
     },
     {
-      q: 'Do you design presentations our team can edit?',
-      a: 'Yes. We build proper PowerPoint templates with locked layouts and editable text, so staff can make new slides without breaking the design.',
+      q: 'Do you design presentations as well as event branding?',
+      a: 'Yes. The packages and prices are on our [presentation design prices](/pricing/presentation-design-services-pretoria) page.',
     },
   ],
   closingHeading: 'Got a date in the diary?',
@@ -674,7 +681,7 @@ const johannesburg: AreaPage = {
   linkLabel: 'Graphic design in Johannesburg & Sandton',
   metaTitle: 'Graphic Design Johannesburg & Sandton | WL CreationX',
   metaDescription:
-    'Annual reports, ESG reports, investor decks and brand identity for Johannesburg and Sandton companies. In-house team, published prices.',
+    'Annual reports, ESG reports, investor decks and brand identity for Johannesburg and Sandton companies, designed remotely from a Pretoria studio.',
   eyebrow: 'Johannesburg & Sandton · designed in Pretoria',
   h1: 'Graphic Design for Johannesburg & Sandton Businesses',
   lead:
@@ -688,12 +695,12 @@ const johannesburg: AreaPage = {
   introHeading: 'Corporate reporting and brand work, without agency overheads',
   intro: [
     'Sandton is home to the JSE and a large share of the country’s listed and large private companies. The design they need most is not the flashy kind. It is reporting: integrated annual reports, sustainability and ESG reports, results presentations and investor packs that are accurate, easy to read and on time for the board.',
-    'That work is a large part of what we do. We lay out long reports with consistent typography and clear infographics, handle the rounds of changes that come from finance, legal and the auditors, and keep track of versions so nothing old slips into the final file. Our published rates for report design start below what many Johannesburg agencies charge for a concept.',
-    'We are based in Pretoria and do not pretend otherwise. For Johannesburg clients that means kick-offs and reviews over video call, a visit to our studio whenever you want one, and a direct line to the designer instead of an account manager.',
+    'We lay out long reports with consistent typography and clear infographics, handle the rounds of changes that come from finance, legal and the auditors, and keep track of versions so nothing old slips into the final file.',
+    'We are based in Pretoria and do not pretend otherwise. For a Johannesburg project that means kick-offs and reviews over video call, a visit to our studio by arrangement, and a direct line to the designer instead of an account manager.',
   ],
   servicesHeading: 'Services for Johannesburg companies',
   servicesIntro:
-    'Led by corporate reporting, because that is where Johannesburg clients most often need a reliable outside team.',
+    'Led by corporate reporting, since listed and large private companies publish reports every year.',
   services: [
     {
       title: 'Annual and integrated reports',
@@ -715,7 +722,7 @@ const johannesburg: AreaPage = {
       title: 'Investor relations material',
       priceId: 'investor-relations',
       body:
-        'Results presentations, investor decks and fact sheets with charts that match your report and a template your IR team can update each period.',
+        'Results presentations, investor decks and fact sheets with charts that match your report.',
       href: '/pricing/investor-relations-material-design-services-pretoria',
       linkLabel: 'Investor relations design',
     },
@@ -723,15 +730,15 @@ const johannesburg: AreaPage = {
       title: 'Corporate video',
       priceId: 'video-corporate',
       body:
-        'Full-day shoots with two cameras, scripting, motion graphics and social cut-downs. CEO messages, company profiles and results videos filmed at your offices. Travel to Johannesburg has a cost, which we quote and agree with you before booking.',
+        'Full-day shoots with two cameras, scripting and social cut-downs. CEO messages, company profiles and results videos filmed at your offices. Travel to Johannesburg has a cost, which we quote and agree with you before booking.',
       href: '/pricing/corporate-video-pretoria',
       linkLabel: 'Corporate video pricing',
     },
     {
-      title: 'Brand identity and guidelines',
+      title: 'Corporate identity pack',
       priceId: 'ci-3',
       body:
-        'New identities and refreshes with a guidelines document your marketing team and outside suppliers can follow.',
+        'New identities and refreshes: six logo concepts, business card, letterhead and email signature. A guidelines document is a separate item.',
       href: '/branding-solutions-pretoria',
       linkLabel: 'Branding solutions',
     },
@@ -739,14 +746,14 @@ const johannesburg: AreaPage = {
       title: 'Presentation templates',
       priceId: 'powerpoint',
       body:
-        'Board packs and sales decks in properly built PowerPoint templates, so staff produce on-brand slides without a designer every time.',
+        'Board packs and sales decks designed in your brand so every slide looks like one company.',
       href: '/pricing/presentation-design-services-pretoria',
       linkLabel: 'Presentation design services',
     },
   ],
-  districtsHeading: 'Johannesburg areas we work with',
+  districtsHeading: 'Johannesburg areas and what each one needs',
   districtsIntro:
-    'We work with companies across the northern business districts and the rest of the city, remotely.',
+    'Everything is done remotely from Pretoria, whichever part of the northern business districts or the rest of the city you are in.',
   districts: [
     {
       name: 'Sandton CBD',
@@ -819,11 +826,11 @@ const johannesburg: AreaPage = {
   faqs: [
     {
       q: 'You are in Pretoria. Can you really service a Sandton client?',
-      a: 'Yes. Sandton is about 45 to 60 minutes from our studio on the N1. We work with Sandton clients remotely by video call, which most corporate teams prefer, and you are welcome to visit the studio whenever you want to meet.',
+      a: 'Yes. Sandton is about 45 to 60 minutes from our studio on the N1. Sandton projects run remotely by video call, and you can book a time to visit the studio.',
     },
     {
       q: 'How long does an annual report take to design?',
-      a: 'It depends on the page count and how final the copy is. Start talking to us when the structure is agreed, usually eight to ten weeks before publication, and we will build the schedule around your board and audit dates.',
+      a: 'It depends on the page count and how final the copy is. Start talking to us when the structure is agreed, and we will build the schedule around your board and audit dates.',
     },
     {
       q: 'What do you charge for annual report design?',
@@ -839,7 +846,7 @@ const johannesburg: AreaPage = {
     },
     {
       q: 'Is there a Johannesburg office?',
-      a: 'No. We have one studio, in Waterkloof Glen, Pretoria. Everything is designed and produced there by our own team.',
+      a: 'No. We have one studio, in Waterkloof Glen, Pretoria.',
     },
   ],
   closingHeading: 'Planning a report or a launch?',

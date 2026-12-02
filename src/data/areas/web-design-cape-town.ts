@@ -1,4 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand } from '@/data/faqs/catalogue';
 
 /**
  * Cape Town web design: served remotely from the Pretoria studio, with
@@ -13,34 +14,33 @@ const page: AreaPage = {
   province: 'Western Cape',
   placeName: 'Cape Town',
   linkLabel: 'Web design for Cape Town businesses',
-  metaTitle: 'Web Design for Cape Town Businesses | WL CreationX',
+  metaTitle: 'Web Design Cape Town, Quoted by the Page | WL CreationX',
   metaDescription:
-    'Business websites, online shops and catalogue sites for Cape Town companies, built remotely by our Pretoria studio at published page-count prices.',
+    'Websites and online shops for Cape Town hospitality, wine and food producers and start-ups, quoted by the page and built remotely by a Pretoria studio.',
   eyebrow: 'Cape Town · built in Pretoria, run remotely',
   h1: 'Web Design for Cape Town Businesses',
   lead:
-    'WL CreationX is a Pretoria web design studio that builds websites and online shops for Cape Town companies at a distance. The scope and the price are agreed in writing before work starts, reviews happen on video call and WhatsApp, and you can meet us in person at our Pretoria studio whenever you are in Gauteng.',
+    'WL CreationX is a Pretoria studio that builds websites and online shops for Cape Town companies at a distance. You get a written scope and a price before work starts, you review the site on a link and a call, and you can meet us at the studio by arrangement when you are in Gauteng.',
   ctaLabel: 'Get a Cape Town website quote',
   quickFacts: [
-    { label: 'Where we are', value: 'One studio, in Pretoria' },
-    { label: 'Reviews', value: 'Video call, WhatsApp, email' },
-    { label: 'Typical build', value: 'One to four weeks once content is ready' },
+    { label: 'Studio', value: 'Waterkloof Glen, Pretoria' },
+    { label: 'Quotes', value: 'By page count and features' },
+    { label: 'Reviews', value: 'Staging link, video call, WhatsApp' },
   ],
   introHeading: 'A Cape Town website, built by a studio that quotes by the page',
   intro: [
-    'Cape Town has a deep pool of web designers, and we would not tell you otherwise. The Cape Town businesses that brief us tend to have one of three reasons. They want a fixed price for a stated number of pages instead of an open-ended hourly estimate. They sell into Gauteng and want the site written and designed with that buyer in mind. Or they already work with us on print and branding and want the website to match.',
-    'Everything is done remotely, by the same team that builds sites for our Pretoria clients. You will not have a developer sitting in your office, so we replace that with a clear written scope, a staging link you can click through on your own phone and laptop, and review calls booked at times that suit your trading day. Where Cape Town clients are travelling to Gauteng anyway, the studio in Waterkloof Glen is open on weekdays from eight to five and on Saturdays.',
-    'The one thing distance does not change is ownership. The domain should be registered in your name, you receive the administrator logins at handover, and the finished site belongs to your business once it is paid for.',
+    'Cape Town has a deep pool of web designers, and we would not tell you otherwise. A Pretoria studio can still suit a Cape Town business, for one of two reasons. You may want a fixed price for a stated number of pages instead of an open-ended hourly estimate. Or you may sell into Gauteng and want the site written and designed with that buyer in mind.',
+    'Everything is done remotely, by the same team that builds sites for our Pretoria clients. You will not have a developer sitting in your office, so we replace that with a clear written scope, a staging link you can click through on your own phone and laptop, and review calls booked at times that suit your trading day. If you are travelling to Gauteng anyway, you can book a time at the studio in Waterkloof Glen. Its hours are weekdays from eight to five and Saturdays from eight to three.',
   ],
-  servicesHeading: 'Websites Cape Town businesses ask us to build',
+  servicesHeading: 'Website packages for Cape Town businesses',
   servicesIntro:
-    'Ordered by how often we are asked. The price on each card is the published rate for that package, and the page it links to has the full list of what is included.',
+    'Each card shows the published rate, and the page it links to lists what the package includes.',
   services: [
     {
       title: 'A six-page business website',
       priceId: 'website-6',
       body:
-        'Home, about, two service pages, a portfolio or case-study page and a contact page. This is the right size for a Cape Town practice or small firm that needs to be found, explain what it does and take enquiries. Each page is designed for its job, with search set-up and analytics in place before launch.',
+        'A Cape Town practice or small firm that needs to be found, explain what it does and take enquiries fits in six pages: home, about, two service pages, a portfolio or case-study page and contact. Each page is designed for its job, with search set-up and analytics in place before launch.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website design packages and prices',
     },
@@ -48,7 +48,7 @@ const page: AreaPage = {
       title: 'An online shop',
       priceId: 'ecommerce',
       body:
-        'For makers and producers who want to sell direct to customers across the country. The Basic package covers the store, the product catalogue and the payment gateway, so a customer in Johannesburg can order as easily as one in Constantia. Larger shops move up to the Advanced and Premium packages.',
+        'For makers and producers who want to sell direct to customers across the country. The Basic package covers the store, the product catalogue and the payment gateway, so a customer in Johannesburg can order as easily as one in Constantia. Shops with bigger ranges can step up to the Advanced or Premium package.',
       href: '/pricing/ecommerce-pretoria',
       linkLabel: 'E-commerce website pricing',
     },
@@ -64,15 +64,15 @@ const page: AreaPage = {
       title: 'POPIA set-up',
       priceId: 'popia',
       body:
-        'Any site with a contact form, a newsletter sign-up or tracking cookies collects personal information. We add a privacy policy, a cookie consent banner and data handling notices. This is practical set-up, not legal advice.',
+        'A contact form, a newsletter sign-up or tracking cookies all collect personal information. The package covers a privacy policy, cookie consent and data handling notices. It is practical set-up, not legal advice.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'POPIA compliance set-up',
+      linkLabel: 'POPIA set-up',
     },
     {
       title: 'Local search set-up',
       priceId: 'seo-local-setup',
       body:
-        'A Cape Town business needs to appear for searches that include the suburb or the city. Local SEO set-up covers the business details and the on-page signals that tell search engines where you work.',
+        'Guest houses and restaurants are found through searches that name a suburb, such as Woodstock or Claremont. This set-up is priced separately from the website.',
       href: '/pricing/seo-pretoria',
       linkLabel: 'SEO services and pricing',
     },
@@ -85,9 +85,9 @@ const page: AreaPage = {
       linkLabel: 'Website maintenance plans',
     },
   ],
-  districtsHeading: 'Cape Town business areas we build for',
+  districtsHeading: 'Cape Town business areas and the sites they need',
   districtsIntro:
-    'We work with companies across the metro, and the kind of site tends to follow the area. Because we are remote, the suburb never affects the price.',
+    'Each area’s businesses want something different from a site. The suburb has no effect on the price, because the work is remote.',
   districts: [
     {
       name: 'City Bowl & the Foreshore',
@@ -110,7 +110,7 @@ const page: AreaPage = {
       note: 'Manufacturers and distributors. Catalogue sites with product search for trade buyers.',
     },
   ],
-  industriesHeading: 'Practical website notes for Cape Town sectors',
+  industriesHeading: 'What Cape Town’s sectors need from a website',
   industries: [
     {
       name: 'Hospitality and tourism',
@@ -130,58 +130,58 @@ const page: AreaPage = {
     {
       name: 'Professional and financial services',
       body:
-        'Clients compare you with other firms before they call. Give each service its own page, name the people they will deal with, and keep the contact route obvious. Separate pages for separate services also give search engines more specific pages to rank.',
+        'Clients compare you with other firms before they call. Give each service its own page, name the people they will deal with, and keep the contact route obvious. Separate pages for separate services also give search engines something specific to match.',
     },
   ],
   localWork: [],
-  processHeading: 'How a remote Cape Town website project runs',
+  processHeading: 'How a Cape Town project runs from a distance',
   process: [
     {
-      title: 'A video call and a written scope',
-      body: 'We go through what you sell, who buys it and what content you already have. A written scope follows by email, listing the pages, the features and the price, so there are no surprises.',
+      title: 'A video call, then the scope in writing',
+      body: 'A video call covers what you sell, who buys it and what content you already have. The scope arrives by email, listing the pages, the features and the price, so nothing is left to guess.',
     },
     {
-      title: 'Design shared on a staging link',
-      body: 'You see the design running on a private link, on your own phone and laptop, and mark up changes in a PDF or leave comments by WhatsApp. Revision rounds are included.',
+      title: 'Review on a staging link',
+      body: 'You see the design running on a private link, on your own phone and laptop, and mark up changes in a PDF or leave comments by WhatsApp. Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Content, build and testing',
-      body: 'Content is the usual cause of delay, so we agree early who is writing what and by when. We test the finished site on mobile and desktop before it goes live.',
+      body: 'For a wine producer the content is product shots; for a venue it is menus and rates. Deadlines for each piece are agreed up front, and the finished site is checked on mobile and desktop before it goes live.',
     },
     {
-      title: 'Launch, training and handover',
-      body: 'We put the site live, train you to edit it, and hand over the administrator logins. Domain and hosting accounts stay in your name.',
+      title: 'Launch and changes',
+      body: 'The site goes live, and a new menu or vintage is a change you can make yourself because content management is part of the three-, six- and nine-page packages.',
     },
   ],
   faqs: [
     {
       q: 'Is there a WL CreationX office in Cape Town?',
-      a: 'No. Our only studio is at 194 Bancor Ave, Waterkloof Glen, Pretoria. We have no staff, phone line or meeting room in Cape Town. Every Cape Town website is built remotely by the same team that works with our Pretoria clients, and you are welcome to meet us at the studio whenever you are in Gauteng.',
+      a: 'No. The studio is in Pretoria, at 194 Bancor Ave, Waterkloof Glen, and there is no staff member, phone line or meeting room in the Western Cape. Your site is built by the same team that works with our Pretoria clients, and you can meet us at the studio by arrangement when you are in Gauteng.',
     },
     {
       q: 'How much does a website cost for a Cape Town business?',
-      a: 'The same as for a Pretoria business. Packages are priced by page count and features, and the current rates are on this page and on our website design pricing page. Hosting and domain registration are paid separately to the provider.',
+      a: `The same as for a Pretoria business. A six-page site is ${rand('website-6')} and a catalogue website is ${rand('website-catalog')}. An online shop starts with the Basic package at ${rand('ecommerce')}, and the Advanced package is ${rand('ecommerce-advanced')}. Hosting and domain registration are paid to the provider, outside the package price.`,
     },
     {
       q: 'How long does a website take to build?',
-      a: 'Most projects take one to four weeks once the content is ready. Catalogue and e-commerce sites take longer because products have to be loaded and tested. A rush service is available at 50% on top of the package price for delivery in five to seven business days.',
+      a: 'There is no standard timeline. The pages you choose matter, and so does how quickly the photographs, menus and comments come back.',
     },
     {
-      q: 'How do we review the design if we never meet?',
-      a: 'You review the site on a private link, on your own devices, and send changes as a marked-up PDF or by WhatsApp. We talk through anything unclear on a video call.',
+      q: 'Do you look after the site once it is live?',
+      a: `Yes, with a maintenance plan. The Essential plan is ${rand('maintenance-essential')} and covers software and plugin updates, security monitoring and monthly backups. It is optional.`,
     },
     {
-      q: 'Will we own the website and the domain?',
-      a: 'Yes. Your domain should be registered in your name or your company name, and at handover you receive the administrator logins. The design we built for you belongs to your business once the project is paid for.',
+      q: 'Who holds the domain and the logins?',
+      a: 'Distance does not change who should hold the domain. It should be registered to you or your company, and the administrator logins reach you when the site goes live.',
     },
     {
       q: 'Can you help our site show up for Cape Town searches?',
-      a: 'Every package includes basic on-page search set-up. For a stronger local presence we offer local SEO set-up and ongoing SEO packages, and we will tell you honestly what is realistic for your market.',
+      a: 'The three-page package includes basic SEO setup, and the six- and nine-page packages include SEO setup and analytics. Visitors tend to search with a suburb in mind, so a guest house or restaurant gains from naming its suburb and its services plainly on the page. Local SEO set-up is a separate item, and nobody can promise a ranking.',
     },
   ],
   closingHeading: 'Ready to scope your website?',
   closing:
-    'Send us a short note on what the site has to do and when you need it live. We will set up a video call, then send a written scope and a fixed quote you can approve from Cape Town.',
+    'Send us what the site has to do and the date you need it live. We will book a video call and follow up with a written scope and a fixed quote that you can approve without leaving Cape Town.',
 };
 
 export default page;

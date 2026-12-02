@@ -15,7 +15,8 @@ const menuItems = [
       {
         label: 'Web Services',
         items: [
-          { href: '/pricing/website-design-pretoria', label: 'Website Design' },
+          { href: '/web-design-pretoria', label: 'Web Design Pretoria' },
+          { href: '/pricing/website-design-pretoria', label: 'Website Prices' },
           { href: '/pricing/ecommerce-pretoria', label: 'E-commerce' },
           { href: '/pricing/custom-development-pretoria', label: 'Custom Development' },
           { href: '/pricing/website-maintenance-pretoria', label: 'Website Maintenance' },
@@ -25,8 +26,10 @@ const menuItems = [
       {
         label: 'Design Services',
         items: [
-          { href: '/pricing/graphic-design-pretoria', label: 'Graphic Design' },
+          { href: '/pricing/graphic-design-pretoria', label: 'Graphic Design Prices' },
+          { href: '/logo-design-pretoria', label: 'Logo Design' },
           { href: '/branding-solutions-pretoria', label: 'Brand Identity' },
+          { href: '/company-profile-design-pretoria', label: 'Company Profiles' },
           { href: '/pricing/print-design-pretoria', label: 'Print Design' },
           { href: '/pricing/packaging-design-pretoria', label: 'Packaging Design' },
           { href: '/pricing/marketing-materials-pretoria', label: 'Marketing Materials' },
@@ -39,9 +42,10 @@ const menuItems = [
       {
         label: 'Marketing Services',
         items: [
+          { href: '/digital-marketing-services-pretoria', label: 'Digital Marketing' },
           { href: '/pricing/seo-pretoria', label: 'SEO Services' },
           { href: '/pricing/google-ads-pretoria', label: 'Google Ads' },
-          { href: '/pricing/social-media-pretoria', label: 'Social Media Marketing' },
+          { href: '/pricing/social-media-pretoria', label: 'Social Media Design' },
           { href: '/pricing/content-marketing-pretoria', label: 'Content Marketing' },
           { href: '/pricing/email-marketing-pretoria', label: 'Email Marketing' }
         ]
@@ -60,14 +64,26 @@ const menuItems = [
     ]
   },
   { href: '/project-showcase-pretoria', label: 'Portfolio' },
-  { href: '/creative-industry-blog-pretoria', label: 'Blog' },
+  { href: '/creative-industry-blog-pretoria', label: 'Guides' },
   { href: '/about-graphic-design-company-pretoria', label: 'About' },
-  { href: '/join-our-team-pretoria', label: 'Careers' },
   { href: '/get-in-touch-pretoria', label: 'Contact' },
 ];
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // Escape closes the drawer and puts focus back on the toggle.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   /**
    * Hover menus need a grace period, not a bare onMouseLeave.
@@ -155,7 +171,7 @@ const Navigation = () => {
         {[
           ['/pricing/graphic-design-pretoria', 'Graphic Design'],
           ['/branding-solutions-pretoria', 'Branding'],
-          ['/pricing/website-design-pretoria', 'Web Design'],
+          ['/web-design-pretoria', 'Web Design'],
           ['/digital-marketing-services-pretoria', 'Digital Marketing'],
           ['/photography-services-pretoria', 'Photography'],
           ['/videography-services-pretoria', 'Videography'],
@@ -196,6 +212,10 @@ const Navigation = () => {
           {isOpen ? 'Close' : 'Menu'}
         </span>
         <button
+          type="button"
+          ref={toggleRef}
+          aria-expanded={isOpen}
+          aria-controls="site-menu"
           onClick={() => setIsOpen(!isOpen)}
           className="w-12 h-12 flex flex-col justify-center items-center gap-2 bg-black/50 backdrop-blur-sm rounded-full hover:scale-110 transition-all duration-300 hover:bg-[#FFD700]/10"
           aria-label={isOpen ? 'Close Menu' : 'Open Menu'}
@@ -216,6 +236,7 @@ const Navigation = () => {
             transition={{ type: 'tween', duration: 0.3 }}
             onMouseEnter={cancelClose}
             onMouseLeave={closeSoon}
+            id="site-menu"
             aria-label="Full menu"
             // A side drawer rather than the full-screen takeover it used to be.
             // Opening on hover only works if leaving the panel closes it again,
@@ -232,6 +253,8 @@ const Navigation = () => {
                     {item.subItems ? (
                       <div className="relative">
                         <button
+                          type="button"
+                          aria-expanded={openSubmenu === item.label}
                           onClick={() => handleSubmenuClick(item.label)}
                           className={`text-2xl md:text-3xl transition-all duration-300 flex items-center gap-2 mx-auto group
                             ${openSubmenu === item.label ? 'text-[#FFD700]' : 'text-white hover:text-[#FFD700]'}`}
@@ -255,6 +278,8 @@ const Navigation = () => {
                               {item.subItems.map((category) => (
                                 <div key={category.label} className="space-y-2">
                                   <button
+                                    type="button"
+                                    aria-expanded={openCategory === category.label}
                                     onClick={() => handleCategoryClick(category.label)}
                                     className={`text-xl transition-all duration-300 flex items-center gap-2 mx-auto group
                                       ${openCategory === category.label ? 'text-[#FFD700]' : 'text-[#FFD700]/60 hover:text-[#FFD700]'}`}

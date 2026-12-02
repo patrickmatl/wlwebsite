@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Drone Video Pretoria | Pricing',
-  description: 'Licensed drone video packages in Pretoria from R4,500. Cinematic 4K aerial footage, CAA-compliant flights, colour grading and social media edits included.',
+  description: META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/drone-video-pretoria' },
   openGraph: {
     title: 'Drone Video Pretoria | Pricing',
-    description: 'Licensed drone video packages in Pretoria from R4,500. Cinematic 4K aerial footage, CAA-compliant flights, colour grading and social media edits included.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/drone-video-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

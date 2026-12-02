@@ -4,28 +4,30 @@ import { homeFaqs } from '@/data/homeFaqs';
 import { generateFAQSchema } from '@/lib/schema';
 import { BUSINESS } from '@/data/business';
 
+// The title and description below are written for "graphic design company
+// pretoria". Every other head term has its own page (web design, logo design,
+// branding, videography, photography), so the keywords list only the
+// homepage's own terms. No offer or turnaround claim in the description:
+// nothing in the repo supports one.
+const TITLE = 'Graphic Design Company in Pretoria | WL CreationX';
+
 export const metadata: Metadata = {
-  title: { absolute: 'WL CreationX | Graphic Design Company Pretoria' },
+  title: { absolute: TITLE },
   description:
-    'WL CreationX is a graphic design company in Pretoria for branding, logo design, websites, video and photography. In business since 2013. Free consultation.',
+    'Graphic design company in Pretoria, in business since 2013. Logo design, branding, websites, video and photography from one studio, with published prices.',
   keywords: [
     'graphic design company pretoria',
     'graphic design agency pretoria',
-    'branding agency pretoria',
-    'web design pretoria',
     'creative agency pretoria',
-    'logo design pretoria',
-    'videography pretoria',
-    'photography pretoria',
   ],
   manifest: '/site.webmanifest',
   alternates: {
     canonical: 'https://wlcreationx.co.za',
   },
   openGraph: {
-    title: 'WL CreationX | Graphic Design Company Pretoria',
+    title: TITLE,
     description:
-      'Graphic design company in Pretoria offering branding, logo design, web design, videography and photography. In business since 2013.',
+      'Graphic design company in Pretoria offering branding, logo design, websites, video and photography from one studio. In business since 2013.',
     url: 'https://wlcreationx.co.za',
     siteName: 'WL CreationX',
     locale: 'en_ZA',
@@ -41,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WL CreationX | Graphic Design Company Pretoria',
+    title: TITLE,
     description:
-      'Graphic design company in Pretoria offering branding, logo design, web design, videography and photography.',
+      'Graphic design company in Pretoria offering branding, logo design, websites, video and photography.',
     images: ['/images/og-image.jpg'],
   },
   category: 'Graphic Design & Creative Services',
@@ -52,11 +54,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden perspective-1000">
+    <>
       {/* FAQPage JSON-LD aligned with visible compact FAQ */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: generateFAQSchema(homeFaqs) }} />
       {/* LocalBusiness JSON-LD is emitted once, sitewide, from the root layout (single @id) */}
+      {/* HomeContent has its own page wrapper (background, text colour, overflow). */}
       <HomeContent />
-    </div>
+    </>
   );
 }

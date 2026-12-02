@@ -1,10 +1,10 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import GetStartedButton from '@/components/GetStartedButton';
 import CaseStudies from '@/components/CaseStudies';
+import VisitStudio from '@/components/VisitStudio';
 import { BUSINESS } from '@/data/business';
+import { findPriceItem, STANDARD_INCLUSIONS, type PriceItem } from '@/data/pricing';
 
 /**
  * The logo page, and why it exists.
@@ -12,119 +12,129 @@ import { BUSINESS } from '@/data/business';
  * An audit of the studio's Search Console data found one commercial keyword
  * within reach: "logo design pretoria", already at position 15 with no page
  * to point at it. It is also the only term on the list where agency pages beat
- * directories — "graphic design pretoria" returns job boards, "graphic design
- * agency" returns Clutch and DesignRush, and "branding companies in pretoria"
+ * directories: "graphic design pretoria" returns job boards, "graphic design
+ * agency" returns review directories, and "branding companies in pretoria"
  * returns signage and golf shirts. This is the one worth a page.
  *
- * Everything here is checkable: the four prices come from src/data/pricing.ts,
- * the two revision rounds and file ownership are the studio's actual terms, and
- * the FAQ answers match the visible copy so the FAQPage markup describes what a
- * reader can see. No superlatives, no award claims, no rating markup — this
+ * Everything here is checkable: the prices, what each option includes, the two
+ * rounds of changes and the one ownership sentence are read from
+ * src/data/pricing.ts, so the page and the quote agent cannot drift apart. The
+ * FAQ answers match the visible copy, so the FAQPage markup describes what a
+ * reader can see. No superlatives, no award claims, no rating markup: this
  * domain has one manual action behind it and nothing here is worth a second.
  *
- * Every section renders as plain markup (no entrance animations) so the copy is
- * in the server-rendered HTML. pricing.ts is deliberately not imported: it would
- * ship the whole price list to the browser. Amounts are hand-typed below and
- * must match it.
+ * What the page says is delivered is limited to the catalogue: unique concepts,
+ * one final logo, print-ready files, two rounds of changes, brand colours, codes
+ * and fonts documented, one designer, and the ownership sentence. It does not
+ * promise logo layouts, colour versions or a list of file formats, because the
+ * owner has not yet decided that wording. The format table below only explains
+ * what each format is for.
+ *
+ * This is a server component on purpose. The page needs no state of its own
+ * (the enquiry button is its own client component), and as a server component
+ * it can read pricing.ts without shipping the whole price list to the browser.
+ * Every section renders as plain markup, with no entrance animations, so the
+ * copy is in the server-rendered HTML.
+ *
+ * Coverage wording follows the studio rule: in person at the Pretoria studio,
+ * remote everywhere else, on-site work elsewhere by arrangement with travel
+ * costed and agreed first. Never state a travel figure here.
  */
 
 const PAGE_URL = 'https://wlcreationx.co.za/logo-design-pretoria';
 const GUIDE_FORMATS = '/creative-industry-blog-pretoria/logo-file-formats-explained';
+const GUIDE_COST = '/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026';
 
-// Amounts must match src/data/pricing.ts ids logo-redraw, logo-2, logo-4, logo-6.
+/** One catalogue item with its amount checked, and the amount written as this page writes it: R2,080. */
+function catalogue(id: string): { item: PriceItem; amount: number; price: string } {
+  const item = findPriceItem(id);
+  if (!item || item.amount === null) {
+    throw new Error(`logo-design-pretoria: price item "${id}" is missing from pricing.ts`);
+  }
+  return { item, amount: item.amount, price: `R${item.amount.toLocaleString('en-US')}` };
+}
+
+const REDRAW = catalogue('logo-redraw');
+const TWO = catalogue('logo-2');
+const FOUR = catalogue('logo-4');
+const SIX = catalogue('logo-6');
+const EXTRA_ROUND = catalogue('extra-revision');
+
+/** The STANDARD_INCLUSIONS ownership sentence, word for word. It is the only ownership wording this site may use. */
+const OWNERSHIP = STANDARD_INCLUSIONS.find((line) => line.startsWith('You own the artwork'));
+if (!OWNERSHIP) {
+  throw new Error('logo-design-pretoria: the ownership line is missing from STANDARD_INCLUSIONS');
+}
+
+/** The catalogue's one-designer standard, word for word, found by how it starts so a reorder cannot swap it. */
+const ONE_DESIGNER = STANDARD_INCLUSIONS.find((line) => line.startsWith('One designer stays'));
+if (!ONE_DESIGNER) {
+  throw new Error('logo-design-pretoria: the one-designer line is missing from STANDARD_INCLUSIONS');
+}
+
+// The price, the amount and the list of what is included all come from the catalogue
+// (ids logo-redraw, logo-2, logo-4, logo-6). Only the card name and "for whom" line are written here.
 const TIERS = [
   {
     id: 'logo-redraw',
     name: 'Logo Redraw',
-    amount: 1040,
-    price: 'R1,040',
+    source: REDRAW,
     forWhom: 'You already have a logo, but only as a JPEG or a photo of a sign.',
-    features: [
-      'Existing logo rebuilt as clean vector artwork',
-      'One final logo',
-      'Print-ready files supplied',
-      'Scales to any size without going fuzzy',
-    ],
+    popular: false,
   },
   {
     id: 'logo-2',
     name: '2 Concepts',
-    amount: 2080,
-    price: 'R2,080',
+    source: TWO,
     forWhom: 'You know roughly what you want and would rather not wade through options.',
-    features: [
-      '2 unique concepts to choose from',
-      '1 final logo',
-      '2 revision rounds included',
-      'Print-ready files supplied',
-    ],
+    popular: false,
   },
   {
     id: 'logo-4',
     name: '4 Concepts',
-    amount: 3120,
-    price: 'R3,120',
-    forWhom: 'The usual choice. Enough range to compare directions without decision fatigue.',
-    features: [
-      '4 unique concepts to choose from',
-      '1 final logo',
-      '2 revision rounds included',
-      'Print-ready files supplied',
-    ],
+    source: FOUR,
+    forWhom: 'Enough range to compare directions without decision fatigue. Our suggestion for most businesses.',
     popular: true,
   },
   {
     id: 'logo-6',
     name: '6 Concepts',
-    amount: 4160,
-    price: 'R4,160',
+    source: SIX,
     forWhom: 'A committee has to agree, or the brand direction is genuinely open.',
-    features: [
-      '6 unique concepts to choose from',
-      '1 final logo',
-      '2 revision rounds included',
-      'Print-ready files supplied',
-    ],
+    popular: false,
   },
 ];
 
+// Every item below is catalogue wording (the includes of logo-2, logo-4 and logo-6, and
+// STANDARD_INCLUSIONS). Nothing here promises a layout, a colour version or a file format.
 const DELIVERABLES = [
   {
     title: 'Original concepts',
-    text: 'The number you chose — two, four or six — and each one a different idea, not one idea in four colours. Every concept is shown at the sizes it will really be seen: on a business card, in a website header and as a small profile picture on a phone, so you judge it the way your customers will.',
+    text: 'The number you chose: two, four or six. Each concept is designed from scratch for you, never from a template, and is a different idea from the others.',
   },
   {
-    title: 'Two revision rounds',
-    text: 'Once you pick a direction, two rounds of changes are built into the price. A round is one consolidated set of comments from you and one revised version from us. Most logos are settled inside two; if yours needs a third, an extra round is R520.',
+    title: 'Two rounds of changes',
+    text: `Once you pick a direction, the quoted price covers the changes. If you need another, an additional round is ${EXTRA_ROUND.price}.`,
   },
   {
-    title: 'One final logo, in the layouts you will need',
-    text: 'A logo rarely lives in one shape. The final artwork is set up as a main version plus the arrangements its design allows — usually a horizontal layout for website headers and letterheads, a stacked layout for square spaces, and the symbol on its own for social media profiles and browser tabs, where the logo has a symbol.',
-  },
-  {
-    title: 'Colour versions',
-    text: 'Full colour, single colour and reversed (white, for dark backgrounds and photographs). The single-colour version is the one embroiderers, rubber-stamp makers and laser engravers ask for, so it is worth having before anyone needs it.',
+    title: 'One final logo',
+    text: 'The concept you choose is refined into one final logo, supplied as print-ready files. The print setup is checked before anything goes to press.',
   },
   {
     title: 'Colours and fonts written down',
-    text: 'The handover lists your colours as CMYK for print and RGB and HEX for screens, and names the typeface, so the next printer, signwriter or web developer can match them instead of guessing from a screenshot.',
+    text: 'Your brand colours, their codes and your fonts are documented with the handover, so the next printer, signwriter or web developer can match them instead of guessing from a screenshot.',
   },
   {
-    title: 'Files you own',
-    text: 'On final payment the artwork is yours. There is no licence fee and nothing to renew. Native working files are not included in the price and can be quoted separately if you want them.',
+    title: 'Files and ownership',
+    text: `${OWNERSHIP}.`,
   },
   {
     title: 'One designer throughout',
-    text: 'The person who takes your brief draws the concepts, makes the revisions and prepares the final files. Nothing gets lost between a salesperson, a designer and a production artist.',
+    text: 'One designer stays on your project from brief to handover. The person who takes your brief draws the concepts, makes the revisions and prepares the final files.',
   },
 ];
 
 const FORMATS = [
-  {
-    format: 'AI',
-    kind: 'Vector, native (quoted separately)',
-    use: 'The Adobe Illustrator working file. It is a native file, so it is not included in the logo price, but it can be quoted separately if another designer needs to edit or extend the logo.',
-  },
   {
     format: 'EPS',
     kind: 'Vector',
@@ -133,7 +143,7 @@ const FORMATS = [
   {
     format: 'PDF',
     kind: 'Vector',
-    use: 'Printers. It opens on any computer, keeps the artwork sharp at any size and is the safest file to email to a supplier.',
+    use: 'Printers. It opens on any computer, can hold vector artwork that stays sharp at any size, and is a safe file to email to a supplier.',
   },
   {
     format: 'SVG',
@@ -155,7 +165,7 @@ const FORMATS = [
 const PROCESS = [
   {
     title: 'The brief',
-    text: 'We ask what the business does, who it sells to, what the name means, and which logos you like and dislike — the dislikes are usually more useful. We also ask where the logo will be used most: a bakkie door, a website, embroidered shirts and a product label all pull a design in different directions. Fifteen minutes on the phone is normally enough, or we can meet at the studio or at your premises.',
+    text: 'We ask what the business does, who it sells to, what the name means, and which logos you like and dislike. The dislikes are usually more useful. We also ask where the logo will be used most: a bakkie door, a website, embroidered shirts and a product label all pull a design in different directions. We can take the brief by phone or at the studio.',
   },
   {
     title: 'Research',
@@ -163,36 +173,38 @@ const PROCESS = [
   },
   {
     title: 'Concepts',
-    text: 'You receive your chosen number of distinct directions, each shown in use rather than floating on a white page. First concepts usually reach you within five to seven working days of the brief being settled.',
+    text: 'You receive your chosen number of unique concepts to choose from.',
   },
   {
     title: 'Feedback and revisions',
-    text: 'Pick a direction and tell us what works and what does not. It helps to gather everyone’s comments into one message and to describe the problem ("it feels too formal") rather than the fix ("make it blue"). Each revision round usually adds two to three days, and two rounds are included.',
+    text: 'Pick a direction and tell us what works and what does not. It helps to gather everyone’s comments into one message and to describe the problem ("it feels too formal") rather than the fix ("make it blue").',
   },
   {
     title: 'Final artwork and handover',
-    text: 'We build the final files, check the print setup, and send the logo in every layout, colour version and file format listed on this page, with your colour codes and font noted. Most logo projects finish inside two to three weeks; the part that slows things down is almost always waiting on feedback rather than drawing.',
+    text: 'We build the final files and check the print setup before release, with your colour codes and fonts noted.',
   },
 ];
 
-// Images are from the studio portfolio (public/images/logos). Alt text describes
-// what is visible in each file; the names are the ones lettered on the artwork.
+// Images are from the studio portfolio (public/images/logos). Alt text describes what is
+// visible in each file and names no business. The artwork carries business names, but the
+// repo holds no record of which of these logos are client work or whether the client has
+// agreed to be named, so the names stay out of the page until the owner confirms (work item W19).
 const PORTFOLIO = [
-  { n: 1, alt: 'Zonke Still Water logo: a navy letter Z with a blue water droplet at its base' },
-  { n: 2, alt: 'Lemon Recruitment logo: a yellow lemon slice inside a navy circle with a single leaf' },
-  { n: 3, alt: 'Bafana Construction logo: a black city skyline set against an orange sun' },
-  { n: 4, alt: 'Dora Salon Bar logo: a woman’s profile with flowing patterned hair inside a navy circle' },
-  { n: 5, alt: 'Fourie logo: a line drawing of a bull standing in front of a rust-red sun' },
-  { n: 6, alt: 'Segwagwa Properties logo: a green frog peering over the roof of a blue house' },
-  { n: 7, alt: 'Ikhaya Solar Company logo: a thatched rondavel with a solar-panel roof beneath a rising sun' },
-  { n: 8, alt: 'Indlovu Logistics logo: a navy elephant head surrounded by orange cardboard boxes' },
-  { n: 9, alt: 'Indoda Apparel logo: a geometric face built from bold blocks of red, orange and teal' },
-  { n: 10, alt: 'Kgonyana Cultural Experiences logo: two patterned masks inside a multicoloured circle' },
-  { n: 11, alt: 'Langa Lodge logo: a simple orange sun setting over horizontal lines' },
-  { n: 13, alt: 'Chiedza Consulting logo: a golden sun with leaf and wave shapes on a dark navy background' },
-  { n: 14, alt: 'Mokoena Farming logo: a farmhouse, hills and birds inside a navy circle above ploughed rows' },
-  { n: 15, alt: 'Nomad Nest Group logo: two hands holding a woven nest in front of a gold sun' },
-  { n: 19, alt: 'Serene Sanctuary logo: a white lotus flower inside a circle on a teal background' },
+  { n: 1, alt: 'Logo: a navy letter Z with a blue water droplet at its base' },
+  { n: 2, alt: 'Logo: a yellow lemon slice inside a navy circle with a single leaf' },
+  { n: 3, alt: 'Logo: a black city skyline set against an orange sun' },
+  { n: 4, alt: 'Logo: a woman’s profile with flowing patterned hair inside a navy circle' },
+  { n: 5, alt: 'Logo: a line drawing of a bull standing in front of a rust-red sun' },
+  { n: 6, alt: 'Logo: a green frog peering over the roof of a blue house' },
+  { n: 7, alt: 'Logo: a thatched rondavel with a solar-panel roof beneath a rising sun' },
+  { n: 8, alt: 'Logo: a navy elephant head surrounded by orange cardboard boxes' },
+  { n: 9, alt: 'Logo: a geometric face built from bold blocks of red, orange and teal' },
+  { n: 10, alt: 'Logo: two patterned masks inside a multicoloured circle' },
+  { n: 11, alt: 'Logo: a simple orange sun setting over horizontal lines' },
+  { n: 13, alt: 'Logo: a golden sun with leaf and wave shapes on a dark navy background' },
+  { n: 14, alt: 'Logo: a farmhouse, hills and birds inside a navy circle above ploughed rows' },
+  { n: 15, alt: 'Logo: two hands holding a woven nest in front of a gold sun' },
+  { n: 19, alt: 'Logo: a white lotus flower inside a circle on a teal background' },
 ];
 
 const LOGO_TYPES = [
@@ -202,11 +214,11 @@ const LOGO_TYPES = [
   },
   {
     name: 'Lettermark',
-    text: 'Initials or a monogram. Useful when the full name is long or already shortened in conversation — common with professional firms. It takes longer for people to connect the letters with the business.',
+    text: 'Initials or a monogram. Useful when the full name is long or already shortened in conversation, which is common with professional firms. It takes longer for people to connect the letters with the business.',
   },
   {
     name: 'Pictorial mark',
-    text: 'A recognisable picture: an animal, a tool, a building. Strongest when the picture connects to the name or the trade, such as an elephant for a name like Indlovu, the isiZulu word for elephant.',
+    text: 'A recognisable picture: an animal, a tool, a building. Strongest when the picture connects to the name or the trade, such as an elephant for a business whose name means elephant in isiZulu.',
   },
   {
     name: 'Abstract mark',
@@ -222,63 +234,73 @@ const LOGO_TYPES = [
   },
   {
     name: 'Illustrative logo',
-    text: 'A drawn illustration such as a character, mascot or detailed scene. It involves custom illustration work, so it is priced differently from the concept tiers above: the branding page has separate illustrative packages, and a standalone illustrative logo is quoted. It also needs a simplified version for small uses.',
+    text: 'A drawn illustration such as a character, mascot or detailed scene. It involves custom illustration work, so it is priced differently from the concept tiers above. It also needs a simplified version for small uses.',
   },
 ];
 
 const FAQS = [
   {
     q: 'How much does a logo cost in Pretoria?',
-    a: 'Ours are R1,040 to redraw an existing logo as vector artwork, R2,080 for two original concepts, R3,120 for four and R4,160 for six. The price is set by how many concepts you want to choose from, not by how long it takes us. Two revision rounds are included in every option except the redraw, which has one.',
+    a: `Ours are ${REDRAW.price} to redraw an existing logo as vector artwork, ${TWO.price} for two original concepts, ${FOUR.price} for four and ${SIX.price} for six. The price is set by how many concepts you want to choose from, not by how long it takes us. Two rounds of changes are built into the quoted price.`,
+  },
+  {
+    q: 'Are you a logo design company or a freelance logo designer?',
+    // The studio's own facts only: the address from business.ts and the catalogue's one-designer standard.
+    a: `WL CreationX is a design studio at ${BUSINESS.address.street}, ${BUSINESS.address.suburb}, ${BUSINESS.address.city}, founded in ${BUSINESS.foundedYear}. ${ONE_DESIGNER}.`,
   },
   {
     q: 'How many concepts should I ask for?',
-    a: 'Four is the usual answer. Two is enough when you already know the direction; six is worth it when several people have to agree or the brand could genuinely go more than one way. More concepts is not the same as a better logo — past about six, most clients find it harder to choose, not easier.',
+    a: 'We suggest four for most businesses. Two is enough when you already know the direction; six is worth it when several people have to agree or the brand could genuinely go more than one way. More concepts is not the same as a better logo: past about six, choosing tends to get harder, not easier.',
   },
   {
     q: 'How long does a logo take?',
-    a: 'First concepts usually reach you within five to seven working days of the brief being settled. Each revision round adds two to three days. Most logo projects finish inside two to three weeks, and the part that slows it down is almost always waiting on feedback rather than drawing.',
+    a: 'We do not publish a standard timeline. The schedule is confirmed when the 50% deposit books the job. From there, how long a logo takes depends on how many concepts you chose and how quickly your comments come back, because each round of changes starts when your feedback reaches us.',
   },
   {
     q: 'What files do I get?',
-    a: 'Vector files (EPS, PDF and SVG) for print, signage and the web, plus PNG and JPG for everyday use — in full colour, single colour and reversed, so you have versions for signage, for a website, and for stamps or embroidery. You own the artwork outright once the work is paid for. There is no licence to renew and no fee to use it. Native working files (the AI file) are not included in the price and can be quoted separately.',
+    a: `${OWNERSHIP}.`,
   },
   {
-    q: 'Which file do I send to a printer, signwriter or embroiderer?',
-    a: 'For a printer, the PDF. For a signwriter or vinyl cutter, the EPS or PDF, because they need vector artwork. For an embroiderer, the vector file plus the single-colour version; they convert it into a stitch file themselves. For anything on a screen, SVG or PNG. Our guide to logo file formats explains each one.',
+    q: 'Which file does a printer, signwriter or embroiderer ask for?',
+    a: 'Printers usually ask for a PDF. Signwriters and vinyl cutters want a vector file, such as an EPS or a PDF with the artwork kept as shapes. Embroiderers also want a vector file, which they convert into a stitch file themselves. For anything on a screen, SVG or PNG works. If you are unsure what a supplier needs, ask them. Our guide to logo file formats explains each one.',
   },
   {
     q: 'What happens if I do not like any of the concepts?',
-    a: 'That is what the revision rounds are for, and it is worth saying early rather than politely. If the whole direction is wrong we would rather hear it at concept stage than after final files. We will talk through what missed and redraw within the included rounds.',
+    a: 'Tell us early rather than politely. If the whole direction is wrong we would rather hear it at concept stage than after the final files are built. We will talk through what missed and agree the next step with you.',
   },
   {
     q: 'Can you fix a logo I already have?',
-    a: 'Yes. The Logo Redraw rebuilds your existing logo as clean vector artwork from whatever you have — a low-resolution JPEG, a screenshot or a photo of a sign. It also suits logos made with online tools or AI image generators that only exist as a small picture file.',
+    a: 'Yes. The Logo Redraw rebuilds your existing logo as clean vector artwork from whatever you have: a low-resolution JPEG, a screenshot or a photo of a sign. It also suits logos made with online tools or AI image generators that only exist as a small picture file.',
   },
   {
     q: 'Can I register the logo as a trade mark?',
-    a: 'The artwork is yours on final payment, so nothing on our side stops you registering it. In South Africa trade marks are registered through the Companies and Intellectual Property Commission (CIPC). We are designers, not attorneys: for a search and an application, speak to a trade mark attorney, ideally before the logo goes onto signage and vehicles.',
+    a: 'In South Africa trade marks are registered through the Companies and Intellectual Property Commission (CIPC). We are designers, not attorneys, so for a search and an application, speak to a trade mark attorney.',
   },
   {
     q: 'Do you design the rest of the brand as well?',
-    a: 'Yes. A logo on its own is rarely the whole job — business cards, letterheads, email signatures and social templates usually follow. Those are priced separately so you are never paying for something you did not ask for.',
+    a: 'Yes. A logo on its own is rarely the whole job: business cards, letterheads, email signatures and social templates usually follow. Those are priced separately so you are never paying for something you did not ask for.',
   },
   {
     q: 'Can we meet in person?',
-    a: `Yes. The studio is at ${BUSINESS.address.street}, ${BUSINESS.address.suburb}, and we hold briefings and artwork reviews here or at your premises anywhere in Pretoria and Centurion. Book a time by phone or email first.`,
+    a: `Yes. The studio is at ${BUSINESS.address.street}, ${BUSINESS.address.suburb}, and briefings and artwork reviews happen there. Book a time by phone or email first. If your business is outside Pretoria, we work with you remotely.`,
   },
 ];
 
 const FURTHER_READING = [
   {
-    href: '/creative-industry-blog-pretoria/how-much-does-a-logo-cost-south-africa-2026',
+    href: GUIDE_COST,
     title: 'How much does a logo cost in South Africa?',
     text: 'Our 2027 logo prices, what changes the cost, and the questions to ask before you pay.',
   },
   {
     href: GUIDE_FORMATS,
     title: 'Logo file formats explained',
-    text: 'AI, EPS, PDF, SVG, PNG, JPG and WebP: what each one is and which to send for print, web, signage and embroidery.',
+    text: 'EPS, PDF, SVG, PNG, JPG and WebP: what each one is and which to send for print, web, signage and embroidery.',
+  },
+  {
+    href: '/creative-industry-blog-pretoria/how-to-write-a-logo-design-brief',
+    title: 'How to write a logo design brief',
+    text: 'The questions to answer, and what to send, before a designer starts.',
   },
   {
     href: '/creative-industry-blog-pretoria/what-a-brand-identity-includes',
@@ -332,12 +354,17 @@ export default function LogoDesignPretoriaPage() {
             name: 'Logo design',
             serviceType: 'Logo design',
             url: PAGE_URL,
-            areaServed: { '@type': 'City', name: 'Pretoria' },
+            // In person at the Pretoria studio (Centurion counts as Pretoria); remote everywhere else in South Africa.
+            areaServed: [
+              { '@type': 'City', name: 'Pretoria' },
+              { '@type': 'City', name: 'Centurion' },
+              { '@type': 'Country', name: 'South Africa' },
+            ],
             provider: { '@id': 'https://wlcreationx.co.za/#business' },
             offers: TIERS.map((t) => ({
               '@type': 'Offer',
               name: `Logo design: ${t.name}`,
-              price: t.amount,
+              price: t.source.amount,
               priceCurrency: 'ZAR',
               url: PAGE_URL,
             })),
@@ -350,13 +377,14 @@ export default function LogoDesignPretoriaPage() {
           Logo Design in Pretoria
         </h1>
         <p className="text-lg text-neutral-300 mb-4">
-          We have been drawing logos from a studio in Pretoria since {BUSINESS.foundedYear}. A logo
-          costs between R1,040 and R4,160 here, depending on how many concepts you want to choose
-          from — the prices are below rather than behind a form.
+          WL CreationX is a logo design company, founded in {BUSINESS.foundedYear}. We draw logos at our studio in{' '}
+          {BUSINESS.address.suburb}, {BUSINESS.address.city}. A redraw of a logo you already have is{' '}
+          {REDRAW.price}. Two original concepts are {TWO.price}, four are {FOUR.price} and six are{' '}
+          {SIX.price}. The prices are below rather than behind a form.
         </p>
         <p className="text-neutral-400">
-          Two revision rounds are included, you get print-ready files, and the artwork is yours
-          outright once it is paid for.
+          Two rounds of changes are built into the quoted price, and every option comes with
+          print-ready files.
         </p>
       </section>
 
@@ -372,21 +400,21 @@ export default function LogoDesignPretoriaPage() {
             >
               {tier.popular && (
                 <span className="mb-3 self-start rounded-full bg-[#FFD700] px-3 py-1 text-xs font-bold text-black">
-                  Most chosen
+                  Recommended
                 </span>
               )}
               <h3 className="text-xl font-bold text-[#FFD700]">{tier.name}</h3>
-              <p className="mt-1 text-3xl font-bold">{tier.price}</p>
+              <p className="mt-1 text-3xl font-bold">{tier.source.price}</p>
               <p className="mt-3 text-sm text-neutral-400">{tier.forWhom}</p>
               <ul className="mt-4 mb-6 space-y-2 text-sm text-neutral-300">
-                {tier.features.map((f) => (
+                {tier.source.item.includes.map((f) => (
                   <li key={f}>• {f}</li>
                 ))}
               </ul>
               <div className="mt-auto">
                 <GetStartedButton
                   packageName={tier.name}
-                  packagePrice={tier.price}
+                  packagePrice={tier.source.price}
                   service="Logo design"
                 />
               </div>
@@ -394,7 +422,7 @@ export default function LogoDesignPretoriaPage() {
           ))}
         </div>
         <p className="mt-6 text-sm text-neutral-400">
-          A 50% deposit books the job and the balance is invoiced at handover. For everything else
+          A 50% deposit books the job and the balance is due on handover. For everything else
           we design, see our{' '}
           <Link href="/pricing/graphic-design-pretoria" className={linkClass}>
             graphic design prices
@@ -407,8 +435,8 @@ export default function LogoDesignPretoriaPage() {
         <h2 className="font-syne text-2xl font-bold mb-4 text-[#FFD700]">What you get</h2>
         <p className="text-neutral-300 mb-8">
           Every option except the redraw follows the same pattern: you choose from a set of original
-          concepts, we refine the one you pick, and you leave with a finished logo and every file
-          you need to use it. In detail:
+          concepts, we refine the one you pick, and you leave with one finished logo and print-ready
+          files. In detail:
         </p>
         <dl className="space-y-6">
           {DELIVERABLES.map((d) => (
@@ -420,28 +448,28 @@ export default function LogoDesignPretoriaPage() {
         </dl>
         <p className="mt-8 text-neutral-400">
           The Logo Redraw is simpler: no new concepts, just your existing logo rebuilt accurately as
-          vector artwork from whatever you have — a blurry JPEG, a screenshot or a photo of your
-          shopfront sign — and supplied as one final logo with print-ready files.
+          vector artwork from whatever you have, such as a blurry JPEG, a screenshot or a photo of
+          your shopfront sign, and supplied as one final logo with print-ready files.
         </p>
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pb-16">
         <h2 className="font-syne text-2xl font-bold mb-4 text-[#FFD700]">
-          The file formats you receive
+          What each file format is for
         </h2>
         <p className="text-neutral-300 mb-6">
           Vector files are drawn with mathematical paths, so they can be enlarged to a billboard
           without losing sharpness. Raster files are made of pixels and only look right at the size
-          they were saved. You get both, because printers and signwriters need the first and your
-          website and email signature need the second.
+          they were saved. Printers and signwriters usually ask for the first, and websites and
+          email signatures usually use the second.
         </p>
-        <div className="overflow-x-auto rounded-lg border border-[#FFD700]/20">
+        <div className="relative overflow-x-auto rounded-lg border border-[#FFD700]/20">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-900 text-[#FFD700]">
               <tr>
                 <th scope="col" className="px-4 py-3 font-bold">Format</th>
                 <th scope="col" className="px-4 py-3 font-bold">Type</th>
-                <th scope="col" className="px-4 py-3 font-bold">Use it for</th>
+                <th scope="col" className="px-4 py-3 font-bold">Usually used for</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-neutral-300">
@@ -456,9 +484,10 @@ export default function LogoDesignPretoriaPage() {
           </table>
         </div>
         <p className="mt-6 text-neutral-300">
-          A simple rule: if a supplier asks for &ldquo;a vector&rdquo;, send the PDF or EPS. If it
-          is going on a screen, use the SVG or PNG. Print files are set up in CMYK and screen files
-          in RGB, so colours come out as close as each medium allows. Our guide,{' '}
+          A simple rule: when a supplier asks for &ldquo;a vector&rdquo;, they mean a PDF or EPS
+          with the artwork kept as shapes. When the logo is going on a screen, SVG or PNG is the
+          usual choice. Print work uses CMYK and screen work uses RGB, so colours come out as close
+          as each medium allows. Our guide,{' '}
           <Link href={GUIDE_FORMATS} className={linkClass}>
             logo file formats explained
           </Link>
@@ -480,13 +509,32 @@ export default function LogoDesignPretoriaPage() {
         </ol>
       </section>
 
+      <section className="mx-auto max-w-4xl px-4 pb-16" aria-labelledby="logo-outside-pretoria">
+        <h2 id="logo-outside-pretoria" className="font-syne text-2xl font-bold mb-4 text-[#FFD700]">
+          Logo design for businesses outside Pretoria
+        </h2>
+        <p className="text-neutral-300 mb-4">
+          We meet clients in person at the studio in {BUSINESS.address.suburb}, {BUSINESS.address.city}.
+          If your business is anywhere else in South Africa, logo design works remotely: briefs,
+          concept presentations and handover all happen by email and video call, and the final files
+          are sent online.
+        </p>
+        <p className="text-neutral-300">
+          On-site work outside Pretoria is possible by arrangement, with travel costed and agreed with
+          you first. For what logo design costs across the country, read our guide to{' '}
+          <Link href={GUIDE_COST} className={linkClass}>
+            logo prices in South Africa
+          </Link>
+          .
+        </p>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 pb-16" aria-labelledby="logo-portfolio">
         <h2 id="logo-portfolio" className="font-syne text-2xl font-bold mb-4 text-[#FFD700]">
-          Logo work from the studio
+          Sample logo designs
         </h2>
         <p className="text-neutral-300 mb-8 max-w-4xl">
-          A selection of logos from our portfolio, across construction, logistics, hospitality,
-          farming, beauty and retail. Notice how many pair a simple symbol with the name: that
+          A selection of sample logo designs. Notice how many pair a simple symbol with the name: that
           combination holds up best when the logo has to shrink onto a business card or a phone
           screen.
         </p>
@@ -519,8 +567,8 @@ export default function LogoDesignPretoriaPage() {
       <section className="mx-auto max-w-4xl px-4 pb-16">
         <h2 className="font-syne text-2xl font-bold mb-4 text-[#FFD700]">Types of logo</h2>
         <p className="text-neutral-300 mb-6">
-          You do not need to choose a type before the brief — recommending one is part of the job.
-          But it helps to know the options, because each solves a different problem.
+          You do not need to choose a type before the brief. Recommending one is part of the job,
+          but it helps to know the options, because each solves a different problem.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {LOGO_TYPES.map((t) => (
@@ -531,7 +579,7 @@ export default function LogoDesignPretoriaPage() {
           ))}
         </div>
         <p className="mt-6 text-neutral-400">
-          Illustrative identities are priced on our{' '}
+          Illustrative logos and identities are priced on our{' '}
           <Link href="/branding-solutions-pretoria" className={linkClass}>
             branding packages page
           </Link>
@@ -552,12 +600,10 @@ export default function LogoDesignPretoriaPage() {
         </p>
         <div className="space-y-5 text-neutral-300">
           <p>
-            <strong className="text-white">You may not own it outright.</strong> Template logos are
-            usually sold to many buyers under a licence, and some licences rule out exclusive use or
-            trade mark registration — read the terms before you print. With AI generators, what you
-            may do with the output depends on the tool&rsquo;s terms, and whether a purely
-            machine-made image can be owned by anyone is unsettled law in many countries. A logo
-            drawn for you is yours on final payment.
+            <strong className="text-white">The licence may limit what you can do.</strong> Template
+            logos are usually sold to many buyers under a licence, and some licences rule out
+            exclusive use or trade mark registration, so read the terms before you print. What you
+            may do with an AI generator&rsquo;s output depends on that tool&rsquo;s terms.
           </p>
           <p>
             <strong className="text-white">It may not be unique.</strong> A template is, by
@@ -607,21 +653,27 @@ export default function LogoDesignPretoriaPage() {
         </ul>
       </section>
 
+      {/* Where the studio is. The map is a card until the visitor asks for it, so Google's frame never
+          costs this page its load time. */}
+      <section className="mx-auto max-w-4xl px-4 pb-16">
+        <VisitStudio variant="compact" />
+      </section>
+
       <section className="mx-auto max-w-4xl px-4 pb-24">
         <p className="text-neutral-400">
           A logo is usually the first piece of a larger job. When you are ready, we also do{' '}
           <Link href="/branding-solutions-pretoria" className={linkClass}>
             full brand identity
-          </Link>
-          ,{' '}
-          <Link href="/pricing/graphic-design-pretoria" className={linkClass}>
-            graphic design in Pretoria
           </Link>{' '}
           and{' '}
           <Link href="/pricing/packaging-design-pretoria" className={linkClass}>
             packaging design
           </Link>
-          . You can also see{' '}
+          , and the rest of our design work is on the{' '}
+          <Link href="/pricing/graphic-design-pretoria" className={linkClass}>
+            graphic design prices
+          </Link>{' '}
+          page. You can also see{' '}
           <Link href="/project-showcase-pretoria" className={linkClass}>
             work from our Pretoria studio
           </Link>

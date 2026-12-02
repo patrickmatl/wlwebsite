@@ -1,6 +1,3 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import GetStartedButton from './GetStartedButton';
 
@@ -9,6 +6,12 @@ interface PackageCardProps {
   price: string;
   period?: string;
   features: string[];
+  /**
+   * Gives the card a gold border. It prints no label. Nothing in the repo
+   * records which package clients choose, so a "Most Popular" badge would be an
+   * invented statistic (hard rule 5). The prop stays so callers that still pass
+   * it keep compiling.
+   */
   popular?: boolean;
   /**
    * The service this card belongs to, e.g. "Corporate video".
@@ -19,8 +22,19 @@ interface PackageCardProps {
    * old behaviour rather than to a form that cannot say what it is for.
    */
   service?: string;
+  /**
+   * Button label. Defaults to "Get Started". Every button opens an enquiry form or the contact
+   * page, so none says "Subscribe": nobody subscribes through it.
+   */
+  cta?: string;
 }
 
+/*
+  A server component: the card has no state and nothing animates, so it ships
+  no framer-motion. The old motion wrapper started and ended in the same state
+  (initial={false}), which made its transition props dead code. The price and
+  the feature list are plain markup in the first HTML.
+*/
 const PackageCard = ({
   name,
   price,
@@ -28,26 +42,16 @@ const PackageCard = ({
   features,
   popular = false,
   service,
+  cta = 'Get Started',
 }: PackageCardProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+    <div
       className={`bg-zinc-900/50 backdrop-blur-sm rounded-xl p-8 ${
-        popular 
-          ? 'border-2 border-[#FFD700] relative' 
+        popular
+          ? 'border-2 border-[#FFD700]'
           : 'border border-[#FFD700]/20 hover:border-[#FFD700]/40'
       } transition-all duration-300`}
     >
-      {popular && (
-        <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-          <span className="bg-[#FFD700] text-black text-sm font-bold py-1 px-4 rounded-full">
-            Most Popular
-          </span>
-        </div>
-      )}
-      
       <h3 className="text-2xl font-bold mb-4 text-white">{name}</h3>
       <div className="text-3xl font-bold text-[#FFD700] mb-1">
         {price}
@@ -57,7 +61,13 @@ const PackageCard = ({
       <ul className="space-y-4 mb-8">
         {features.map((feature) => (
           <li key={feature} className="flex items-start">
-            <svg className="w-6 h-6 text-[#FFD700] mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              aria-hidden="true"
+              className="w-6 h-6 text-[#FFD700] mr-2 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
             <span className="text-white/80">{feature}</span>
@@ -69,17 +79,19 @@ const PackageCard = ({
           packageName={name}
           packagePrice={price}
           service={service}
-          label={period ? 'Subscribe Now' : 'Get Started'}
+          label={cta}
           className="w-full rounded-lg hover:bg-[#FFC000]"
         />
       ) : (
-        <Link href="/get-in-touch-pretoria" className="block">
-          <button className="w-full py-3 px-6 bg-[#FFD700] text-black font-bold rounded-lg hover:bg-[#FFC000] transition-colors duration-300">
-            {period ? 'Subscribe Now' : 'Get Started'}
-          </button>
+        // A link styled as a button. A <button> nested inside an <a> is invalid HTML.
+        <Link
+          href="/get-in-touch-pretoria"
+          className="block w-full py-3 px-6 bg-[#FFD700] text-black text-center font-bold rounded-lg hover:bg-[#FFC000] transition-colors duration-300"
+        >
+          {cta}
         </Link>
       )}
-    </motion.div>
+    </div>
   );
 };
 

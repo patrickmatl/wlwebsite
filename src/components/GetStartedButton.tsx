@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import PackageEnquiryModal from './PackageEnquiryModal';
 
 /**
@@ -42,13 +42,24 @@ export default function GetStartedButton({
   variant?: 'primary' | 'secondary' | 'outline';
 }) {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  // Closing hands the keyboard back to the button that opened the form, so a keyboard or screen-reader user
+  // is not dropped at the top of the page.
+  const close = useCallback(() => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  }, []);
 
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
+        // The accessible name starts with the visible label (WCAG 2.5.3) and names the
+        // package, so a screen reader's list of buttons can tell the cards apart.
+        aria-label={`${label}: ${packageName}`}
         className={`${BASE} ${VARIANTS[variant]} ${className}`}
       >
         {label}
@@ -59,7 +70,7 @@ export default function GetStartedButton({
         packagePrice={packagePrice}
         service={service}
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={close}
       />
     </>
   );

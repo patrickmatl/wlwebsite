@@ -1,10 +1,13 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
- * Wedding and event invitation design, Pretoria. Prices from the catalogue
- * (invitation suite from R2,950; greeting card R1,560; certificate R1,290;
- * digital/WhatsApp flyer R1,040). In person at the studio, remote elsewhere.
- * Printing is quoted separately. Do not copy this entry for another city.
+ * Wedding and event invitation design, Pretoria. Prices come from the
+ * catalogue (invitation-suite, greeting-card, certificate-design,
+ * digital-flyer) through the rand helpers. The certificate line that promises
+ * file fields is not shown (D2, OWNER-DECISIONS row 10). In person at the
+ * studio, remote elsewhere. Printing is quoted separately. Do not copy this
+ * entry for another city.
  */
 const page: AreaPage = {
   kind: 'design-service',
@@ -16,14 +19,14 @@ const page: AreaPage = {
   linkLabel: 'Wedding and event invitation design in Pretoria',
   metaTitle: 'Wedding & Event Invitation Design Pretoria | WL CreationX',
   metaDescription:
-    'Custom wedding and event invitation suites from R2,950 in Pretoria: invitation, RSVP and information cards, WhatsApp version and print-ready files. Designed from scratch.',
+    `Wedding and event invitation suites in Pretoria ${randInline('invitation-suite')}: invitation, RSVP and information cards, a WhatsApp version and print-ready files.`,
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'Wedding and Event Invitation Design in Pretoria',
   lead:
-    'WL CreationX designs wedding and event invitations from the studio in Waterkloof Glen, Pretoria: a custom invitation, matching RSVP and information cards, a WhatsApp version to send the same day, and print-ready files set up for foil or emboss where you want it. Every suite is designed from scratch, not adapted from a template.',
+    'WL CreationX designs wedding and event invitations from the studio in Waterkloof Glen, Pretoria: a custom invitation, matching RSVP and information cards, a WhatsApp version for guests who will read it on their phones, and print-ready files set up for foil or emboss where you want it. Every suite is designed from scratch, not adapted from a template.',
   ctaLabel: 'Get an invitation quote',
   quickFacts: [
-    { label: 'Invitation suite', value: 'From R2,950' },
+    { label: 'Invitation suite', value: rand('invitation-suite') },
     { label: 'Includes', value: 'Invite, RSVP card, WhatsApp version' },
     { label: 'Studio', value: 'Waterkloof Glen, Pretoria' },
   ],
@@ -31,52 +34,52 @@ const page: AreaPage = {
   intro: [
     'An invitation sets the tone for an occasion before anyone has arrived: formal or relaxed, traditional or modern, intimate or grand. It also has to do a practical job. Guests need to know the date, the time, the venue, what to wear, how to respond and by when, and they need to find that information at a glance.',
     'We design the whole set so the pieces belong together: the main invitation, an RSVP card, an information card for directions, accommodation or dress code, and a digital version that works on WhatsApp for the guests who will receive it on their phones. The artwork is prepared for the printer, including foil and emboss setup if you want a finish.',
-    'The studio is in Pretoria, so couples and event planners in Pretoria and Centurion can come in, look at paper samples and talk through the design. Clients elsewhere in South Africa work with us by video call and email. Printing is bought from trade printers and quoted separately, since it depends on quantity, paper and finish.',
+    'The studio is in Pretoria, so couples and event planners in Pretoria and Centurion can arrange to come in and talk through the design. Clients elsewhere in South Africa can work with us by video call and email. Printing is bought from trade printers and quoted separately, since it depends on quantity, paper and finish.',
   ],
   servicesHeading: 'What we design',
   servicesIntro:
-    'From the price list. Prices are the same for every client.',
+    'From the price list.',
   services: [
     {
       title: 'Wedding and event invitation suite',
       priceId: 'invitation-suite',
       body:
         'Invitation concept and final artwork, RSVP and information card designs, a digital WhatsApp version and print-ready files with foil or emboss setup where needed. The price depends on how many pieces the suite needs, so ask before we quote.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      href: '',
+      linkLabel: '',
     },
     {
       title: 'Greeting and holiday cards',
       priceId: 'greeting-card',
       body:
         'Two unique options and one final concept with outside and inside artwork, a digital e-card version and print-ready files. Useful for company year-end cards and thank-you cards.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      href: '',
+      linkLabel: '',
     },
     {
       title: 'Digital and WhatsApp invitations',
       priceId: 'digital-flyer',
       body:
         'A single digital invitation or announcement designed for phones, for events where a full printed suite is not needed.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+      href: '',
+      linkLabel: '',
     },
     {
       title: 'Certificates',
       priceId: 'certificate-design',
       body:
-        'Awards and certificates for events and functions, with editable name and date fields and print-ready files with foil or seal setup where needed.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Print design prices',
+        'Certificates for awards, events and functions: two unique options and one final concept, with print-ready files and foil or seal setup where needed.',
+      href: '',
+      linkLabel: '',
     },
   ],
-  districtsHeading: 'Where our invitation clients come from in Pretoria',
+  districtsHeading: 'Where invitations are needed in Pretoria',
   districtsIntro:
-    'The kinds of occasions we design for, by part of the city.',
+    'Weddings, graduations and company functions each want a different tone.',
   districts: [
     {
       name: 'Waterkloof, Brooklyn and Lynnwood',
-      note: 'Weddings, engagement parties and milestone birthdays, often with a detailed suite and a premium finish.',
+      note: 'Weddings, engagement parties and milestone birthdays.',
     },
     {
       name: 'Centurion and Pretoria East',
@@ -131,13 +134,13 @@ const page: AreaPage = {
     },
     {
       title: 'Print-ready files',
-      body: 'We prepare files for your printer, with foil or emboss setup where needed. Printing is quoted separately. Native working files are not included in the price and can be quoted separately.',
+      body: 'We prepare files for your printer, with foil or emboss setup where needed. Printing is quoted separately.',
     },
   ],
   faqs: [
     {
       q: 'How much does a wedding invitation suite cost?',
-      a: 'Our invitation suite starts from R2,950 and the final price depends on how many pieces the suite needs. It includes the invitation concept and final artwork, RSVP and information card designs, a digital WhatsApp version and print-ready files. Printing is separate.',
+      a: `Our invitation suite starts ${randInline('invitation-suite')} and the final price depends on how many pieces the suite needs. It includes the invitation concept and final artwork, RSVP and information card designs, a digital WhatsApp version and print-ready files. Printing is separate.`,
     },
     {
       q: 'Is the design made from a template?',
@@ -156,9 +159,10 @@ const page: AreaPage = {
       a: 'As early as you can, once the date and venue are fixed. Allow time for design, proofs and printing, especially if you want foil or emboss.',
     },
   ],
+  faqHeading: 'Questions about wedding and event invitations',
   closingHeading: 'Tell us about your occasion',
   closing:
-    'Send the date, the number of guests and the pieces you need. We will confirm a fixed price, and you are welcome to come to the studio to look at samples.',
+    'Send the date, the number of guests and the pieces you need. We will confirm a fixed price, and you can arrange to come to the studio to talk it through.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/wedding-invitation-design-guide-south-africa', label: 'Wedding invitation design guide' },
     { href: '/creative-industry-blog-pretoria/how-to-prepare-files-for-print-south-africa', label: 'How to prepare artwork for print' },

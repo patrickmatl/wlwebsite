@@ -85,8 +85,9 @@ export function advertisedFloorBreach(
 ): { breached: boolean; advertised?: number; reason?: string } {
   if (total === null || !enquiryDetails) return { breached: false };
 
-  // Written by the pricing-page form as: listed at R2,500 / R2 500 / R2500.00
-  const m = /listed at\s*R\s*([\d][\d\s.,]*)/i.exec(enquiryDetails);
+  // Written by the pricing-page form as: listed at R2,500 / R2 500 / R2500.00, or with the card's own
+  // prefix: listed at From R8,980 / from R2,500 / Starting at R27,980
+  const m = /listed at\s*(?:(?:from|starting at)\s+)?R\s*([\d][\d\s.,]*)/i.exec(enquiryDetails);
   if (!m) return { breached: false };
 
   // Strip separators. A trailing ",00" or ".00" is cents, not thousands.

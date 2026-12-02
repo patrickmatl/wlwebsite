@@ -1,43 +1,30 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useSelectedLayoutSegments } from 'next/navigation';
 import Link from 'next/link';
 import { FiChevronRight } from 'react-icons/fi';
+import { breadcrumbTrail, showsBreadcrumb } from '@/lib/schema';
 
 const Breadcrumb = () => {
-  const pathname = usePathname();
-  
-  // Don't show breadcrumb on homepage
-  if (pathname === '/') return null;
+  // Guarded like every other client component that reads the pathname: this one
+  // sits in the root layout, so a throw here would take every page down.
+  const pathname = usePathname() ?? '/';
+  const layoutSegments = useSelectedLayoutSegments();
 
-  // The studio and the client portal are applications with their own
-  // navigation. A trail reading "Home / Studio / Contacts / f0e4a7d5-…" under
-  // every record is noise, and it is marketing-site furniture in a place no
-  // crawler goes — both areas are noindex.
-  if (pathname.startsWith('/studio') || pathname.startsWith('/portal')) return null;
+  // One rule decides this for the trail and for the JSON-LD (see showsBreadcrumb
+  // in lib/schema.ts). No trail on the homepage; none under a 404, where
+  // "Home / Web Design Pretoria" would dress a missing URL up as a real page;
+  // none in the studio and the portal, which have their own navigation; and
+  // none on the private /q/<token> and /i/<token> links, where the token would
+  // be printed into the page.
+  if (!showsBreadcrumb(pathname, layoutSegments)) return null;
 
-  const segments = pathname.split('/').filter((segment) => segment !== '');
-
-  // Only these intermediate paths are real routes. Anything else (e.g. the
-  // bare city segment of /pretoria/graphic-design) must render as plain text,
-  // otherwise the breadcrumb emits internal links that 404.
-  const LINKABLE_INTERMEDIATE = new Set([
-    '/pricing',
-    '/service-areas-pretoria',
-    '/creative-industry-blog-pretoria',
-    '/digital-marketing-services-pretoria',
-  ]);
-
-  const pathSegments = segments.map((segment, index) => {
-    const path = `/${segments.slice(0, index + 1).join('/')}`;
-    return {
-      name: segment.split('-').map(word =>
-        word === 'seo' ? 'SEO' : word === 'faq' ? 'FAQ' : word.charAt(0).toUpperCase() + word.slice(1)
-      ).join(' '),
-      path,
-      linkable: LINKABLE_INTERMEDIATE.has(path),
-    };
-  });
+  // Labels and "is this parent a real page" come from breadcrumbTrail(), the
+  // same helper the JSON-LD uses, so the trail and the schema always agree
+  // (and a -2026 slug reads 2027 in both). A parent that is not a real route
+  // (e.g. the bare city segment of /pretoria/graphic-design) renders as plain
+  // text, otherwise the breadcrumb emits internal links that 404.
+  const pathSegments = breadcrumbTrail(pathname);
 
   return (
     <nav aria-label="Breadcrumb" className="w-full bg-black/95 backdrop-blur-sm py-4 mt-20">
@@ -49,7 +36,7 @@ const Breadcrumb = () => {
           >
             Home
           </Link>
-          
+
           {pathSegments.map((segment, index) => (
             <div key={segment.path} className="flex items-center space-x-2">
               <FiChevronRight className="text-neutral-600 w-4 h-4" />

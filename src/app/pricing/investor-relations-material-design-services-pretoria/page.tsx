@@ -1,173 +1,81 @@
-"use client";
+import Link from 'next/link';
+import GetInTouchButton from '@/components/GetInTouchButton';
+import PackageCard from '@/components/PackageCard';
+import FaqSection from '@/components/FaqSection';
+import {
+  INVESTOR_RELATIONS_FAQS,
+  INVESTOR_RELATIONS_PACKAGES,
+} from '@/data/faqs/pricing-investor-relations';
 
-import Link from "next/link";
-import GetInTouchButton from "@/components/GetInTouchButton";
-import GetStartedButton from '@/components/GetStartedButton';
+/*
+  Server component. The package cards read name, price and what is included from
+  pricing.ts, and the FAQ section renders INVESTOR_RELATIONS_FAQS and builds the
+  FAQPage JSON-LD from that one array. Nothing on this page is typed twice.
 
-// Mirrors pricing.ts ir-deck-basic, investor-relations, ir-shareholder-report.
-// Client component: keep these strings in step with that file by hand.
-const pricing = [
-  {
-    name: "Basic Investor Deck",
-    price: "R5,000",
-    features: [
-      "Up to 15 slides",
-      "Professional layout & branding",
-      "1 revision round",
-      "Delivered in PPTX & PDF"
-    ]
-  },
-  {
-    name: "Comprehensive IR Pack",
-    price: "From R9,850",
-    features: [
-      "Up to 30 slides",
-      "Custom infographics & visuals",
-      "2 revision rounds",
-      "Print-ready PDF"
-    ]
-  },
-  {
-    name: "Premium Shareholder Report",
-    price: "R16,000",
-    features: [
-      "Up to 50 pages/slides",
-      "Advanced data visualization",
-      "Unlimited revisions (within scope)",
-      "Full print & digital formats"
-    ]
-  }
-];
+  Design only: no financial, legal or regulatory advice and no compliance claim.
 
-const faqs = [
-  { q: "What is investor relations material design?", a: "Investor relations material design involves creating professional, compliant, and visually engaging documents for communicating with shareholders, analysts, and stakeholders." },
-  { q: "Do you offer investor deck design in Pretoria?", a: "Yes, we offer investor deck and IR presentation design services in Pretoria and across South Africa." },
-  { q: "Can you design shareholder reports and updates?", a: "Absolutely. We design shareholder reports, quarterly updates, and annual results presentations for listed and private companies." },
-  { q: "How much does investor relations design cost?", a: "Our packages start from R5,000, with pricing based on complexity, number of slides/pages, and custom requirements." },
-  { q: "What is included in your IR design packages?", a: "Packages include custom layouts, branding, infographics, compliance checks, and revision rounds. See our pricing for details." },
-  { q: "Do you ensure compliance with JSE or global standards?", a: "Yes, we design with JSE and global IR best practices in mind, ensuring your materials are compliant and professional." },
-  { q: "Can you help with IPO or fundraising presentations?", a: "Yes, we design IPO roadshow decks, fundraising presentations, and investor pitch decks." },
-  { q: "Do you offer copywriting for IR materials?", a: "We offer copywriting and content refinement for financial and investor communications as an add-on service." },
-  { q: "How long does it take to design an investor deck?", a: "Turnaround is typically 3–10 days depending on scope and complexity. Rush delivery is available on request." },
-  { q: "Will my IR materials be editable after delivery?", a: "We deliver final print-ready and web-ready files. Native working files are not included in the price and can be quoted separately." },
-  { q: "Can you incorporate our company branding?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
-  { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
-  { q: "Is my financial data confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
-  { q: "Do you design for both digital and print?", a: "Yes, we provide both print-ready and digital versions of all IR materials." },
-  { q: "Can you visualize complex financial data?", a: "We specialize in clear, accurate visualizations of financial and operational data for IR audiences." },
-  { q: "Do you offer annual report design?", a: "Yes, we design annual reports, integrated reports, and sustainability reports for listed and private companies." },
-  { q: "Can you help with AGM or results presentations?", a: "We design AGM, interim, and results presentations for listed and private companies." },
-  { q: "Do you offer design for SENS or regulatory announcements?", a: "We can design supporting visuals for SENS and regulatory communications." },
-  { q: "What industries do you serve with IR design?", a: "We serve all sectors, including finance, mining, retail, tech, and more." },
-  { q: "Can you provide infographics for investor communications?", a: "Yes, we create custom infographics for key metrics, milestones, and financial highlights." },
-  { q: "Do you provide support for live investor events?", a: "We offer design and technical support for live investor calls, AGMs, and events in Pretoria and beyond." },
-  { q: "Can you redesign our existing IR materials?", a: "Yes, we can update, modernize, and improve your current IR documents and presentations." },
-  { q: "How do you ensure compliance with disclosure requirements?", a: "We work closely with your IR/legal team to ensure all content meets disclosure and compliance standards." },
-  { q: "Do you offer interactive or digital-first IR materials?", a: "We design interactive PDFs and digital-first IR materials for online distribution." },
-  { q: "What payment methods do you accept?", a: "We accept EFT, credit card, and other common payment options." },
-  { q: "Can you design IR materials for international investors?", a: "Yes, we design for both local and international investor audiences." },
-  { q: "Do you offer discounts for recurring or bulk projects?", a: "Yes, contact us for custom pricing on recurring or large-scale IR projects." },
-  { q: "Can you assist with investor fact sheets?", a: "We design concise, impactful investor fact sheets and tear sheets." },
-  { q: "Do you provide editable graphics and charts?", a: "Charts and graphics are delivered in the final files. Native editable versions are not included in the price and can be quoted separately." },
-  { q: "How do I start a project with you?", a: "Contact us via the form or Get In Touch button to discuss your IR design needs." },
-  { q: "Are your services available outside Pretoria?", a: "Yes, we serve clients across South Africa and internationally via remote collaboration." },
-  { q: "Can you help with investor presentations for roadshows?", a: "Yes, we design impactful roadshow presentations for investor engagement." },
-  { q: "Do you provide after-sales support?", a: "We offer limited after-sales support for minor tweaks and troubleshooting." },
-  { q: "Do you offer training on using IR presentations?", a: "We provide basic handover and guidance; full IR training can be arranged on request." },
-  { q: "Can you create presentations for M&A or corporate actions?", a: "Yes, we design for M&A, capital raising, and other corporate actions." },
-  { q: "How do you handle project communication?", a: "We communicate via email, phone, or video call for clear project updates and feedback." },
-  { q: "Can you sign an NDA for sensitive projects?", a: "Yes, we are happy to sign NDAs to ensure confidentiality and data security." },
-  { q: "What sets your Pretoria IR design apart?", a: "We combine local Pretoria insight with global IR best practices for exceptional results." },
-  { q: "Can you design IR materials for JSE-listed companies?", a: "Yes, we have experience designing for JSE-listed and private companies alike." },
-  { q: "Do you offer copyediting and proofreading?", a: "We can provide copyediting and proofreading for all IR materials as an add-on service." }
-];
+  The package cards show the catalogue's "includes" lines, which mention a master
+  file the client can reuse (owner decision D12). The copy on this page does not
+  repeat that wording, because hard rule 7 allows no editable-file promise outside
+  the cards. The FAQ comes last and is open (variant="list"), so every answer is
+  readable without a click.
+*/
+const PROSE =
+  'mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white';
 
 export default function InvestorRelationsMaterialDesignServicesPretoria() {
   return (
     <div className="min-h-screen bg-black text-white py-20 px-4 sm:px-6 lg:px-8">
       <section className="max-w-3xl mx-auto text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Investor Relations Material Design Services Pretoria</h1>
-        <p className="text-lg text-gray-300 mb-6">Professional design and copy for investor decks, shareholder updates, and financial communications. Impress your stakeholders with clear, compelling, and compliant presentations.</p>
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+          Investor Relations Material Design Services Pretoria
+        </h1>
+        <p className="text-lg text-gray-300 mb-6">
+          Design for investor decks, results presentations and shareholder reports. You supply the approved figures,
+          and we design the layout, charts and tables around them.
+        </p>
         <GetInTouchButton className="mx-auto" />
       </section>
-      <section className="max-w-5xl mx-auto mb-16">
-        <h2 className="text-2xl font-bold text-yellow-400 mb-8 text-center">Our Packages</h2>
+
+      <section aria-labelledby="packages-heading" className="max-w-5xl mx-auto mb-16">
+        <h2 id="packages-heading" className="text-2xl font-bold text-yellow-400 mb-8 text-center">
+          Packages and prices
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pricing.map((pkg) => (
-            <div key={pkg.name} className="bg-zinc-900 rounded-xl p-8 border border-yellow-500/20 hover:border-yellow-400/60 transition-all flex flex-col items-center">
-              <h3 className="text-xl font-bold text-yellow-300 mb-4">{pkg.name}</h3>
-              <div className="text-3xl font-extrabold text-yellow-400 mb-2">{pkg.price}</div>
-              <ul className="text-gray-300 text-left mb-6 space-y-2">
-                {pkg.features.map((f, i) => (
-                  <li key={i} className="flex items-start"><span className="text-yellow-400 mr-2">•</span>{f}</li>
-                ))}
-              </ul>
-              <GetStartedButton
-                packageName={pkg.name}
-                packagePrice={pkg.price}
-                service="Investor relations material"
-                className="mt-auto w-full"
-              />
-            </div>
+          {INVESTOR_RELATIONS_PACKAGES.map((pkg) => (
+            <PackageCard
+              key={pkg.id}
+              name={pkg.name}
+              price={pkg.price}
+              features={pkg.features}
+              service="Investor relations material"
+            />
           ))}
         </div>
       </section>
-      {/* FAQ - shown to every visitor; mirrors the FAQPage JSON-LD below */}
-      <section aria-label="Frequently Asked Questions" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Investor Relations Material Design Services FAQ</h2>
-        <dl className="not-prose mt-8 space-y-6">
-          {faqs.map((faq, i) => (
-            <div key={i} className="rounded-lg border border-zinc-800 bg-black/40 p-5">
-              <dt className="font-syne text-lg font-semibold text-white">{faq.q}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-neutral-300">{faq.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      {/* FAQ Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            'mainEntity': faqs.map(faq => ({
-              '@type': 'Question',
-              'name': faq.q,
-              'acceptedAnswer': {
-                '@type': 'Answer',
-                'text': faq.a
-              }
-            }))
-          })
-        }}
-      />
-      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
-      <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>What investors look for in your material</h2>
-        <p>Investors and analysts scan for the headline numbers, the strategy and the risks, usually in that order. Good design puts that information where it can be found quickly and keeps the document consistent from the first slide to the last footnote.</p>
+
+      <section aria-label="Service Detail" className={PROSE}>
+        <h2>How an investor relations project runs</h2>
         <ol>
           <li>Receive the approved content and figures from your finance team.</li>
           <li>Build a layout that gives key metrics and the strategy story clear priority.</li>
           <li>Design charts and tables so numbers are easy to compare.</li>
           <li>Revise against feedback from finance, legal or your company secretary, then deliver.</li>
         </ol>
-        <h2>Working with your finance team</h2>
-        <ul>
-          <li>Approved financial figures, supplied by you; we design them but do not produce or alter numbers</li>
-          <li>Your results calendar and presentation dates</li>
-          <li>Last period's deck or report, to keep continuity</li>
-          <li>The person who signs off on compliance wording</li>
-        </ul>
         <h2>Choosing a package</h2>
-        <p>The Basic Investor Deck suits a single presentation. The Comprehensive IR Pack covers a deck plus supporting material for a results cycle. The Premium Shareholder Report is for a full report to shareholders with charts, tables and long-form content.</p>
-        <h2>Related services</h2>
+        <p>
+          The investor deck suits a single presentation. The investor relations pack suits a full results
+          presentation. The premium shareholder report suits a printed or digital report to shareholders.
+        </p>
+        <h2>Other price lists</h2>
         <ul>
           <li><Link href="/pricing/annual-report-design-and-print-pretoria">Annual report design and print</Link></li>
           <li><Link href="/pricing/presentation-design-services-pretoria">Presentation design</Link></li>
           <li><Link href="/pricing/infographic-data-visualization-design-pretoria">Infographic and data visualisation</Link></li>
         </ul>
       </section>
+
+      <FaqSection heading="Investor relations questions" faqs={INVESTOR_RELATIONS_FAQS} variant="list" />
     </div>
   );
 }

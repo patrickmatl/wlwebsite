@@ -1,8 +1,13 @@
 import type { AreaPage } from '@/data/area-pages';
+import { includedFigure, rand, randInline } from '@/data/faqs/catalogue';
+
+/** "6", read from the catalogue line "adapted across 6 standard ad sizes" so the copy cannot drift. */
+const AD_SIZES = includedFigure('banner-ad-set', /across (\d+) standard ad sizes/i);
 
 /**
- * Banner design, Pretoria: pull-up and roll-up banners (R1,450) and web and
- * display banner ad sets (R2,450). In person at the studio, remote elsewhere.
+ * Banner design, Pretoria: pull-up banners and web and display banner ad
+ * sets. Every price and the ad-size count are read from the catalogue
+ * (pullup-banner, banner-ad-set). In person at the studio, remote elsewhere.
  * Printing and banner stands are bought from suppliers and quoted separately.
  * Do not copy this entry for another city.
  */
@@ -16,22 +21,22 @@ const page: AreaPage = {
   linkLabel: 'Pull-up and web banner design in Pretoria',
   metaTitle: 'Pull-Up & Web Banner Design Pretoria | WL CreationX',
   metaDescription:
-    'Pull-up banner design R1,450 and web and display banner ad sets R2,450 in Pretoria. Print-ready artwork at full size, and ads in every standard Google and Meta size.',
+    `Pull-up banner design in Pretoria at ${rand('pullup-banner')}, with print-ready artwork at full size. Web banner ad sets at ${rand('banner-ad-set')}, covering Google and Meta ad sizes.`,
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'Pull-Up and Web Banner Design in Pretoria',
   lead:
-    'WL CreationX designs banners for events and for the web from the studio in Waterkloof Glen, Pretoria: pull-up banners for exhibitions, receptions and shows, and web banner ad sets in every standard size for Google and Meta campaigns. The artwork is prepared for your printer or ad platform, so it can go straight into production.',
+    `WL CreationX designs banners for events and for the web from the studio in Waterkloof Glen, Pretoria: pull-up banners for exhibitions, receptions and shows, and web banner ad sets in ${AD_SIZES} standard sizes covering the Google and Meta specification sizes. The artwork is prepared for your printer or ad platform.`,
   ctaLabel: 'Get a banner design quote',
   quickFacts: [
-    { label: 'Pull-up banner', value: 'R1,450' },
-    { label: 'Web banner ad set', value: 'R2,450, 6 sizes' },
+    { label: 'Pull-up banner', value: rand('pullup-banner') },
+    { label: 'Web banner ad set', value: `${rand('banner-ad-set')}, ${AD_SIZES} sizes` },
     { label: 'Studio', value: 'Waterkloof Glen, Pretoria' },
   ],
   introHeading: 'Two kinds of banner, two very different jobs',
   intro: [
     'A pull-up banner is read standing up, at arm\'s length or across a hall, by people who are walking past. It has to say one thing clearly and be remembered. A web banner ad is read in a fraction of a second on a screen full of other things. It has to earn a click. Both fail when they try to say too much.',
     'We design pull-up banners around a single message, a strong image and a clear call to action, with text sized for the viewing distance and the important content kept above the point where the stand base and floor reflections get in the way. We prepare the artwork at full size for print.',
-    'For the web, we adapt one campaign concept across six standard ad sizes, covering the Google and Meta specification sizes, with two rounds of changes. Static banners are included, and animated HTML5 versions are quoted separately. The studio is in Pretoria, and clients elsewhere in South Africa work with us by video call and email.',
+    `For the web, we adapt one campaign concept across ${AD_SIZES} standard ad sizes, covering the Google and Meta specification sizes, with two rounds of changes. Static banners are included, and animated HTML5 versions are quoted separately. The studio is in Pretoria, and clients elsewhere in South Africa can work with us by video call and email.`,
   ],
   servicesHeading: 'What we design',
   servicesIntro:
@@ -49,7 +54,7 @@ const page: AreaPage = {
       title: 'Web and display banner ad set',
       priceId: 'banner-ad-set',
       body:
-        'One campaign concept adapted across six standard ad sizes, covering Google and Meta specification sizes, with the final ad files in the sizes each platform needs and two revision rounds. Static banners only; animated versions are quoted separately.',
+        `One campaign concept adapted across ${AD_SIZES} standard ad sizes, covering Google and Meta specification sizes, with the final ad files in the sizes each platform needs and two revision rounds. Static banners only; animated versions are quoted separately.`,
       href: '/pricing/marketing-materials-pretoria',
       linkLabel: 'Marketing materials prices',
     },
@@ -57,7 +62,7 @@ const page: AreaPage = {
       title: 'Signage and wall graphics',
       priceId: 'signage',
       body:
-        'For permanent displays, our signage design starts from R1,560 and wall graphics from R4,850.',
+        `For permanent displays, our signage design is priced ${randInline('signage')} and wall graphics ${randInline('office-branding')}.`,
       href: '/signage-design-pretoria',
       linkLabel: 'Signage design',
     },
@@ -70,17 +75,17 @@ const page: AreaPage = {
       linkLabel: 'Google Ads management',
     },
   ],
-  districtsHeading: 'Who we design banners for in Pretoria',
+  districtsHeading: 'Banner needs across Pretoria',
   districtsIntro:
-    'The kinds of banners we are asked for, by part of the city.',
+    'Expo halls, shopping centres, campuses and conference venues each use banners in their own way.',
   districts: [
     {
       name: 'Menlyn and Pretoria East',
       note: 'Corporate stands at expos and conferences, and retail promotions in shopping centres.',
     },
     {
-      name: 'Centurion and Midrand',
-      note: 'Trade exhibitions at nearby venues, with banners for stands, registration desks and show launches.',
+      name: 'Centurion',
+      note: 'Trade exhibitions at venues around Centurion, with banners for stands, registration desks and show launches.',
     },
     {
       name: 'Hatfield and the university area',
@@ -123,7 +128,7 @@ const page: AreaPage = {
     },
     {
       title: 'Concept',
-      body: 'We design the banner and show it at scale, so you can judge legibility from a distance.',
+      body: 'We design the banner for the distance it will be read from and send it to you for review.',
     },
     {
       title: 'Refinement',
@@ -131,17 +136,17 @@ const page: AreaPage = {
     },
     {
       title: 'Print and ad files',
-      body: 'You receive print-ready artwork at full size, or final ad files in the sizes each platform needs. Native working files are not included in the price and can be quoted separately.',
+      body: 'You receive print-ready artwork at full size, or final ad files in the sizes each platform needs.',
     },
   ],
   faqs: [
     {
       q: 'How much does pull-up banner design cost?',
-      a: 'R1,450 for one design, with print-ready artwork at full size. Additional designs are quoted per design. Printing and the stand are bought from a supplier and quoted separately.',
+      a: `${rand('pullup-banner')} for one design, with print-ready artwork at full size. Additional designs are quoted per design. Printing and the stand are bought from a supplier and quoted separately.`,
     },
     {
       q: 'What sizes do web banners come in?',
-      a: 'Our ad set covers six standard ad sizes, including the Google and Meta specification sizes, delivered as the final files each platform needs. Static banners are included, and animated versions are quoted separately.',
+      a: `Our ad set covers ${AD_SIZES} standard ad sizes, including the Google and Meta specification sizes, delivered as the final files each platform needs. Static banners are included, and animated versions are quoted separately.`,
     },
     {
       q: 'Do you print the banners?',
@@ -153,7 +158,7 @@ const page: AreaPage = {
     },
     {
       q: 'Can you design outside Pretoria?',
-      a: 'Yes. We work with clients across South Africa by video call and email.',
+      a: 'Yes. We can work with clients across South Africa by video call and email.',
     },
   ],
   closingHeading: 'Tell us about your banner',

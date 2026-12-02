@@ -16,11 +16,11 @@ const page: AreaPage = {
   linkLabel: 'Graphic design for Bloemfontein businesses',
   metaTitle: 'Graphic Design for Bloemfontein Firms | WL CreationX',
   metaDescription:
-    'Pretoria design studio working remotely with Bloemfontein law firms, agribusinesses and schools: identities, websites, packaging and reports. Fixed quotes.',
+    'Identities, websites, packaging and reports for Bloemfontein law firms, agribusinesses and schools, designed remotely from our Pretoria studio.',
   eyebrow: 'Bloemfontein · served remotely from Pretoria',
   h1: 'Graphic Design for Bloemfontein Businesses',
   lead:
-    'WL CreationX is a graphic design studio in Pretoria. We work with Bloemfontein law practices, agricultural businesses, schools and owner-run companies by video call, WhatsApp and email, and send finished print down the N1 by courier or straight to your own printer.',
+    'WL CreationX is a graphic design studio in Pretoria. Bloemfontein law practices, agricultural businesses, schools and owner-run companies can brief us by video call, WhatsApp and email, and finished print goes down the N1 by courier or straight to your own printer.',
   ctaLabel: 'Ask for a Bloemfontein quote',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria, not Bloemfontein' },
@@ -30,10 +30,10 @@ const page: AreaPage = {
   introHeading: 'A city of courts, campuses and farm country',
   intro: [
     'Bloemfontein is the judicial capital of South Africa. The Supreme Court of Appeal sits here, along with the Free State High Court and the provincial government, so the city has a deep bench of attorneys, advocates and the firms that support them. Add the University of the Free State, the Central University of Technology and a ring of agricultural towns that buy their seed, equipment and advice through the city, and you get a market that values documents that read clearly far more than design that shouts.',
-    'That suits the way we work. Much of what Bloemfontein clients ask for is paper-heavy: practice stationery, company profiles, product catalogues for agricultural suppliers, annual reports for member organisations. These jobs are mostly about getting typography, structure and print specifications right, and none of that needs us in the same room as you.',
+    'That suits the way we work. Much of the design a Bloemfontein business needs is paper-heavy: practice stationery, company profiles, product catalogues for agricultural suppliers, annual reports for member organisations. These jobs are mostly about getting typography, structure and print specifications right, and none of that needs us in the same room as you.',
     'So we will be straight about the arrangement. Our only studio is in Waterkloof Glen, Pretoria, and we have no office or representative in Bloemfontein. Briefings and reviews happen on a video call or over WhatsApp, proofs come to you as marked-up PDFs, and the designer you speak to on the first call is the one who does the work. We have been running the studio since 2013, and the rates below are the ones on our public price list.',
   ],
-  servicesHeading: 'Work we do for Bloemfontein clients',
+  servicesHeading: 'Design services for Bloemfontein businesses',
   servicesIntro:
     'Chosen for the kinds of business that make up the Bloemfontein economy. Each card links to the full description and the current price.',
   services: [
@@ -41,7 +41,7 @@ const page: AreaPage = {
       title: 'Identities for legal and professional practices',
       priceId: 'ci-2',
       body:
-        'Letterheads that survive being photocopied into a court bundle, business cards, email signatures, compliment slips and a logo that looks right engraved on a brass plate as well as on a screen. Designed as one set so every partner sends out the same thing.',
+        'Letterheads that survive being photocopied into a court bundle, business cards, email signatures and a logo that looks right engraved on a brass plate as well as on a screen. Designed as one set so every partner sends out the same thing.',
       href: '/branding-solutions-pretoria',
       linkLabel: 'Branding solutions for practices',
     },
@@ -65,7 +65,7 @@ const page: AreaPage = {
       title: 'Six-page business websites',
       priceId: 'website-6',
       body:
-        'Enough room for a practice to list its areas of law, or for a supplier to give each product line its own page. Mobile-first, quick to load on a rural connection, and with the basic search set-up done before launch.',
+        'Enough room for a practice to list its areas of law, or for a supplier to give each product line its own page. The package includes responsive design, SEO setup and analytics, and content management.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website packages',
     },
@@ -81,18 +81,18 @@ const page: AreaPage = {
       title: 'Logos with four concepts',
       priceId: 'logo-4',
       body:
-        'For a new practice, a family business taking on a second generation, or a guest farm that has never had a proper mark. Four directions to choose from, two rounds of changes, and vector files that belong to you.',
-      href: '/pricing/graphic-design-pretoria',
+        'For a new practice, a family business taking on a second generation, or a guest farm that has never had a proper mark. Four directions to choose from, two rounds of changes and print-ready files.',
+      href: '/logo-design-pretoria',
       linkLabel: 'Logo design packages',
     },
   ],
-  districtsHeading: 'Bloemfontein business areas we design for',
+  districtsHeading: 'Where Bloemfontein’s businesses are based',
   districtsIntro:
-    'We know these areas from client briefs and research, not from walking past every week. A short description of where you trade still helps us design for the people who will see the work.',
+    'We know these areas from research, not from walking past every week. A short description of where you trade still helps us design for the people who will see the work.',
   districts: [
     {
       name: 'Bloemfontein CBD',
-      note: 'The courts, provincial departments and the legal and accounting firms clustered around them. Practice identities, tender documents and formal print make up most requests.',
+      note: 'The courts, provincial departments and the legal and accounting firms clustered around them. Practice identities, tender documents and formal print are the usual needs here.',
     },
     {
       name: 'Westdene & Second Avenue',
@@ -130,7 +130,7 @@ const page: AreaPage = {
     {
       name: 'Schools and education providers',
       body:
-        'Parents compare prospectuses side by side. Real photographs of your own learners and grounds, a clear fee and admissions section and a crest redrawn as clean vector artwork do more for enrolment than decoration.',
+        'Parents compare prospectuses side by side. Real photographs of your own learners and grounds, a clear fee and admissions section and a crest redrawn as clean artwork do more for enrolment than decoration.',
     },
     {
       name: 'Guest farms and hospitality on the N1',
@@ -139,11 +139,11 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How a project with a Bloemfontein client runs',
+  processHeading: 'How a Bloemfontein project runs',
   process: [
     {
       title: 'First conversation on video',
-      body: 'A call of about an hour on Teams, Zoom or Google Meet, or a WhatsApp call if that is easier. Share your screen to show us existing material, or send photographs of your premises and vehicles beforehand. A written scope and a fixed quote follow by email.',
+      body: 'A video call of about an hour, or a WhatsApp call if that is easier. Share your screen to show us existing material, or send photographs of your premises and vehicles beforehand. A written scope and a fixed quote follow by email.',
     },
     {
       title: 'Concepts as annotated PDFs',
@@ -151,32 +151,32 @@ const page: AreaPage = {
     },
     {
       title: 'Print specification agreed early',
-      body: 'If a Bloemfontein printer is producing the job, we ask for their file requirements before final artwork so bleed, colour profile and paper are right first time. If we arrange the printing in Pretoria, we tell you the courier lead time when we quote.',
+      body: 'If a Bloemfontein printer is producing the job, we ask for their file requirements before final artwork so bleed, colour profile and paper are right first time. If we arrange the printing through a trade printer, we tell you the courier lead time when we quote.',
     },
     {
       title: 'Delivery and file hand-over',
-      body: 'Finished print arrives by courier, or your printer receives press-ready files directly. Websites go live online. You keep every source file, so future updates are simple.',
+      body: 'Finished print arrives by courier, or your printer receives press-ready files directly. Websites go live online.',
     },
   ],
   faqs: [
     {
       q: 'Is there a WL CreationX office in Bloemfontein?',
-      a: 'No. We have a single studio, in Waterkloof Glen, Pretoria, and no office, phone line or staff in Bloemfontein. Everything for Bloemfontein clients is handled remotely by the same people who work on our Pretoria jobs.',
+      a: 'No. We have a single studio, in Waterkloof Glen, Pretoria, and no office, phone line or staff in Bloemfontein. Everything for a Bloemfontein project is handled remotely by the same people who work on our Pretoria jobs.',
     },
     {
       q: 'Can you come to Bloemfontein for a meeting or a photo shoot?',
-      a: 'Only by arrangement. We work with Bloemfontein clients remotely as standard. A meeting or shoot in the city involves travel, which has a cost that we quote and agree with you first. Most clients keep the project online and send us photographs or use a local photographer.',
+      a: 'Only by arrangement. Bloemfontein projects run remotely as standard. A meeting or shoot in the city involves travel, which has a cost that we quote and agree with you first. You can keep the project online, send us photographs or use a local photographer.',
     },
     {
       q: 'Can our usual Bloemfontein printer print the work?',
-      a: 'Yes. We supply press-ready PDFs to your printer’s specification and can deal with them directly about file questions. Alternatively we arrange printing in Pretoria and courier the finished job to you.',
+      a: 'Yes. We supply press-ready PDFs to your printer’s specification and can deal with them directly about file questions. Alternatively we arrange printing through a trade printer in Gauteng and courier the finished job to you. Printing is quoted separately.',
     },
     {
       q: 'Do you design within legal practice advertising rules?',
       a: 'We design to the rules you give us. Tell us at the start which professional body governs your practice and send any guidance you have, and we will lay out stationery and the website within it.',
     },
     {
-      q: 'Can you design packaging that meets labelling requirements for agricultural products?',
+      q: 'Can you lay out the labelling information agricultural products carry?',
       a: 'We design the layout so the required information fits clearly and in the right place. The content itself, such as registration numbers, ingredients and claims, has to come from you or your regulatory adviser, and we check it is reproduced exactly.',
     },
     {

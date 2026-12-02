@@ -2,7 +2,7 @@
  * REAL Google Business Profile review data.
  *
  * Source: the verified GBP for WL CreationX, Park Lane West Building,
- * 194 Bancor Ave, Waterkloof Glen, Pretoria (checked 2026-08-25).
+ * 194 Bancor Ave, Waterkloof Glen, Pretoria (checked 2026-12-01).
  * Rating and count are read from that profile — never invented, never rounded
  * up. If they drift, update here.
  *
@@ -36,7 +36,8 @@ export const GOOGLE_REVIEWS = {
    * this studio's 40 — so this link is worth getting exactly right.
    */
   writeReviewUrl: 'https://maps.google.com/?cid=11662630280010273748',
-  lastChecked: '2026-08-25',
+  /** Re-read from the live Business Profile on 2026-12-01: 4.9 stars, 40 reviews (37 five-star, 3 four-star). */
+  lastChecked: '2026-12-01',
 } as const;
 
 export type Testimonial = {

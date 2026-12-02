@@ -1,4 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
+import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * Video editing, Durban. Served REMOTELY from the Pretoria studio: the footage
@@ -14,22 +15,22 @@ const page: AreaPage = {
   linkLabel: 'Video editing services in Durban',
   metaTitle: 'Video Editing Services Durban | WL CreationX',
   metaDescription:
-    'Video editing for Durban and Umhlanga companies, event teams and creators from R1,950: upload the footage, we cut, grade and caption it. Run remotely from the Pretoria studio.',
+    `Video editing for Durban and Umhlanga ${randInline('video-edit-only')}: port safety videos, event highlights and corporate messages cut from footage you upload.`,
   eyebrow: 'Durban & KwaZulu-Natal · remote from Pretoria',
   h1: 'Video Editing Services in Durban',
   lead:
-    'WL CreationX edits video for companies, event teams and creators in Durban, Umhlanga and the surrounding metro: corporate communications, event highlights, operational and safety videos and social content. You upload the footage, we cut, grade and caption it, and you review online. The studio is in Pretoria, so Durban projects run remotely.',
+    'WL CreationX edits video for companies, event teams and creators in Durban, Umhlanga and the surrounding metro: corporate communications, event highlights, operational and safety videos and social content. You upload the footage, we cut and grade it, and you review online. The studio is in Pretoria, so Durban projects run remotely.',
   ctaLabel: 'Get a Durban editing quote',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria only' },
     { label: 'How we work', value: 'Upload, review online' },
-    { label: 'Edit-only from', value: 'R1,950' },
+    { label: 'Edit-only', value: rand('video-edit-only') },
   ],
   introHeading: 'Video for a port, a coastline and a busy events calendar',
   intro: [
     'Durban\'s video work has its own character. There is a corporate community in Umhlanga and the city that wants polished messages and results films. There is a port and a logistics industry that needs clear operational and safety videos. There is a calendar of events, conferences and festivals that produce a great deal of footage and very little finished material, and a growing number of creators and small businesses filming for social platforms.',
-    'We edit for all of these. A logistics company can send footage of a process and receive a safety video with on-screen steps. An event team can send a day of recordings and receive a highlights reel the following week. A business can turn a morning of filming into a month of vertical clips, with captions and subtitles.',
-    'Everything is run from our Pretoria studio. Footage comes by file-transfer link, we send a private link back to each cut, and your comments are tied to exact moments in the film.',
+    'We edit for all of these. A logistics company can send footage of a process and receive a safety video with on-screen steps. An event team can send a day of recordings and receive a highlights reel. A business can turn a morning of filming into a set of vertical clips for its social channels.',
+    'Everything is run from our Pretoria studio. Footage comes by file-transfer link, we send a link back to each cut, and you note your changes against exact moments in the film.',
   ],
   servicesHeading: 'Video services for Durban clients',
   servicesIntro:
@@ -39,7 +40,7 @@ const page: AreaPage = {
       title: 'Edit-only and post production',
       priceId: 'video-edit-only',
       body:
-        'You upload the footage and we cut and grade it. The quote depends on the length and amount of footage and is confirmed before we start.',
+        'Send the footage and we cut and grade it. The quote depends on how long it is and how much there is, and we confirm it before we start.',
       href: '/video-editing-services-pretoria',
       linkLabel: 'Video editing services',
     },
@@ -47,7 +48,7 @@ const page: AreaPage = {
       title: 'Short-form social video edits',
       priceId: 'social-video-pack',
       body:
-        'Four vertical videos of up to 60 seconds each, with captions, on-screen text, licensed music and exports for every platform.',
+        'A pack of four vertical videos of up to 60 seconds each, with captions, on-screen text and licensed music, exported for every platform.',
       href: '/pricing/social-media-pretoria',
       linkLabel: 'Social media pricing',
     },
@@ -55,7 +56,7 @@ const page: AreaPage = {
       title: 'Extra social cutdowns',
       priceId: 'video-extra-cutdowns',
       body:
-        'Vertical 9:16 versions of a finished event or corporate film for Reels, TikTok and Shorts.',
+        'Vertical 9:16 versions of a finished event or corporate film, cut for Reels and TikTok.',
       href: '/videography-services-pretoria',
       linkLabel: 'Videography services',
     },
@@ -70,7 +71,7 @@ const page: AreaPage = {
   ],
   districtsHeading: 'Where Durban\'s video comes from',
   districtsIntro:
-    'All served remotely. The kinds of footage we expect from each part of the city.',
+    'Port safety videos, event highlights and corporate messages each need a different cut.',
   districts: [
     {
       name: 'Umhlanga and La Lucia',
@@ -117,46 +118,47 @@ const page: AreaPage = {
   process: [
     {
       title: 'Brief by call or email',
-      body: 'We agree the purpose, length, platforms and deadline.',
+      body: 'We agree the purpose, length and platforms, and note your deadline.',
     },
     {
       title: 'Upload the footage',
-      body: 'Send the original files through a transfer link, with a note of what matters most.',
+      body: 'Send the original files through a transfer link and list the moments that matter.',
     },
     {
       title: 'Review online',
-      body: 'A private link to the first cut, with comments tied to timecodes. Changes come from one consolidated list.',
+      body: 'We send the first cut as a link. Your changes, noted against timecodes, go into one consolidated list.',
     },
     {
       title: 'Final files',
-      body: 'The finished video in the formats you need. Native project files are not included in the price and can be quoted separately.',
+      body: 'We export the finished video for the platforms you will use.',
     },
   ],
   faqs: [
     {
       q: 'Do you have an office in Durban?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue, and nobody on our team is based in KwaZulu-Natal. Editing is done remotely, by email, phone and video call.',
+      a: 'No. We have one studio, on Bancor Avenue in Pretoria, and nobody on our team is based in KwaZulu-Natal. Editing is done remotely, by email, phone and video call.',
     },
     {
       q: 'How much does video editing cost?',
-      a: 'Edit-only and post production starts from R1,950, confirmed before we start. Four short vertical social videos are R4,850, extra cutdowns start at R1,150 and subtitles from R850.',
+      a: `Edit-only and post production starts ${randInline('video-edit-only')} and is confirmed before we start. The social pack of four short vertical videos is ${rand('social-video-pack')}, and extra cutdowns start ${randInline('video-extra-cutdowns')}.`,
     },
     {
-      q: 'Can you edit event footage quickly?',
-      a: 'Tell us the deadline at the start and we confirm what is possible when we confirm the price.',
+      q: 'Can you edit event footage to a deadline?',
+      a: 'Tell us the date when you brief us. The schedule is confirmed once the 50% deposit books the job.',
     },
     {
       q: 'Do you film in Durban as well?',
-      a: 'Filming outside Pretoria is by arrangement, and travel is costed and agreed with you before anything is booked.',
+      a: 'Only by arrangement. Filming outside Pretoria is booked once travel has been costed and agreed with you.',
     },
     {
       q: 'What formats do I receive?',
-      a: 'The final video exported for the platforms you need. Native project files are not included in the price and can be quoted separately.',
+      a: 'The final video exported for the platforms you need.',
     },
   ],
+  faqHeading: 'Questions about video editing in Durban',
   closingHeading: 'Tell us about your video',
   closing:
-    'Send the length and amount of footage, where it will be shown and your deadline. We will confirm a fixed quote and set up the upload.',
+    'Tell us what the footage covers, how long the finished video should be and your deadline. We will confirm a fixed quote and send an upload link.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
     { href: '/creative-industry-blog-pretoria/how-to-prepare-footage-for-video-editing', label: 'How to prepare footage for editing' },

@@ -1,13 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { PRESENTATION_META_DESCRIPTION } from '@/data/faqs/pricing-presentation';
 
+// The description is built from pricing.ts, so it cannot quote a price the catalogue does not hold.
 export const metadata: Metadata = {
   title: 'Presentation Design Services Pretoria',
-  description: 'Presentation design in Pretoria from R3,500. Custom PowerPoint, Keynote and Google Slides decks with branding, infographics and clear data visualisation.',
+  description: PRESENTATION_META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/presentation-design-services-pretoria' },
   openGraph: {
     title: 'Presentation Design Services Pretoria',
-    description: 'Presentation design in Pretoria from R3,500. Custom PowerPoint, Keynote and Google Slides decks with branding, infographics and clear data visualisation.',
+    description: PRESENTATION_META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/presentation-design-services-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

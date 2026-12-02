@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Photography Pricing Pretoria',
-  description: 'Professional photography packages in Pretoria from R3,850. One-hour to half-day shoots with edited images, online gallery delivery and commercial use rights.',
+  description: META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/photography-pretoria' },
   openGraph: {
     title: 'Photography Pricing Pretoria',
-    description: 'Professional photography packages in Pretoria from R3,850. One-hour to half-day shoots with edited images, online gallery delivery and commercial use rights.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/photography-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

@@ -1,19 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION, META_TITLE, PAGE_URL } from './content';
 
 export const viewport = sharedViewport;
 
+// The prices in the title and description are read from pricing.ts in ./content, so they cannot drift from the page.
 export const metadata: Metadata = {
-  title: 'Packaging Design Pretoria | From R4,850',
-  description: 'Packaging design in Pretoria: labels from R4,850, cartons R4,850, 3–5 product ranges R9,850. Built on your printer’s dieline, print-ready files you own.',
+  title: META_TITLE,
+  description: META_DESCRIPTION,
   alternates: {
-    canonical: 'https://wlcreationx.co.za/pricing/packaging-design-pretoria',
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'Packaging Design Pretoria | From R4,850',
-    description: 'Packaging design in Pretoria: labels from R4,850, cartons R4,850, 3–5 product ranges R9,850. Built on your printer’s dieline, print-ready files you own.',
-    url: 'https://wlcreationx.co.za/pricing/packaging-design-pretoria',
+    title: META_TITLE,
+    description: META_DESCRIPTION,
+    url: PAGE_URL,
     siteName: 'WL CreationX',
     locale: 'en_ZA',
     type: 'website',

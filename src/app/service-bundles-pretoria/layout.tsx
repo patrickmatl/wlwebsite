@@ -1,18 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
+// The page H1 is "Brand Packages and Bundles in Pretoria". The title keeps to 53
+// characters with the " | WL CreationX" suffix the root layout adds.
 export const metadata: Metadata = {
-  title: 'Service Bundles & Packages Pretoria',
-  description: 'Bundled design packages from WL CreationX in Pretoria: logo design from R2,080 and custom websites from R8,980, with clear deliverables and delivery times.',
+  title: 'Brand Packages & Bundles Pretoria 2027',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/service-bundles-pretoria',
   },
   openGraph: {
-    title: 'Service Bundles & Packages Pretoria',
-    description: 'Bundled design packages from WL CreationX in Pretoria: logo design from R2,080 and custom websites from R8,980, with clear deliverables and delivery times.',
+    title: 'Brand Packages & Bundles Pretoria 2027 | WL CreationX',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/service-bundles-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

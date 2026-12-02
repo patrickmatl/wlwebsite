@@ -6,6 +6,7 @@ import ClientRootWrapper from '@/components/ClientRootWrapper';
 import { IN_PERSON_AREAS, WEB_DESIGN_AREAS } from '@/data/area-pages';
 import Breadcrumb from '@/components/Navigation/Breadcrumb';
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
+import PageMetaJsonLd from '@/components/PageMetaJsonLd';
 import DeferredUI from '@/components/DeferredUI';
 import RelatedGuides from '@/components/RelatedGuides';
 import { BUSINESS, LOCAL_BUSINESS } from '@/data/business';
@@ -36,12 +37,15 @@ const syne = Syne({
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.url),
   title: {
-    default: 'WL CreationX | Graphic Design Company Pretoria',
+    default: 'Graphic Design Company in Pretoria | WL CreationX',
     template: '%s | WL CreationX',
   },
   description:
     'WL CreationX is a Pretoria graphic design company offering branding, logo design, web design, videography, photography and digital marketing for clients across South Africa.',
   applicationName: 'WL CreationX',
+  // One manifest link on every page. The layout used to add its own <link> as well, so the
+  // homepage (which sets this key itself) carried two.
+  manifest: '/site.webmanifest',
   openGraph: {
     siteName: 'WL CreationX',
     locale: 'en_ZA',
@@ -100,17 +104,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${syne.variable}`} suppressHydrationWarning>
+    <html lang="en-ZA" className={`${spaceGrotesk.variable} ${syne.variable}`} suppressHydrationWarning>
+      {/* Next adds the charset and the manifest link itself. A second <meta charSet> here was
+          printed on every page, and the fonts are self-hosted by next/font, so they need no
+          preconnect to Google. */}
       <head>
-        <meta charSet="utf-8" />
         <meta name="google-site-verification" content="jc8_wF_WjX96VJLj227cbJCEpeseZ-k9U7XSupr4QMw" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        {/** Font preconnects */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="bg-black text-white font-space-grotesk" suppressHydrationWarning>
         <script
@@ -123,6 +125,7 @@ export default function RootLayout({
         />
         <ClientRootWrapper areaLinks={[...IN_PERSON_AREAS, ...WEB_DESIGN_AREAS.filter((a) => a.coverage === 'in-person')].map((a) => ({ href: `/${a.slug}`, label: a.linkLabel }))}>
           <BreadcrumbJsonLd />
+          <PageMetaJsonLd />
           <main className="flex min-h-[100svh] flex-col bg-[#0A0A0A] text-white">
             {/* No Suspense here: a boundary around every page lets the shell
                 stream before the page runs, so notFound() can no longer set a

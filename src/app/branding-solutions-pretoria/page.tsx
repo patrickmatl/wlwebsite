@@ -3,12 +3,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import CaseStudies from '@/components/CaseStudies';
 import { BUSINESS } from '@/data/business';
-import { findPriceItem, formatPrice, type PriceItem } from '@/data/pricing';
+import { findPriceItem, formatPrice, STANDARD_INCLUSIONS, type PriceItem } from '@/data/pricing';
 
 /*
-  Every figure in the new copy below is read from pricing.ts rather than typed,
-  so the page and the quote agent cannot drift apart. A missing id fails the
-  build instead of quietly printing "undefined" on a live page.
+  Every price on this page, the card titles and the list of what each package includes,
+  the comparison table, the counts the copy quotes (concepts, revision rounds, patterns),
+  the Startup brand package answer and the ownership sentence are read from pricing.ts
+  rather than typed, so the page and the quote agent cannot drift apart. A missing id, or
+  a catalogue line this page cannot read, fails the build instead of quietly printing
+  "undefined" or a stale table on a live page.
 */
 function priceItem(id: string): PriceItem {
   const item = findPriceItem(id);
@@ -25,31 +28,76 @@ const PACKAGE_IDS = [
   'brand-illustrative-extended',
 ] as const;
 
+/* Catalogue prices as the rest of the site writes them (R9,999). formatPrice puts a no-break space in the thousands, so this puts a comma there instead. */
+const money = (item: Pick<PriceItem, 'amount' | 'unit'>) =>
+  formatPrice(item).replace(/(\d)[\u00a0\u202f ](\d{3})/g, '$1,$2');
+
 const PACKAGES = PACKAGE_IDS.map(priceItem);
-const [STD_ESS, STD_BASIC, STD_EXT, ILL_ESS, ILL_BASIC, ILL_EXT] = PACKAGES.map(formatPrice);
-const GUIDELINES = formatPrice(priceItem('brand-guidelines'));
-const LOGO_REDRAW = formatPrice(priceItem('logo-redraw'));
-const LOGO_FROM = formatPrice(priceItem('logo-2'));
-const EXTRA_ROUND = formatPrice(priceItem('extra-revision'));
+const [STD_ESS, STD_BASIC, STD_EXT, ILL_ESS, ILL_BASIC, ILL_EXT] = PACKAGES.map(money);
+const GUIDELINES = money(priceItem('brand-guidelines'));
+const LOGO_REDRAW = money(priceItem('logo-redraw'));
+const LOGO_FROM = money(priceItem('logo-2'));
+const EXTRA_ROUND = money(priceItem('extra-revision'));
+const COMPANY_PROFILE = money(priceItem('company-profile'));
+
+/*
+  The Startup brand package is a catalogue bundle (id bundle-startup), published on
+  /service-bundles-pretoria. The FAQ answer below uses its name, its price and its
+  contents exactly as the catalogue has them: the only change is a lower-case first
+  letter on each item so that the list reads inside a sentence.
+*/
+const STARTUP = priceItem('bundle-startup');
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const STARTUP_CONTENTS =
+  STARTUP.includes.length > 1
+    ? `${STARTUP.includes.slice(0, -1).map(lowerFirst).join(', ')} and ${lowerFirst(STARTUP.includes[STARTUP.includes.length - 1])}`
+    : STARTUP.includes.map(lowerFirst).join('');
+
+/* The STANDARD_INCLUSIONS ownership sentence, word for word. It is the only ownership wording this site may use. */
+const OWNERSHIP = STANDARD_INCLUSIONS.find((line) => line.startsWith('You own the artwork'));
+if (!OWNERSHIP) throw new Error('branding-solutions-pretoria: the ownership line is missing from STANDARD_INCLUSIONS');
 
 const PAGE_URL = 'https://wlcreationx.co.za/branding-solutions-pretoria';
 
-/* What each tier adds, in the order the cards show it. */
-const COMPARISON: Array<{ feature: string; tiers: [boolean, boolean, boolean] }> = [
-  { feature: '3 creative concepts', tiers: [true, true, true] },
-  { feature: '4 revision rounds', tiers: [true, true, true] },
-  { feature: 'Final logo and logo package', tiers: [true, true, true] },
-  { feature: 'Brand colour palette', tiers: [true, true, true] },
-  { feature: 'Brand typography guide', tiers: [true, true, true] },
-  { feature: '3 logo-based patterns', tiers: [true, true, true] },
-  { feature: 'Letterhead design', tiers: [true, true, true] },
-  { feature: 'Email signatures', tiers: [true, true, true] },
-  { feature: 'Business cards', tiers: [false, true, true] },
-  { feature: 'Social media templates', tiers: [false, true, true] },
-  { feature: 'Folder design', tiers: [false, false, true] },
-  { feature: 'PowerPoint template', tiers: [false, false, true] },
-  { feature: 'Cover page', tiers: [false, false, true] },
+/* "Brand identity — Standard Essentials" in the catalogue becomes "Standard Essentials" on the card. The card shows it in capitals through CSS. */
+const cardTitle = (item: PriceItem) => item.name.replace(/^Brand identity\s+[—–-]\s+/, '');
+
+/*
+  What each standard tier includes, read from the catalogue. The catalogue builds each tier on
+  the one below it ("Everything in Standard Essentials"), so a line first listed on a tier is
+  on that tier and on every tier above it. If the catalogue stops saying that, the build fails
+  rather than printing a table that no longer matches it.
+*/
+const [ESSENTIALS, BASIC, EXTENDED] = PACKAGES;
+if (
+  !BASIC.includes[0]?.startsWith('Everything in Standard Essentials') ||
+  !EXTENDED.includes[0]?.startsWith('Everything in Standard Basic')
+) {
+  throw new Error(
+    'branding-solutions-pretoria: pricing.ts no longer builds each standard package on the one below it, so the comparison table cannot be derived',
+  );
+}
+type Tiers = [boolean, boolean, boolean];
+const ownLines = (item: PriceItem) => item.includes.filter((line) => !/^Everything in /i.test(line));
+const COMPARISON: Array<{ feature: string; tiers: Tiers }> = [
+  ...ownLines(ESSENTIALS).map((feature) => ({ feature, tiers: [true, true, true] as Tiers })),
+  ...ownLines(BASIC).map((feature) => ({ feature, tiers: [false, true, true] as Tiers })),
+  ...ownLines(EXTENDED).map((feature) => ({ feature, tiers: [false, false, true] as Tiers })),
 ];
+
+/* A count the catalogue states, written as a word: the line "3 creative concepts" gives "three". */
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+function countWord(noun: string): string {
+  for (const line of ESSENTIALS.includes) {
+    const match = line.match(new RegExp(`^(\\d+) ${noun}`, 'i'));
+    if (match) return NUMBER_WORDS[Number(match[1])] ?? match[1];
+  }
+  throw new Error(`branding-solutions-pretoria: brand-standard-essentials has no "${noun}" line in pricing.ts`);
+}
+const CONCEPTS = countWord('creative concepts');
+const ROUNDS = countWord('revision rounds');
+const PATTERNS = countWord('logo-based patterns');
+const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /*
   Portfolio pieces chosen from the logo folders. The institutional marks in
@@ -57,30 +105,41 @@ const COMPARISON: Array<{ feature: string; tiers: [boolean, boolean, boolean] }>
   beverage brand) are left out on purpose: they are organisations the studio
   has worked for, not identities it designed, and showing them under
   "brand identity work" would claim otherwise.
+
+  Alt text describes what is visible in each file and names no business, the same rule the
+  logo page and the project showcase follow. The artwork carries business names, but the repo
+  holds no record of which of these marks are client work or whether the client has agreed to
+  be named, so the names stay out of the page until the owner confirms them (owner decisions
+  D6 and D7, work item W19). When they do, put the wordmark text into the alt text on all
+  three pages together, so every visitor gets the same information.
 */
 const PORTFOLIO: Array<{ src: string; alt: string; size: number }> = [
-  { src: '/images/clients/Client10.webp', size: 500, alt: 'Thabo Law Firm logo: scales of justice resting on an open hand inside a copper circle on a navy background' },
-  { src: '/images/clients/Client13.webp', size: 500, alt: 'LiKuba Investments logo: a black geometric emblem of curved lines around a yellow centre above a light sans-serif wordmark' },
-  { src: '/images/clients/Client16.webp', size: 500, alt: 'Lebone Consulting Group logo: a seedling topped by a glowing bulb above green fields inside a teal circle' },
-  { src: '/images/clients/Client11.webp', size: 500, alt: 'Elshadai Combined School crest: a white dove over a sunrise and water inside a shield framed by laurel leaves' },
-  { src: '/images/clients/Client6.webp', size: 500, alt: 'Zonke Still Water logo: a bold slate-blue Z letterform with a water droplet cut into it' },
-  { src: '/images/clients/Client17.webp', size: 500, alt: 'Lwazi Logistics Ventures logo: an illustrated map of Africa in red, yellow and green with an aeroplane and a container truck' },
-  { src: '/images/clients/Client18.webp', size: 500, alt: 'Rusplek Wellness Spa logo: a lilac lotus flower under a white arc on a deep green background' },
-  { src: '/images/clients/Client2.webp', size: 500, alt: 'Solaris Energy Solutions logo: a yellow sun rising over green rolling fields inside a circle' },
-  { src: '/images/clients/Client12.webp', size: 500, alt: 'Eyethu Social logo: a green ES monogram inside a circle ringed by the name in heavy black type' },
-  { src: '/images/clients/Client8.webp', size: 500, alt: 'Segwagwa Properties logo: a green frog perched on the roof of a blue house' },
-  { src: '/images/logos/Logo31.webp', size: 1024, alt: 'Harmony Haven Hospice logo: a white dove carrying an olive branch inside a green heart-shaped ribbon' },
-  { src: '/images/logos/Logo28.webp', size: 1024, alt: 'Lumina Luxe Interiors logo: a gold winged swan above a widely spaced serif wordmark on black' },
+  { src: '/images/clients/Client10.webp', size: 500, alt: 'Logo: scales of justice resting on an open hand inside a copper circle on a navy background' },
+  { src: '/images/clients/Client13.webp', size: 500, alt: 'Logo: a black geometric emblem of curved lines around a yellow centre above a light sans-serif wordmark' },
+  { src: '/images/clients/Client16.webp', size: 500, alt: 'Logo: a seedling topped by a glowing bulb above green fields inside a teal circle' },
+  { src: '/images/clients/Client11.webp', size: 500, alt: 'Crest: a white dove over a sunrise and water inside a shield framed by laurel leaves' },
+  { src: '/images/clients/Client6.webp', size: 500, alt: 'Logo: a bold slate-blue Z letterform with a water droplet cut into it' },
+  { src: '/images/clients/Client17.webp', size: 500, alt: 'Logo: an illustrated map of Africa in red, yellow and green with an aeroplane and a container truck' },
+  { src: '/images/clients/Client18.webp', size: 500, alt: 'Logo: a lilac lotus flower under a white arc on a deep green background' },
+  { src: '/images/clients/Client2.webp', size: 500, alt: 'Logo: a yellow sun rising over green rolling fields inside a circle' },
+  { src: '/images/clients/Client12.webp', size: 500, alt: 'Logo: a green ES monogram inside a circle ringed by the name in heavy black type' },
+  { src: '/images/clients/Client8.webp', size: 500, alt: 'Logo: a green frog perched on the roof of a blue house' },
+  { src: '/images/logos/Logo31.webp', size: 1024, alt: 'Logo: a white dove carrying an olive branch inside a green heart-shaped ribbon' },
+  { src: '/images/logos/Logo28.webp', size: 1024, alt: 'Logo: a gold winged swan above a widely spaced serif wordmark on black' },
 ];
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: 'How much does a brand identity cost in Pretoria?',
-    a: `Our six brand identity packages run from ${STD_ESS} for Standard Essentials to ${ILL_EXT} for Illustrative Extended, and the prices are fixed for what each package lists. If you only need a logo, standalone logo design starts at ${LOGO_FROM}. Printing, photography, copywriting and rights-managed stock images are not included in the package prices.`,
+    a: `There are six fixed-price packages: Standard Essentials ${STD_ESS}, Standard Basic ${STD_BASIC} and Standard Extended ${STD_EXT}, then Illustrative Essentials ${ILL_ESS}, Illustrative Basic ${ILL_BASIC} and Illustrative Extended ${ILL_EXT}. Each price covers what that package lists. If you only need a logo, standalone logo design starts at ${LOGO_FROM}. Printing, photography, copywriting and rights-managed stock images are not included in the package prices.`,
+  },
+  {
+    q: 'Which branding agency in Pretoria can do a full brand identity for a startup?',
+    a: `WL CreationX can. The ${STARTUP.name} is ${money(STARTUP)} and covers ${STARTUP_CONTENTS}. If you only need the identity and not the website, the brand identity packages on the branding solutions page start with Standard Essentials at ${STD_ESS}.`,
   },
   {
     q: 'What is the difference between a logo and a brand identity?',
-    a: 'A logo is one mark. A brand identity is the mark plus the rules and files that make everything else match it: the colour palette with its print and screen values, the typefaces, patterns built from the logo, and the documents your business sends out every day, such as letterheads, email signatures and templates. A logo on its own leaves every supplier to guess the rest.',
+    a: 'A logo is one mark. A brand identity is the mark plus the rules and files that make everything else match it: the colour palette with its codes, the typefaces, patterns built from the logo, and the documents your business sends out every day, such as letterheads, email signatures and templates. A logo on its own leaves every supplier to guess the rest.',
   },
   {
     q: 'Do I need a full brand guidelines document?',
@@ -88,11 +147,11 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'How many rounds of changes are included?',
-    a: `The brand identity packages include four revision rounds on the concept you choose, which is more than the two rounds included on standalone design work. If you need more, an additional round is ${EXTRA_ROUND}.`,
+    a: `The brand identity packages include ${ROUNDS} revision rounds on the concept you choose, against two rounds on standalone design work. On standalone work an additional round is ${EXTRA_ROUND}. If you need more than the ${ROUNDS} in a package, ask and we will quote it.`,
   },
   {
-    q: 'Who owns the brand when the project is finished?',
-    a: 'On final payment the artwork is yours to use however you like. Note the footnote under the packages: native working files are not included in these package prices and are quoted separately if you want them, so ask for them when you request a quote if you plan to edit the files yourself.',
+    q: 'Who owns the artwork when the project is finished?',
+    a: `${OWNERSHIP}.`,
   },
   {
     q: 'Should we rebrand or refresh our existing logo?',
@@ -104,7 +163,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Do you only work with Pretoria businesses?',
-    a: `No. The studio is at ${BUSINESS.address.street}, ${BUSINESS.address.suburb}, and we meet Pretoria and Centurion clients here or at their premises, but briefs, concept presentations and handover all work by email and video call for businesses elsewhere in South Africa.`,
+    a: `No. The studio is at ${BUSINESS.address.street}, ${BUSINESS.address.suburb}, and we meet clients in person there. For businesses elsewhere in South Africa, briefs, concept presentations and handover all work by email and video call. On-site work outside Pretoria is by arrangement, with travel costed and agreed with you first.`,
   },
 ];
 
@@ -113,6 +172,16 @@ const FURTHER_READING = [
     href: '/creative-industry-blog-pretoria/what-a-brand-identity-includes',
     title: 'What a brand identity includes',
     note: 'The full list of parts, what a guidelines document should cover, and when a logo alone is enough.',
+  },
+  {
+    href: '/creative-industry-blog-pretoria/brand-identity-package-cost-south-africa',
+    title: 'How much branding costs in South Africa',
+    note: 'The six brand identity packages, the corporate identity packs and brand guidelines with prices, what each includes and what is left out.',
+  },
+  {
+    href: '/creative-industry-blog-pretoria/startup-brand-identity-south-africa',
+    title: 'What a startup should buy first for its brand',
+    note: 'What a new business needs first, what can wait, and what to decide before you ask for a quote.',
   },
   {
     href: '/creative-industry-blog-pretoria/logo-file-formats-explained',
@@ -135,9 +204,22 @@ const link = 'text-[#FFD700] hover:underline';
 const h2 = 'text-2xl md:text-3xl font-bold font-syne text-[#FFD700] mb-4';
 const para = 'text-sm md:text-base leading-relaxed mb-3';
 
+/* One package card. The title is typed in normal case and shown in capitals by CSS, so crawlers read ordinary text. */
+const PackageCard = ({ item }: { item: PriceItem }) => (
+  <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
+    <h3 className="text-[#FFD700] text-xl font-bold mb-4 uppercase">{cardTitle(item)}</h3>
+    <p className="text-2xl font-bold mb-6">{money(item)}*</p>
+    <ul className="space-y-3 text-gray-300">
+      {item.includes.map((line) => (
+        <li key={line}>✓ {line}</li>
+      ))}
+    </ul>
+  </div>
+);
+
 const BrandIdentityPackages = () => {
   return (
-    <div className="min-h-screen bg-black text-white py-20 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-black text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8">
       {/* Service + Offer markup: one Offer per package, figures from pricing.ts. */}
       <script
         type="application/ld+json"
@@ -186,113 +268,61 @@ const BrandIdentityPackages = () => {
 
       {/* Header Section */}
       <div className="max-w-7xl mx-auto text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#FFD700] to-[#FFA500]">
-          BRANDING AGENCY IN PRETORIA
+        <h1 className="text-4xl md:text-5xl font-bold mb-6 uppercase bg-clip-text text-transparent bg-gradient-to-r from-[#FFD700] to-[#FFA500]">
+          Branding agency in Pretoria
         </h1>
         <p className="text-lg mb-4">
-          Choose from three design packages at a 10% discount on standard package pricing — mention this page when you enquire.
+          Six brand identity packages, each a fixed price for a defined list of pieces. The smallest,
+          Standard Essentials, is {STD_ESS}.
         </p>
         <p className="text-gray-300 max-w-3xl mx-auto">
-          Professional visual identity and logo design packages for startup businesses.
-          An ideal solution for micro, small, and medium enterprises looking to rebrand
-          or update their corporate identity.
-        </p>
-        <p className="text-gray-300 max-w-3xl mx-auto mt-4">
-          WL CreationX has designed brand identities from a studio at {BUSINESS.address.street},{' '}
-          {BUSINESS.address.suburb} since {BUSINESS.foundedYear}. Each package below is a fixed price
-          for a defined list of pieces, so you can see what you are buying before you pick up the
-          phone. If all you need is a mark, our{' '}
+          WL CreationX is a branding company in Pretoria, founded in {BUSINESS.foundedYear}. We work from a studio at{' '}
+          {BUSINESS.address.street}, {BUSINESS.address.suburb}, and you can see what you are buying
+          before you pick up the phone. If all you need is a mark, our{' '}
           <Link href="/logo-design-pretoria" className={link}>
             logo design service
           </Link>{' '}
           covers that. If you need the mark plus the system that makes your business look the same
           on a letterhead, a proposal and a social post, this is the page.
         </p>
+        <p className="text-gray-300 max-w-3xl mx-auto mt-4">
+          Starting a business? The{' '}
+          <Link href="/service-bundles-pretoria" className={link}>
+            {STARTUP.name}
+          </Link>{' '}
+          combines an identity with a basic website. What it contains is{' '}
+          <a href="#faq" className={link}>
+            listed in the questions at the bottom of this page
+          </a>
+          .
+        </p>
       </div>
 
-      {/* Packages Grid — mirrors pricing.ts brand-standard-essentials/-basic/-extended
-          and brand-illustrative-essentials/-basic/-extended. Change both together. */}
+      {/* Packages grid. Each card reads its price and its list of what is included from
+          pricing.ts (brand-standard-* and brand-illustrative-*), so the cards cannot drift
+          from the catalogue. */}
+      <h2 className="max-w-7xl mx-auto text-center text-2xl md:text-3xl font-bold font-syne text-[#FFD700] mb-8">
+        Brand identity packages and prices
+      </h2>
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-        {/* Standard Packages */}
-        <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
-          <h3 className="text-[#FFD700] text-xl font-bold mb-4">STANDARD ESSENTIALS</h3>
-          <p className="text-sm text-gray-400 mb-2">WITH LETTERMARK, WORDMARK, ABSTRACT OR PICTORIAL LOGO</p>
-          <p className="text-2xl font-bold mb-6">R 6 683*</p>
-          <ul className="space-y-3 text-gray-300">
-            <li>✓ 3 Creative Concepts</li>
-            <li>✓ 4 Revision Rounds</li>
-            <li>✓ 1 Final Design</li>
-            <li>✓ Logo Package</li>
-            <li>✓ Brand Colour Palette</li>
-            <li>✓ Brand Typography Guide</li>
-            <li>✓ 3 Logo-Based Patterns</li>
-            <li>✓ Letterhead Design</li>
-            <li>✓ Email Signatures</li>
-          </ul>
-        </div>
-
-        <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
-          <h3 className="text-[#FFD700] text-xl font-bold mb-4">STANDARD BASIC</h3>
-          <p className="text-sm text-gray-400 mb-2">WITH LETTERMARK, WORDMARK, ABSTRACT OR PICTORIAL LOGO</p>
-          <p className="text-2xl font-bold mb-6">R 9 356*</p>
-          <ul className="space-y-3 text-gray-300">
-            <li>✓ All Essentials Features</li>
-            <li>✓ Business Cards</li>
-            <li>✓ Social Media Templates</li>
-          </ul>
-        </div>
-
-        <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
-          <h3 className="text-[#FFD700] text-xl font-bold mb-4">STANDARD EXTENDED</h3>
-          <p className="text-sm text-gray-400 mb-2">WITH LETTERMARK, WORDMARK, ABSTRACT OR PICTORIAL LOGO</p>
-          <p className="text-2xl font-bold mb-6">R 13 662*</p>
-          <ul className="space-y-3 text-gray-300">
-            <li>✓ All Basic Features</li>
-            <li>✓ Folder Design</li>
-            <li>✓ PowerPoint Template</li>
-            <li>✓ Cover Page</li>
-          </ul>
-        </div>
+        {PACKAGES.slice(0, 3).map((item) => (
+          <PackageCard key={item.id} item={item} />
+        ))}
       </div>
 
-      {/* Illustrative Packages */}
+      {/* Illustrative packages */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-        <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
-          <h3 className="text-[#FFD700] text-xl font-bold mb-4">ILLUSTRATIVE ESSENTIALS</h3>
-          <p className="text-sm text-gray-400 mb-2">WITH ILLUSTRATIVE LOGO</p>
-          <p className="text-2xl font-bold mb-6">R 12 029*</p>
-          <ul className="space-y-3 text-gray-300">
-            <li>✓ Same features as Standard Essentials</li>
-            <li>✓ Custom Illustration Work</li>
-          </ul>
-        </div>
-
-        <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
-          <h3 className="text-[#FFD700] text-xl font-bold mb-4">ILLUSTRATIVE BASIC</h3>
-          <p className="text-sm text-gray-400 mb-2">WITH ILLUSTRATIVE LOGO</p>
-          <p className="text-2xl font-bold mb-6">R 14 702*</p>
-          <ul className="space-y-3 text-gray-300">
-            <li>✓ Same features as Standard Basic</li>
-            <li>✓ Custom Illustration Work</li>
-          </ul>
-        </div>
-
-        <div className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-all">
-          <h3 className="text-[#FFD700] text-xl font-bold mb-4">ILLUSTRATIVE EXTENDED</h3>
-          <p className="text-sm text-gray-400 mb-2">WITH ILLUSTRATIVE LOGO</p>
-          <p className="text-2xl font-bold mb-6">R 19 008*</p>
-          <ul className="space-y-3 text-gray-300">
-            <li>✓ Same features as Standard Extended</li>
-            <li>✓ Custom Illustration Work</li>
-          </ul>
-        </div>
+        {PACKAGES.slice(3).map((item) => (
+          <PackageCard key={item.id} item={item} />
+        ))}
       </div>
 
-  {/* Disclaimer */}
-  <div className="max-w-7xl mx-auto text-sm text-gray-400 italic">
-    *All prices exclude native files, purchasing of rights managed stock photos or illustrations,
-    proofreading, copywriting, content generation, printing, photography, and custom illustration work.
-  </div>
+      {/* Disclaimer. The exclusions are the catalogue notes on these packages. */}
+      <div className="max-w-7xl mx-auto text-sm text-gray-400 italic">
+        *Prices exclude native files, rights-managed stock photos or illustrations, proofreading,
+        copywriting, content generation, printing and photography. The standard packages also exclude
+        custom illustration work, which the illustrative packages include.
+      </div>
 
   {/*
     The page ranked for "branding companies in pretoria" on six price cards and
@@ -305,20 +335,21 @@ const BrandIdentityPackages = () => {
   <div className="max-w-4xl mx-auto mt-16 space-y-8 text-gray-300 text-left">
     <section>
       <h2 className="text-2xl font-bold font-syne text-[#FFD700] mb-3">
-        Standard or illustrative — which one do you need?
+        Standard or illustrative: which one do you need?
       </h2>
       <p className="text-sm leading-relaxed mb-3">
-        The difference is roughly R5,000 a tier, so it is worth understanding
-        rather than guessing. A standard logo is built from letterforms and
-        geometry: a lettermark, a wordmark, an abstract shape or a simple
+        Every standard package has an illustrative twin that costs more:
+        Standard Essentials is {STD_ESS} and Illustrative Essentials is{' '}
+        {ILL_ESS}, and the table further down pairs the other two tiers. A
+        standard logo is built from letterforms and geometry: a lettermark, a wordmark, an abstract shape or a simple
         pictorial mark. It reproduces cleanly at any size, survives being
         embroidered onto a golf shirt or etched into signage, and it is what
         most professional services, consultancies and B2B businesses should be
         buying.
       </p>
       <p className="text-sm leading-relaxed">
-        An illustrative identity adds custom drawn artwork — a character, a
-        detailed scene, a hand-built emblem. It is the right answer when the
+        An illustrative identity adds custom drawn artwork: a character, a
+        detailed scene or a hand-built emblem. It is the right answer when the
         drawing is doing commercial work: on packaging that has to be picked up
         off a shelf, for a food or beverage brand, a school or club with a
         crest, or anywhere the mark itself is the story. If you are choosing it
@@ -332,17 +363,17 @@ const BrandIdentityPackages = () => {
         Essentials, Basic or Extended
       </h2>
       <p className="text-sm leading-relaxed mb-3">
-        All three tiers include the same core: three creative concepts, four
+        All three tiers include the same core: {CONCEPTS} creative concepts, {ROUNDS}{' '}
         rounds of changes, the final logo package, a colour palette, a
         typography guide, logo-based patterns, letterhead and email signatures.
-        That is a complete identity — Essentials is not a starter kit, it is the
-        whole brand, and plenty of businesses never need more than it.
+        That covers the identity itself. Basic and Extended add pieces for
+        particular jobs.
       </p>
       <p className="text-sm leading-relaxed">
         Basic adds business cards and social media templates, which matters if
         you meet clients in person or post regularly. Extended adds a folder
         design, a PowerPoint template and a cover page, and it earns its price
-        for businesses that pitch — if your team sends proposals or presents to
+        for businesses that pitch. If your team sends proposals or presents to
         boards, a branded deck template stops six people building six different
         looking documents. If none of that describes how you actually trade, the
         cheaper tier is the right one and we will say so.
@@ -355,13 +386,11 @@ const BrandIdentityPackages = () => {
       </h2>
       <p className="text-sm leading-relaxed">
         A 50% deposit books the work into the schedule and the balance is
-        invoiced on handover. Concepts are presented as a set for you to choose
-        from, not one option to approve, and the four revision rounds are for
-        refining the direction you pick. Everything is designed from scratch —
-        we do not work from template marketplaces — and one designer stays on
-        your project from the brief through to handover. On final payment the
-        artwork is yours, and note the asterisk above: native working files sit
-        outside these package prices and are quoted separately if you want them.
+        due on handover. Concepts are presented as a set for you to choose
+        from, not one option to approve, and the {ROUNDS} revision rounds are for
+        refining the direction you pick. Everything is designed from scratch
+        for you, and we never work from templates. One designer stays on your
+        project from brief to handover.
       </p>
     </section>
   </div>
@@ -382,18 +411,16 @@ const BrandIdentityPackages = () => {
             <div>
               <dt className="font-syne font-bold text-white">The logo and its logo package</dt>
               <dd className={para}>
-                One final mark, refined from the concept you choose, prepared in the versions you
-                will need in practice: typically full colour, a single-colour version and a
-                reversed version for dark backgrounds, so the logo works on a white letterhead, a
-                black golf shirt and a vehicle door.
+                One final mark, refined from the concept you choose and supplied as the logo
+                package. The print setup is checked before anything goes to press.
               </dd>
             </div>
             <div>
               <dt className="font-syne font-bold text-white">Brand colour palette</dt>
               <dd className={para}>
-                Your primary and supporting colours, each written down with its values for print
-                and for screen. Without those codes, the same green comes back from three suppliers
-                as three different greens.
+                Your primary and supporting colours, each written down with its codes. Without
+                those codes, the same green comes back from three suppliers as three different
+                greens.
               </dd>
             </div>
             <div>
@@ -405,7 +432,7 @@ const BrandIdentityPackages = () => {
               </dd>
             </div>
             <div>
-              <dt className="font-syne font-bold text-white">Three logo-based patterns</dt>
+              <dt className="font-syne font-bold text-white">{sentenceCase(PATTERNS)} logo-based patterns</dt>
               <dd className={para}>
                 Graphic devices built from the shapes in your mark, for backgrounds, the reverse of
                 business cards, packaging, wall graphics and social posts. They let the brand show
@@ -415,9 +442,8 @@ const BrandIdentityPackages = () => {
             <div>
               <dt className="font-syne font-bold text-white">Letterhead and email signatures</dt>
               <dd className={para}>
-                The two items most businesses use every day, which is why both are in every tier:
-                a quotation on a proper letterhead and one signature across the team are where
-                clients first notice whether a business is organised.
+                Both are in every tier. A quotation on a letterhead and one signature across the
+                team keep everything you send looking like the same business.
               </dd>
             </div>
             <div>
@@ -431,9 +457,8 @@ const BrandIdentityPackages = () => {
             <div>
               <dt className="font-syne font-bold text-white">Folder, PowerPoint template and cover page (Extended)</dt>
               <dd className={para}>
-                The pitching kit. A presentation template your staff can type into, a cover page for
-                proposals and reports, and a presentation folder for printed documents handed over in
-                meetings.
+                The pitching kit. A PowerPoint template for your presentations, a cover page for
+                proposals and reports, and a folder for printed documents handed over in meetings.
               </dd>
             </div>
             <div>
@@ -447,7 +472,7 @@ const BrandIdentityPackages = () => {
           </dl>
 
           <h3 className="font-syne text-xl font-bold text-white mt-10 mb-4">The packages side by side</h3>
-          <div className="overflow-x-auto rounded-lg border border-[#FFD700]/20">
+          <div className="relative overflow-x-auto rounded-lg border border-[#FFD700]/20">
             <table className="w-full min-w-[480px] text-sm text-left">
               <caption className="sr-only">Brand identity package comparison</caption>
               <thead className="bg-zinc-900 text-[#FFD700]">
@@ -474,13 +499,13 @@ const BrandIdentityPackages = () => {
                   </tr>
                 ))}
                 <tr className="border-t border-[#FFD700]/30 bg-zinc-900">
-                  <th scope="row" className="p-3 text-white">Standard logo</th>
+                  <th scope="row" className="p-3 text-white">Price with a standard logo</th>
                   <td className="p-3 text-center text-white">{STD_ESS}</td>
                   <td className="p-3 text-center text-white">{STD_BASIC}</td>
                   <td className="p-3 text-center text-white">{STD_EXT}</td>
                 </tr>
                 <tr className="border-t border-white/10 bg-zinc-900">
-                  <th scope="row" className="p-3 text-white">Illustrative logo</th>
+                  <th scope="row" className="p-3 text-white">Price with an illustrative logo</th>
                   <td className="p-3 text-center text-white">{ILL_ESS}</td>
                   <td className="p-3 text-center text-white">{ILL_BASIC}</td>
                   <td className="p-3 text-center text-white">{ILL_EXT}</td>
@@ -552,8 +577,8 @@ const BrandIdentityPackages = () => {
           </ol>
           <p className={`${para} mt-4`}>
             The answers become the written brief, and the brief is the yardstick for the concepts.
-            When you choose between the three directions, the question is which one does what the
-            brief asks, not only which one you like best on the day.
+            When you choose between the {CONCEPTS} directions, the question is which one does what
+            the brief asks, not only which one you like best on the day.
           </p>
         </section>
 
@@ -565,13 +590,13 @@ const BrandIdentityPackages = () => {
           <ol className="space-y-5 mt-4">
             {[
               ['Enquiry and quote', 'Tell us about the business and which package you are considering, or ask which one fits. You get a written quote for the package and anything outside it, such as printing or copywriting.'],
-              ['Deposit and scheduling', 'A 50% deposit books the work and confirms the start date. Nothing is designed on spec before that.'],
+              ['Deposit and scheduling', 'A 50% deposit books the work into our schedule.'],
               ['Brief and discovery', 'We work through the positioning questions above, look at your competitors and anything you already have, and write the brief together.'],
-              ['Three concepts', 'Three distinct directions are presented as a set, so you compare approaches rather than approve or reject a single idea.'],
-              ['Refinement', 'You choose one direction and the four included revision rounds go into getting it right: proportions, colour, type and detail.'],
+              [`${sentenceCase(CONCEPTS)} concepts`, `${sentenceCase(CONCEPTS)} distinct directions are presented as a set, so you compare approaches rather than approve or reject a single idea.`],
+              ['Refinement', `You choose one direction and the ${ROUNDS} included revision rounds go into getting it right: proportions, colour, type and detail.`],
               ['Roll-out', 'The approved logo is built into the rest of your tier: palette, typography, patterns, stationery and, depending on the package, templates.'],
-              ['Final artwork check', 'Every file is set up and checked for print or screen before it is released.'],
-              ['Handover', 'You receive the final files with colour codes and fonts documented, and the balance is invoiced.'],
+              ['Final artwork check', 'The print setup is checked before anything goes to press.'],
+              ['Handover', 'You receive the final files with colour codes and fonts documented, and the balance is due on handover.'],
             ].map(([title, body], i) => (
               <li key={title} className="flex gap-4">
                 <span className="flex-none w-9 h-9 rounded-full bg-[#FFD700] text-black font-bold font-syne flex items-center justify-center">
@@ -589,14 +614,12 @@ const BrandIdentityPackages = () => {
         {/* ── Files ────────────────────────────────────────────────────── */}
         <section aria-labelledby="files" className="mt-16">
           <h2 id="files" className={h2}>
-            The files you receive, and what each one is for
+            The files you receive
           </h2>
           <p className={para}>
             A brand that only exists as a JPEG attached to an old email is a brand you will pay to
-            have redrawn. Your logo is handed over as vector artwork that scales to any size, for
-            printers, signwriters and embroiderers, plus PNG files with transparent backgrounds for
-            documents, websites and social media. Stationery and templates come as print-ready
-            PDFs or in the format they are used in, such as a PowerPoint template.
+            have redrawn. You receive the final print-ready and web-ready files, with your colour
+            codes and fonts documented.
           </p>
           <p className={para}>
             If you have ever been asked by a supplier for &ldquo;the vector&rdquo; and not known
@@ -604,9 +627,7 @@ const BrandIdentityPackages = () => {
             <Link href="/creative-industry-blog-pretoria/logo-file-formats-explained" className={link}>
               logo file formats
             </Link>{' '}
-            explains SVG, EPS, PDF, PNG and JPG and which supplier needs which. One thing to settle
-            at quote stage: native working files are outside the package prices (see the footnote),
-            so if you want them for your own designer to edit later, ask for them to be quoted.
+            explains SVG, EPS, PDF, PNG and JPG and which supplier needs which. {OWNERSHIP}.
           </p>
         </section>
 
@@ -616,7 +637,7 @@ const BrandIdentityPackages = () => {
             Rebrand or refresh?
           </h2>
           <p className={para}>
-            Most established businesses that contact us do not need to start again. They need a{' '}
+            Most established businesses do not need to start again. They need a{' '}
             <strong className="text-white">refresh</strong>: the same name, the same basic idea and
             colours customers already recognise, redrawn so it reproduces cleanly, works small on a
             phone screen and comes with the palette and type rules it never had. If the logo is fine
@@ -649,9 +670,14 @@ const BrandIdentityPackages = () => {
               decoration.
             </li>
             <li>
-              <strong className="text-white">Government suppliers and tender bidders.</strong>{' '}
-              Bid documents and company profiles are judged partly on how organised they look;
-              ready-made cover pages and templates take that off the list at every deadline.
+              <strong className="text-white">Businesses that bid for tenders.</strong>{' '}
+              A bid goes out under deadline pressure. A cover page and presentation template
+              designed for your business save you building one from scratch each time. If the
+              profile itself needs designing, our{' '}
+              <Link href="/company-profile-design-pretoria" className={link}>
+                company profile design
+              </Link>{' '}
+              is {COMPANY_PROFILE}.
             </li>
             <li>
               <strong className="text-white">Retail and product brands</strong>, where the mark has
@@ -673,12 +699,16 @@ const BrandIdentityPackages = () => {
             </li>
             <li>
               <strong className="text-white">New businesses</strong>: Standard Essentials gives you
-              a complete identity from the first invoice, ready to carry onto a website when you
-              need one, built yourself or through our{' '}
-              <Link href="/pricing/website-design-pretoria" className={link}>
-                website design service
+              a complete identity to carry onto a website when you need one, built yourself or
+              through our{' '}
+              <Link href="/web-design-pretoria" className={link}>
+                web design service
               </Link>
-              .
+              . If you would rather have the identity and a basic website together, the{' '}
+              <Link href="/service-bundles-pretoria" className={link}>
+                {STARTUP.name}
+              </Link>{' '}
+              covers both.
             </li>
           </ul>
         </section>
@@ -687,11 +717,10 @@ const BrandIdentityPackages = () => {
       {/* ── Portfolio ──────────────────────────────────────────────────── */}
       <section aria-labelledby="portfolio" className="max-w-6xl mx-auto mt-20">
         <h2 id="portfolio" className={`${h2} text-center`}>
-          Logo and identity work from the studio
+          Sample logo designs
         </h2>
         <p className="text-sm md:text-base text-gray-300 text-center max-w-3xl mx-auto mb-8">
-          A selection of marks across professional services, education, retail, logistics,
-          hospitality and the non-profit sector. More finished work is in our{' '}
+          A selection of sample logo designs. More are in our{' '}
           <Link href="/project-showcase-pretoria" className={link}>
             project showcase
           </Link>
@@ -748,7 +777,11 @@ const BrandIdentityPackages = () => {
           <Link href="/pricing/copywriting-services-pretoria-johannesburg" className={link}>
             copywriting service
           </Link>
-          .
+          . The {STARTUP.name} is on our{' '}
+          <Link href="/service-bundles-pretoria" className={link}>
+            service bundles
+          </Link>{' '}
+          page.
         </p>
       </section>
 
@@ -785,14 +818,18 @@ const BrandIdentityPackages = () => {
       ,{' '}
       <Link href="/pricing/website-design-pretoria" className="text-[#FFD700] hover:underline">
         website design prices in Pretoria
-      </Link>{' '}
-      and{' '}
+      </Link>
+      ,{' '}
       <Link href="/pricing/packaging-design-pretoria" className="text-[#FFD700] hover:underline">
         packaging design prices
+      </Link>{' '}
+      and{' '}
+      <Link href="/company-profile-design-pretoria" className="text-[#FFD700] hover:underline">
+        company profile design
       </Link>
       , or see{' '}
       <Link href="/project-showcase-pretoria" className="text-[#FFD700] hover:underline">
-        recent branding work from our Pretoria studio
+        sample logo and packaging designs
       </Link>
       .
     </p>

@@ -1,4 +1,7 @@
 // Supporting content and FAQ for the Project Showcase page (rendered below the portfolio grid)
+//
+// This file is bundled with the client page that imports it, so it must not import pricing.ts.
+// That is why no rand amount appears in the answers below: they point to the pages that carry the prices.
 import Link from 'next/link';
 import { BUSINESS } from '@/data/business';
 
@@ -6,53 +9,63 @@ export const portfolioFaqs: { question: string; answer: string }[] = [
   {
     question: 'What types of projects are featured in your portfolio?',
     answer:
-      'Our portfolio showcases logo design and packaging design work created for businesses in Pretoria and across South Africa. Beyond what is shown here, we also produce brand identities, marketing materials, and websites — visit our pricing pages to see the full range of services.',
+      'Logo design and packaging design. We also design brand identities, marketing materials and websites, and each of those services has its own page with published prices, listed on our pricing page.',
   },
   {
     question: 'How does WL CreationX approach logo design?',
     answer:
-      'We start with research and discovery to understand your brand, audience, and goals. We then develop concepts and refine them with your feedback until the final mark is unique, versatile, and scalable across print and digital applications.',
+      'We start with a brief: what the business does, who it sells to and where the logo will be used most. You then choose from two, four or six original concepts, depending on the option you pick, and two rounds of changes are built into the quoted price. The logo design page lists every option and what comes with it.',
   },
   {
     question: 'Do you design product packaging?',
     answer:
-      'Yes. Our packaging work balances visual appeal with practical requirements such as print specifications, labelling regulations, and shelf presence. The packaging examples in this showcase were designed for real South African products.',
+      'Yes: labels, sleeves, folding cartons and product ranges. We design on the dieline your printer or packaging supplier gives us, and for a folding carton we build the structural dieline to the printer\'s specification, so the artwork fits the pack you are buying. Prices are on the packaging design page.',
   },
   {
     question: 'Do you also offer web design and other services?',
     answer:
-      'Yes. Alongside graphic design we offer website design, digital marketing, photography, and videography. This showcase focuses on logo and packaging work, but you can explore our other services from the pricing section of the site.',
+      'Yes. Besides logo and packaging design we offer website design, brand identity, digital marketing, photography and videography. Each has its own page on this site.',
   },
   {
     question: 'Are revisions included in your design process?',
     answer:
-      'Yes. Revisions are part of every project. We share concepts at key stages and refine the work based on your feedback, so the final design reflects your vision before anything is signed off.',
+      'Yes. Two rounds of changes are built into the quoted price. Brand identity packages list their own number of revision rounds, and a further round can be added if you need one.',
   },
   {
     question: 'How do project timelines work?',
     answer:
-      'We agree on clear milestones at the start of each project and keep communication open throughout. Timelines vary by project scope — a logo typically moves faster than a full packaging range — and we confirm realistic delivery dates before work begins.',
+      'We do not publish a standard timeline. The schedule is confirmed when the 50% deposit books the job, and how long a job takes depends on its scope and on how quickly your content and feedback reach us.',
   },
   {
     question: 'Can you work with startups and small businesses?',
     answer:
-      'Absolutely. We work with startups, small businesses, and established companies alike, and we tailor our proposals to fit different budgets. See our pricing pages for package options.',
+      'Yes. Prices are published, so a business of any size can see what a service costs before it gets in touch. A new business can start with a single logo or with the Startup brand package, which is listed with its price on the service bundles page.',
   },
   {
     question: 'Do you only work with businesses in Pretoria?',
     answer:
-      'Our office is in Waterkloof Glen, Pretoria, and we meet clients in person in Pretoria. We also work remotely with clients throughout South Africa, handling briefs, feedback, and delivery online.',
+      'No. The studio is in Waterkloof Glen, Pretoria, and we meet clients in person there. For businesses elsewhere in South Africa the work is remote: briefs, feedback and delivery all happen online. On-site work outside Pretoria is by arrangement, with travel costed and agreed with you first.',
   },
   {
     question: 'How do I get started with WL CreationX?',
     answer:
-      `Contact us through the website, email ${BUSINESS.email}, or call ${BUSINESS.phoneDisplay} to discuss your project. We will review your needs and put together a tailored proposal.`,
+      `Send a short description of the project through the contact page, email ${BUSINESS.email} or call ${BUSINESS.phoneDisplay}. We come back with a quote for the work.`,
   },
 ];
 
 export default function PortfolioSeoContent() {
   return (
     <>
+      <section className="mx-auto max-w-4xl px-4 pt-12 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-a:text-[#FFD700] prose-strong:text-white">
+        <h2>Prices for work like this</h2>
+        <p>
+          Logo design has four fixed prices on the <Link href="/logo-design-pretoria">logo design</Link> page.
+          Complete identities, with letterhead and email signatures, are on the{' '}
+          <Link href="/branding-solutions-pretoria">brand identity</Link> page, and labels and cartons are on
+          the <Link href="/pricing/packaging-design-pretoria">packaging design</Link> page. If you are not sure
+          which one fits, <Link href="/get-in-touch-pretoria">get in touch</Link> and we will tell you.
+        </p>
+      </section>
 
       <section className="mx-auto max-w-4xl px-4 py-12 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
         <h2>Frequently Asked Questions</h2>

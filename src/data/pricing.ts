@@ -53,7 +53,7 @@ export const STANDARD_INCLUSIONS = [
   'Two rounds of changes built into the quoted price',
   'You own the artwork on final payment, delivered as final print-ready and web-ready files; native working files are not included and can be quoted separately',
   'Brand colours, codes and fonts documented with the handover',
-  'Designed from scratch for you — we never work from templates',
+  'Designed from scratch for you: we never work from templates',
   'One designer stays on your project from brief to handover',
   'Print-ready setup checked before anything goes to press',
 ] as const;
@@ -84,7 +84,7 @@ export const EXTRAS: PriceItem[] = [
     amount: 520,
     unit: 'fixed',
     includes: ['One further round of changes beyond the two included'],
-    url: '/visual-communication-services-pretoria',
+    url: '/pricing/graphic-design-pretoria',
   },
 ];
 
@@ -101,7 +101,7 @@ export const PRICING: PriceCategory[] = [
         amount: 1040,
         unit: 'fixed',
         includes: ['Existing logo redrawn', '1 final concept', 'Print-ready files supplied'],
-        url: '/visual-communication-services-pretoria',
+        url: '/logo-design-pretoria',
       },
       {
         id: 'logo-2',
@@ -109,7 +109,7 @@ export const PRICING: PriceCategory[] = [
         amount: 2080,
         unit: 'fixed',
         includes: ['2 unique concepts', '1 final logo', 'Print-ready files', '2 revision rounds'],
-        url: '/pricing/graphic-design-pretoria',
+        url: '/logo-design-pretoria',
       },
       {
         id: 'logo-4',
@@ -117,7 +117,7 @@ export const PRICING: PriceCategory[] = [
         amount: 3120,
         unit: 'fixed',
         includes: ['4 unique concepts', '1 final logo', 'Print-ready files', '2 revision rounds'],
-        url: '/pricing/graphic-design-pretoria',
+        url: '/logo-design-pretoria',
       },
       {
         id: 'logo-6',
@@ -125,7 +125,7 @@ export const PRICING: PriceCategory[] = [
         amount: 4160,
         unit: 'fixed',
         includes: ['6 unique concepts', '1 final logo', 'Print-ready files', '2 revision rounds'],
-        url: '/pricing/graphic-design-pretoria',
+        url: '/logo-design-pretoria',
       },
       {
         id: 'app-icon',
@@ -161,7 +161,7 @@ export const PRICING: PriceCategory[] = [
           'Email signature design',
           '2 revision rounds',
         ],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
       {
         id: 'ci-2',
@@ -176,7 +176,7 @@ export const PRICING: PriceCategory[] = [
           'Email signature design',
           '2 revision rounds',
         ],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
       {
         id: 'ci-3',
@@ -191,7 +191,7 @@ export const PRICING: PriceCategory[] = [
           'Email signature design',
           '2 revision rounds',
         ],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
       // Published on /branding-solutions-pretoria as six fixed packages. Added so a
       // client who picks one gets the figure on the card, not a scoping call.
@@ -364,7 +364,7 @@ export const PRICING: PriceCategory[] = [
         amount: 1040,
         unit: 'fixed',
         includes: ['2 unique options', '1 final concept', '90 x 50mm', 'Print-ready files'],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
       {
         id: 'letterhead',
@@ -372,7 +372,7 @@ export const PRICING: PriceCategory[] = [
         amount: 1290,
         unit: 'fixed',
         includes: ['2 unique options', '1 final concept', '2 revision rounds'],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
       {
         id: 'email-sig-static',
@@ -380,7 +380,7 @@ export const PRICING: PriceCategory[] = [
         amount: 1040,
         unit: 'fixed',
         includes: ['2 unique options', '1 final concept', 'Single clickable link'],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
       {
         id: 'email-sig-html',
@@ -388,7 +388,7 @@ export const PRICING: PriceCategory[] = [
         amount: 1560,
         unit: 'fixed',
         includes: ['2 unique options', 'HTML coded', 'Multiple clickable links'],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
         notes: 'Requires hosting to run',
       },
       {
@@ -403,7 +403,7 @@ export const PRICING: PriceCategory[] = [
           'Editable Word version you can update yourself',
           'Print and PDF versions',
         ],
-        url: '/pricing/graphic-design-pretoria',
+        url: '/cv-design-pretoria',
       },
     ],
   },
@@ -475,7 +475,7 @@ export const PRICING: PriceCategory[] = [
         amount: 780,
         unit: 'per-page',
         includes: ['2 unique options', '1 final concept', 'Print-ready files'],
-        url: '/pricing/marketing-materials-pretoria',
+        url: '/company-profile-design-pretoria',
         notes: 'Priced per page — ask how many pages the client needs',
       },
       {
@@ -657,7 +657,7 @@ export const PRICING: PriceCategory[] = [
         amount: 1560,
         unit: 'fixed',
         includes: ['2 unique options', '1 final concept', 'A4 layout', 'Converted to an MS Excel template'],
-        url: '/visual-communication-services-pretoria',
+        url: '/pricing/graphic-design-pretoria',
       },
     ],
   },
@@ -937,7 +937,7 @@ export const PRICING: PriceCategory[] = [
         amount: 2800,
         unit: 'fixed',
         includes: ['One custom infographic', 'Print and screen versions supplied'],
-        url: '/pricing/infographic-design-pretoria',
+        url: '/pricing/infographic-data-visualization-design-pretoria',
       },
       {
         id: 'data-visualisation',
@@ -1245,7 +1245,7 @@ export const PRICING: PriceCategory[] = [
         unit: 'per-month',
         includes: ['10 posts a month', '2 revisions per post', 'Custom templates', 'Content calendar'],
         url: '/pricing/graphic-design-pretoria',
-        notes: 'Design only, published as a from price. Management, posting and community work are the social media packages',
+        notes: 'Design only, published as a from price.',
       },
     ],
   },
@@ -1855,7 +1855,7 @@ export const PRICING: PriceCategory[] = [
         includes: [
           '8 blog posts per month',
           'Comprehensive content strategy and premium SEO',
-          'Social media management and email marketing content',
+          'Social media design and email marketing content',
           'Lead magnet creation, video script writing and infographic design',
           'Weekly strategy calls',
         ],
@@ -1875,7 +1875,7 @@ export const PRICING: PriceCategory[] = [
         name: 'Digital marketing retainer - Startup Growth',
         amount: 5500,
         unit: 'per-month',
-        includes: ['Social media management', 'Basic SEO', 'Content creation', 'Monthly reports'],
+        includes: ['Social media design', 'Basic SEO', 'Content creation', 'Monthly reports'],
         url: '/service-bundles-pretoria',
         notes: '3-month minimum',
       },
@@ -1885,7 +1885,7 @@ export const PRICING: PriceCategory[] = [
         amount: 12500,
         unit: 'per-month',
         includes: [
-          'Advanced social media management',
+          'Advanced social media design',
           'Comprehensive SEO',
           'Content strategy',
           'Email marketing',
@@ -1962,7 +1962,6 @@ export const PRICING: PriceCategory[] = [
         amount: 4500,
         unit: 'fixed',
         includes: [
-          'Licensed drone operator on site',
           'Up to 1 hour of aerial filming',
           'Edited highlight clip',
           'Full HD delivery',
@@ -2059,7 +2058,7 @@ export const PRICING: PriceCategory[] = [
         name: 'Drone / aerial footage (add-on to a video shoot)',
         amount: 3450,
         unit: 'from',
-        includes: ['Licensed drone operator', '4K aerial coverage cut into your film'],
+        includes: ['4K aerial coverage cut into your film'],
         url: '/videography-services-pretoria',
         notes: 'Add-on only, alongside a video package. A standalone drone shoot is drone-starter, drone-business or drone-premium',
       },
@@ -2261,7 +2260,7 @@ export const PRICING: PriceCategory[] = [
         name: 'Drone / aerial stills',
         amount: 2950,
         unit: 'from',
-        includes: ['Licensed operator', 'High-resolution aerial images'],
+        includes: ['High-resolution aerial images'],
         url: '/photography-services-pretoria',
       },
       {

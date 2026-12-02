@@ -24,12 +24,12 @@ const page: AreaPage = {
   quickFacts: [
     { label: 'Based in', value: 'Pretoria, working remotely' },
     { label: 'Proofs', value: 'Marked-up PDFs by email' },
-    { label: 'Printed items', value: 'Couriered nationwide' },
+    { label: 'Printed items', value: 'Couriered, or files to your printer' },
   ],
   introHeading: 'Design for a metro that answers to supply chains',
   intro: [
     'A large part of Nelson Mandela Bay’s economy exists to supply someone else. Component makers in Struandale and Kariega feed vehicle assembly lines, businesses at Coega serve the port and the special economic zone, and growers in the nearby Sundays River Valley pack citrus for buyers overseas. Each of those customers has a supplier list, an audit checklist and a procurement team. Good design here is mostly about making a capable company easy to evaluate.',
-    'That kind of work travels well. Capability statements, supplier presentations, technical brochures and export packaging are produced as files, reviewed on screen and approved in writing. They do not need a designer in the room; they need a clear brief and a studio that keeps to the dates it agrees.',
+    'That kind of work travels well. Capability statements, supplier presentations, technical brochures and export packaging are produced as files, reviewed on screen and approved in writing. They do not need a designer in the room; they need a clear brief and an agreed schedule.',
     'WL CreationX is a Pretoria studio, running since 2013, with no office or representative in the Eastern Cape. You talk to us by video call, WhatsApp or email during our normal hours, and you receive finished work online, by courier, or as print-ready files for a printer in the Bay.',
   ],
   servicesHeading: 'How we help Nelson Mandela Bay businesses',
@@ -40,15 +40,15 @@ const page: AreaPage = {
       title: 'Interactive capability statements',
       priceId: 'interactive-pdf',
       body:
-        'A clickable PDF with a contents page and internal links, so a buyer can jump straight to your certifications, plant list or quality section. The file is kept small enough to email, and it is easy to update when you add a customer or a machine.',
+        'A clickable PDF with a contents page and internal links, so a buyer can jump straight to your certifications, plant list or quality section. The file is size-optimised for email and the web.',
       href: '/pricing/interactive-digital-publication-interactive-pdf-design-pretoria',
-      linkLabel: 'Graphic design price list',
+      linkLabel: 'Interactive PDF prices',
     },
     {
       title: 'Export and retail packaging',
       priceId: 'packaging',
       body:
-        'Labels and sleeves for processed food, citrus products and goods made in the metro, built on your printer’s die line with the barcode and regulatory panel set up correctly. Extra pack formats are quoted per format.',
+        'Labels and sleeves for processed food, citrus products and goods made in the metro, built on your printer’s die line with the barcode and the information panels you supply laid out clearly. Extra pack formats are quoted per format.',
       href: '/pricing/packaging-design-pretoria',
       linkLabel: 'Packaging design pricing',
     },
@@ -64,7 +64,7 @@ const page: AreaPage = {
       title: 'Business websites',
       priceId: 'website',
       body:
-        'Responsive sites with content management and basic SEO configured before launch. For a Gqeberha business that includes making sure both the old and the new city names appear where people search for them.',
+        'Responsive sites with content management and basic SEO setup. The page text can carry both the old and the new city name.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Website design packages',
     },
@@ -73,7 +73,7 @@ const page: AreaPage = {
       priceId: 'ci-1',
       body:
         'Two logo concepts, a final logo, business cards, letterhead and an email signature. A practical starting set for an engineering firm setting up near Coega or a new practice in Newton Park.',
-      href: '/visual-communication-services-pretoria',
+      href: '/pricing/graphic-design-pretoria#corporate-identity-packs',
       linkLabel: 'Corporate identity packs and prices',
     },
     {
@@ -85,9 +85,9 @@ const page: AreaPage = {
       linkLabel: 'Social media packages',
     },
   ],
-  districtsHeading: 'Parts of Nelson Mandela Bay we design for',
+  districtsHeading: 'Parts of Nelson Mandela Bay and what each needs',
   districtsIntro:
-    'We work with businesses across the metro, all of it remotely. This is what each area tends to ask for.',
+    'All of it is handled remotely. This is what each area is likely to need.',
   districts: [
     {
       name: 'Central & Richmond Hill',
@@ -124,7 +124,7 @@ const page: AreaPage = {
     {
       name: 'Citrus and agri-processing',
       body:
-        'Export packaging is read by inspectors, importers and warehouse staff long before any shopper sees it. Leave clear space for marking and traceability codes, keep grower and packhouse details legible, and check every panel against the destination market’s requirements before artwork is finalised.',
+        'Export packaging is read by inspectors, importers and warehouse staff long before any shopper sees it. Leave clear space for marking and traceability codes, keep grower and packhouse details legible, and ask your importer for the destination market’s labelling requirements before artwork is finalised.',
     },
     {
       name: 'Tourism and hospitality',
@@ -149,18 +149,18 @@ const page: AreaPage = {
       body: 'The quote uses the same published rates shown on this page, with the deliverables and delivery date stated. Work begins once you accept it.',
     },
     {
-      title: 'Screen proofs, two revisions',
-      body: 'Each draft comes as a PDF with our comments marked. Your quality or marketing manager can add notes straight onto it, and two rounds of changes are included.',
+      title: 'Screen proofs',
+      body: 'Each draft comes as a PDF with our comments marked. Your quality or marketing manager can add notes straight onto it. Two rounds of changes are built into the quoted price.',
     },
     {
       title: 'Files, courier or a printer in the Bay',
-      body: 'Interactive PDFs and websites are delivered online. Brochures and stationery can be printed in Pretoria and couriered to you, or we hand print-ready files to your local printer or packaging supplier.',
+      body: 'Interactive PDFs and websites are delivered online. Printing is bought in from trade printers, so brochures and stationery can be produced in Gauteng and couriered to you, or we hand print-ready files to your local printer or packaging supplier.',
     },
   ],
   faqs: [
     {
       q: 'Is WL CreationX based in Port Elizabeth?',
-      a: 'No. Our only studio is in Waterkloof Glen, Pretoria, and we have no office, staff or phone line in Gqeberha. We work with Nelson Mandela Bay clients entirely remotely, during the same hours we keep for everyone.',
+      a: 'No. Our only studio is in Waterkloof Glen, Pretoria, and we have no office, staff or phone line in Gqeberha. Nelson Mandela Bay projects are run entirely remotely, during the same hours we keep for everyone.',
     },
     {
       q: 'Should our material say Port Elizabeth or Gqeberha?',
@@ -172,11 +172,11 @@ const page: AreaPage = {
     },
     {
       q: 'Can you visit our plant to take photographs?',
-      a: 'Not as a matter of course. A visit is possible by arrangement, and travel has a cost that we quote and agree with you first. Many clients use a photographer in the Bay and send us the images, which we lay out and clean up.',
+      a: 'Not as a matter of course. A visit is possible by arrangement, and travel has a cost that we quote and agree with you first. You can use a photographer in the Bay and send us the images, which we lay out and clean up.',
     },
     {
       q: 'Will a Gqeberha printer accept your files?',
-      a: 'Yes. We supply print-ready PDFs with bleed and crop marks to the printer’s specification, or packaging artwork on their die line. Send us their specs at the start and there are no surprises at press stage.',
+      a: 'Yes. We supply print-ready files to the printer’s specification, or packaging artwork on their die line. Send us their specs at the start so the files match what the press needs.',
     },
   ],
   closingHeading: 'Tell us what your customers need to see',

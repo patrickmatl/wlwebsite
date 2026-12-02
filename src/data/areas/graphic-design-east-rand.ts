@@ -9,7 +9,7 @@ const page: AreaPage = {
   linkLabel: 'Graphic design on the East Rand',
   metaTitle: 'Graphic Design East Rand & Ekurhuleni | WL CreationX',
   metaDescription:
-    'Catalogues, packaging, fleet artwork and company profiles for East Rand manufacturers and distributors, designed remotely by our Pretoria studio at published prices.',
+    'Catalogues, packaging, fleet artwork and company profiles for East Rand manufacturers and distributors, designed remotely from Pretoria at published prices.',
   eyebrow: 'Ekurhuleni · designed in Pretoria, run remotely',
   h1: 'Graphic Design for East Rand Businesses',
   lead:
@@ -22,11 +22,11 @@ const page: AreaPage = {
   ],
   introHeading: 'Design for the people who make, store and move things',
   intro: [
-    'Ekurhuleni is the industrial side of Gauteng. It has factories, warehouses, workshops and the freight businesses that grew up around OR Tambo International. Most companies here sell to other companies. Their buyers are procurement officers, workshop foremen and retail category managers, and those people want facts they can find quickly: part numbers, pack sizes, certifications and a phone number that gets answered.',
-    'So the design work we do for East Rand clients tends to be practical. A product catalogue a sales rep can flip through on a customer’s counter. Carton artwork that survives a warehouse and still reads on a retail shelf. A fleet livery for trucks that spend the day on the N12, R21 and N3. A company profile that makes a forty-person engineering shop look as capable as it is.',
-    'The R21 runs from the edge of Pretoria East almost to the airport, so our studio is closer to Kempton Park than a lot of people expect. We work with East Rand companies remotely: the briefing happens on a video call, and a short walk-round video or a set of photos of the plant shows us what we need to see. If you would rather meet in person, the studio is easy to reach.',
+    'Ekurhuleni is the industrial side of Gauteng. It has factories, warehouses, workshops and the freight businesses that grew up around OR Tambo International. Many companies here sell to other companies. Their buyers are procurement officers, workshop foremen and retail category managers, and those people want facts they can find quickly: part numbers, pack sizes, certifications and a phone number that gets answered.',
+    'So the design work this part of Gauteng needs tends to be practical. A product catalogue a sales rep can flip through on a customer’s counter. Carton artwork that survives a warehouse and still reads on a retail shelf. A fleet livery for trucks that spend the day on the N12, R21 and N3. A company profile that makes a small engineering shop look as capable as it is.',
+    'The R21 runs from the edge of Pretoria East almost to the airport, so our studio is closer to Kempton Park than a lot of people expect. East Rand projects run remotely: the briefing happens on a video call, and a short walk-round video or a set of photos of the plant shows us what we need to see. If you would rather meet in person, the studio is easy to reach.',
   ],
-  servicesHeading: 'Work East Rand companies bring to us',
+  servicesHeading: 'Design services for East Rand companies',
   servicesIntro:
     'Chosen for businesses that manufacture, distribute and transport. Each card links to the full service page and its published price.',
   services: [
@@ -42,7 +42,7 @@ const page: AreaPage = {
       title: 'Fleet and vehicle artwork',
       priceId: 'vehicle-branding',
       body:
-        'Liveries for rigids, panel vans, bakkies and trailers, drawn on the template for each model so the wrap installer can work straight from our files. We check the artwork for door handles, fuel caps and rivet lines before it goes out.',
+        'Liveries for rigids, panel vans, bakkies and trailers, laid out on the wrap installer’s template for each model, with every side visualised, so the installer can work straight from our files.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Vehicle branding and print design pricing',
     },
@@ -59,14 +59,14 @@ const page: AreaPage = {
       priceId: 'company-profile',
       body:
         'Large buyers ask for a profile before they add you to a vendor list. We organise yours around what they check: capacity, equipment, accreditations, safety record and contact people, with photographs of your real plant rather than stock images.',
-      href: '/pricing/marketing-materials-pretoria',
-      linkLabel: 'Company profile pricing',
+      href: '/company-profile-design-pretoria',
+      linkLabel: 'Company profile design',
     },
     {
       title: 'Factory and team photography',
       priceId: 'photo-corporate',
       body:
-        'A shoot at your premises covering the production line, the warehouse, the vehicles and the people who run them. The pictures feed the catalogue, the profile and the website, so everything shows the same operation. Travel from Pretoria has a cost, which we quote and agree with you before booking.',
+        'A half-day shoot at your premises with up to 20 staff headshots and candids of the office and the culture. The pictures feed the catalogue, the profile and the website, so everything shows the same operation. Travel from Pretoria has a cost, which we quote and agree with you before booking.',
       href: '/photography-services-pretoria',
       linkLabel: 'Photography services',
     },
@@ -82,12 +82,12 @@ const page: AreaPage = {
       title: 'Websites for B2B suppliers',
       priceId: 'website-9',
       body:
-        'Nine pages gives room for a page per product group plus the usual about and contact pages, which is what a buyer searching for a specific item needs to land on. Mobile-first, set up for search, and yours to own.',
+        'Nine pages gives room for a page per product group plus the usual about and contact pages, which is what a buyer searching for a specific item needs to land on. The package includes responsive design, SEO setup and analytics, and content management.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Nine-page website package',
     },
   ],
-  districtsHeading: 'East Rand nodes we work with',
+  districtsHeading: 'East Rand nodes and what each needs',
   districtsIntro:
     'Ekurhuleni is a string of former towns joined into one metro, and each has its own character. Times are about, outside peak traffic, from our studio.',
   districts: [
@@ -101,11 +101,11 @@ const page: AreaPage = {
     },
     {
       name: 'Boksburg',
-      note: 'Warehousing and light industry, with Jet Park on the airport side. Fleet artwork and safety signage come up often.',
+      note: 'Warehousing and light industry, with Jet Park on the airport side. Fleet artwork and safety signage are the usual needs.',
     },
     {
       name: 'Benoni',
-      note: 'Engineering works, family-owned manufacturers and a busy retail and services trade. Typically about 40–45 minutes from the studio.',
+      note: 'Engineering works, family-owned manufacturers and a busy retail and services trade. About 40–45 minutes from the studio.',
     },
     {
       name: 'Germiston',
@@ -121,7 +121,7 @@ const page: AreaPage = {
     {
       name: 'Manufacturers',
       body:
-        'Buyers compare you on specifications, so make those easy to read. Use one table style across the catalogue, put the product code in the same spot on every page, and keep a master file so a price or spec change is one edit, not a fresh layout.',
+        'Buyers compare you on specifications, so make those easy to read. Use one table style across the catalogue and put the product code in the same spot on every page, so a price or spec change is a small update, not a fresh layout.',
     },
     {
       name: 'Freight and logistics',
@@ -136,7 +136,7 @@ const page: AreaPage = {
     {
       name: 'Engineering contractors',
       body:
-        'A safety file and a track record win more work than a logo. Show real photographs of your team on site, list accreditations with their numbers, and keep the profile short enough that a procurement officer reads it all.',
+        'A safety file and a track record matter more to a buyer than a logo. Show real photographs of your team on site, list accreditations with their numbers, and keep the profile short enough that a procurement officer reads it all.',
     },
   ],
   localWork: [],
@@ -144,7 +144,7 @@ const page: AreaPage = {
   process: [
     {
       title: 'Briefing and a walk-round',
-      body: 'We go through the products and vehicles on a video call, and you send photos or a short walk-round video of the plant. We agree the scope, and a written quote follows, usually within a couple of days.',
+      body: 'We go through the products and vehicles on a video call, and you send photos or a short walk-round video of the plant. We agree the scope, and a written quote follows.',
     },
     {
       title: 'Content gathered once',
@@ -152,21 +152,21 @@ const page: AreaPage = {
     },
     {
       title: 'Layouts to approve',
-      body: 'Draft pages or concepts arrive as PDFs. Two revision rounds are included, and we review them with you by video call.',
+      body: 'Draft pages or concepts arrive as PDFs. Two rounds of changes are built into the quoted price, and we review them with you by video call.',
     },
     {
       title: 'Final files',
-      body: 'You get print, web and installer-ready files, supplied to your printer or wrap installer in the formats they need.',
+      body: 'Print-ready artwork goes to your printer or wrap installer to their specification. Websites go live and PDFs arrive online.',
     },
   ],
   faqs: [
     {
       q: 'Is your studio on the East Rand?',
-      a: 'No. Our one studio is in Waterkloof Glen, Pretoria. Kempton Park is about 35 minutes away via the R21, and most other East Rand nodes are about 40 to 50 minutes away. We work with East Rand clients remotely, and you are welcome to visit the studio.',
+      a: 'No. Our one studio is in Waterkloof Glen, Pretoria. Kempton Park is about 35 minutes away via the R21, and most other East Rand nodes are about 40 to 50 minutes away. East Rand projects run remotely, and you can book a time to visit the studio.',
     },
     {
       q: 'Do we need to meet in person?',
-      a: 'No. Most East Rand projects run entirely by video call, WhatsApp and email. If you would like to meet, the studio in Waterkloof Glen is about 35 to 50 minutes away.',
+      a: 'No. An East Rand project can run entirely by video call, WhatsApp and email. If you would like to meet, you can book a time at the studio in Waterkloof Glen, about 35 to 50 minutes away.',
     },
     {
       q: 'Our catalogue has hundreds of products. How do you handle that?',

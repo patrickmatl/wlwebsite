@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
   title: 'Mobile Solutions Pricing Pretoria',
-  description: 'Mobile app development pricing from WL CreationX in Pretoria. Native and cross-platform mobile solutions for business, quoted with clear, transparent costs.',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/mobile-solutions-pretoria',
   },
   openGraph: {
     title: 'Mobile Solutions Pricing Pretoria',
-    description: 'Mobile app development pricing from WL CreationX in Pretoria. Native and cross-platform mobile solutions for business, quoted with clear, transparent costs.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/mobile-solutions-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

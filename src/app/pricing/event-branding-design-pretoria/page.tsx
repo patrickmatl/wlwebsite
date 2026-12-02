@@ -1,128 +1,50 @@
-"use client";
+import Link from 'next/link';
+import GetInTouchButton from '@/components/GetInTouchButton';
+import PackageCard from '@/components/PackageCard';
+import FaqSection from '@/components/FaqSection';
+import { EVENT_BRANDING_FAQS, EVENT_BRANDING_PACKAGES } from '@/data/faqs/pricing-event-branding';
 
-import Link from "next/link";
-import GetInTouchButton from "@/components/GetInTouchButton";
-import GetStartedButton from '@/components/GetStartedButton';
+/*
+  Server component. The package cards read name, price and what is included from
+  pricing.ts, and the FAQ section renders EVENT_BRANDING_FAQS and builds the
+  FAQPage JSON-LD from that one array. Nothing on this page is typed twice.
 
-const pricing = [
-  {
-    // Mirrors pricing.ts event-branding, event-branding-full, event-branding-premium.
-    name: "Event Branding Essentials",
-    price: "R5,850",
-    features: [
-      "Logo & event identity",
-      "Basic signage design",
-      "1 revision round",
-      "Print-ready files"
-    ]
-  },
-  {
-    name: "Full Event Branding Pack",
-    price: "R12,000",
-    features: [
-      "Event logo, signage, lanyards, digital banners",
-      "Custom graphics & templates",
-      "2 revision rounds",
-      "Print-ready files"
-    ]
-  },
-  {
-    name: "Premium Event Experience",
-    price: "R22,000",
-    features: [
-      "Comprehensive event branding (all touchpoints)",
-      "Advanced environmental graphics",
-      "Unlimited revisions (within scope)",
-      "All final files included"
-    ]
-  }
-];
-
-// Single source of truth for the FAQ: rendered visibly below AND used to
-// generate the one FAQPage JSON-LD node, so the two always match.
-const faqs = [
-  { q: "What is event branding design?", a: "Event branding design involves creating cohesive visual identities and materials for events, ensuring a memorable and professional attendee experience." },
-  { q: "How much does event branding design cost?", a: "Our packages start from R5,850, with pricing based on event size, deliverables, and custom requirements." },
-  { q: "What is included in your event branding packages?", a: "Packages include logo, theme, signage, digital and print materials, and revision rounds. See our pricing for details." },
-  { q: "How long does it take to design event branding?", a: "Turnaround is typically 5–14 days depending on scope and complexity. Rush delivery is available on request." },
-  { q: "What if I need revisions?", a: "All packages include at least one revision round. Additional changes can be arranged as needed." },
-  { q: "Will my event branding be editable after delivery?", a: "We deliver final print-ready files with the sizes and specs your printer or venue needs. Native working files are not included in the price and can be quoted separately." },
-  { q: "Can you incorporate our company branding into event materials?", a: "Absolutely. We use your corporate identity, colors, fonts, and logos for full brand alignment." },
-  { q: "Do you design for both in-person and virtual events?", a: "Yes, we provide branding for both physical and virtual/hybrid events." },
-  { q: "Is my event information confidential?", a: "Yes, all client data is treated as strictly confidential and NDAs can be signed if required." },
-  { q: "Do you provide support for event printing?", a: "We can provide print-ready files and coordinate with printers if required." },
-  { q: "Are your services available outside Pretoria?", a: "Yes, we serve clients across South Africa and internationally via remote collaboration." },
-  { q: "How do I start a project with you?", a: "Contact us via the form or Get In Touch button to discuss your event branding needs." }
-];
+  Say each point once. The cards say what each pack includes, the steps below say
+  how a project runs, and the FAQ answers what neither does. The FAQ comes last
+  and is open (variant="list"), so every answer is readable without a click.
+*/
+const PROSE =
+  'mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white';
 
 export default function EventBrandingDesignPretoria() {
   return (
     <div className="min-h-screen bg-black text-white py-20 px-4 sm:px-6 lg:px-8">
       <section className="max-w-3xl mx-auto text-center mb-12">
         <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Event Branding Design Pretoria</h1>
-        <p className="text-lg text-gray-300 mb-6">Complete event branding solutions for conferences, launches, and activations. We design memorable event identities, signage, and digital collateral for a seamless attendee experience.</p>
+        <p className="text-lg text-gray-300 mb-6">
+          Branding for conferences, launches and activations: the event identity, the signage and the programme or
+          invitation.
+        </p>
         <GetInTouchButton className="mx-auto" />
       </section>
-      <section className="max-w-5xl mx-auto mb-16">
-        <h2 className="text-2xl font-bold text-yellow-400 mb-8 text-center">Our Packages</h2>
+
+      <section aria-labelledby="packages-heading" className="max-w-5xl mx-auto mb-16">
+        <h2 id="packages-heading" className="text-2xl font-bold text-yellow-400 mb-8 text-center">
+          Packages and prices
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pricing.map((pkg) => (
-            <div key={pkg.name} className="bg-zinc-900 rounded-xl p-8 border border-yellow-500/20 hover:border-yellow-400/60 transition-all flex flex-col items-center">
-              <h3 className="text-xl font-bold text-yellow-300 mb-4">{pkg.name}</h3>
-              <div className="text-3xl font-extrabold text-yellow-400 mb-2">{pkg.price}</div>
-              <ul className="text-gray-300 text-left mb-6 space-y-2">
-                {pkg.features.map((f, i) => (
-                  <li key={i} className="flex items-start"><span className="text-yellow-400 mr-2">•</span>{f}</li>
-                ))}
-              </ul>
-              <GetStartedButton
-                packageName={pkg.name}
-                packagePrice={pkg.price}
-                service="Event branding"
-                className="mt-auto w-full"
-              />
-            </div>
+          {EVENT_BRANDING_PACKAGES.map((pkg) => (
+            <PackageCard key={pkg.id} name={pkg.name} price={pkg.price} features={pkg.features} service="Event branding" />
           ))}
         </div>
       </section>
-      {/* FAQ - shown to every visitor; mirrors the FAQPage JSON-LD below */}
-      <section aria-label="Frequently Asked Questions" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h2>Event Branding Design FAQ</h2>
-        <dl className="not-prose mt-8 space-y-6">
-          {faqs.map((faq, i) => (
-            <div key={i} className="rounded-lg border border-zinc-800 bg-black/40 p-5">
-              <dt className="font-syne text-lg font-semibold text-white">{faq.q}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-neutral-300">{faq.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      {/* FAQ Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            'mainEntity': faqs.map(faq => ({
-              '@type': 'Question',
-              'name': faq.q,
-              'acceptedAnswer': {
-                '@type': 'Answer',
-                'text': faq.a
-              }
-            }))
-          })
-        }}
-      />
-      {/* Service detail - page-specific guidance (replaces the old templated city-name filler) */}
-      <section aria-label="Service Detail" className="mx-auto max-w-4xl px-4 py-16 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
+
+      <section aria-label="Service Detail" className={PROSE}>
         <h2>How an event branding project runs</h2>
-        <p>Event work is driven by a fixed date, so we plan backwards from the day itself. Printed signage needs printer lead time; digital assets and screen graphics can follow later without holding anything up.</p>
         <ol>
           <li>Brief: event name, date, venue, audience and any corporate identity the event must sit inside.</li>
-          <li>Identity: an event logo and visual theme, built on your brand or as a standalone look for the event.</li>
-          <li>Roll-out: the identity applied to signage, lanyards, banners, social posts and screen graphics.</li>
+          <li>Identity: an event identity and key visual, built on your brand or as a standalone look for the event.</li>
+          <li>Roll-out: the identity applied to the backdrop, banners, signage and name badges, and to the programme or invitation.</li>
           <li>Handover: print-ready files, with sizes and specs the printer or venue will ask for.</li>
         </ol>
         <h2>What to have ready before the brief</h2>
@@ -133,15 +55,21 @@ export default function EventBrandingDesignPretoria() {
           <li>Print deadlines or your preferred printer</li>
           <li>One person who can approve copy and proofs</li>
         </ul>
-        <h2>Choosing between the three packages</h2>
-        <p>Essentials suits a single-room event that needs an identity and basic signage. The Full pack fits events with several touchpoints such as lanyards, banners and templates. The Premium package is for multi-zone events where environmental graphics and unlimited revisions within scope matter.</p>
-        <h2>Related services</h2>
+        <h2>Choosing a package</h2>
+        <p>
+          Start with the event branding pack if the event needs an identity and the core pieces. The full event
+          branding pack is for larger venues that need stage and wayfinding artwork. The premium event experience is
+          for events where the whole venue is branded.
+        </p>
+        <h2>Other price lists</h2>
         <ul>
           <li><Link href="/pricing/print-design-pretoria">Print design pricing</Link></li>
           <li><Link href="/pricing/presentation-design-services-pretoria">Presentation design</Link></li>
           <li><Link href="/pricing/internal-communications-design-pretoria">Internal communications design</Link></li>
         </ul>
       </section>
+
+      <FaqSection heading="Event branding questions" faqs={EVENT_BRANDING_FAQS} variant="list" />
     </div>
   );
 }

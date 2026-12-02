@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { META_DESCRIPTION } from './content';
 
 export const metadata: Metadata = {
   title: 'Copywriting Services Pretoria & Joburg',
-  description: 'SEO copywriting for web pages, blogs and ads from R950 per page in Pretoria and Johannesburg. Persuasive, conversion-focused copy with research and revisions.',
+  description: META_DESCRIPTION,
   alternates: { canonical: 'https://wlcreationx.co.za/pricing/copywriting-services-pretoria-johannesburg' },
   openGraph: {
     title: 'Copywriting Services Pretoria & Joburg',
-    description: 'SEO copywriting for web pages, blogs and ads from R950 per page in Pretoria and Johannesburg. Persuasive, conversion-focused copy with research and revisions.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/copywriting-services-pretoria-johannesburg',
     siteName: 'WL CreationX',
     locale: 'en_ZA',

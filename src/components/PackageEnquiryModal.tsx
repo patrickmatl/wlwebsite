@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * The form behind every "Get Started" button on a pricing page.
@@ -45,7 +46,26 @@ export default function PackageEnquiryModal({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      // Keep Tab and Shift+Tab inside the dialog: from the last control it wraps to the first, and back.
+      const box = document.querySelector<HTMLElement>('[aria-labelledby="package-enquiry-title"], [role="dialog"][aria-modal="true"]');
+      const items = box
+        ? Array.from(box.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), select:not([disabled])'))
+        : [];
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     const t = setTimeout(() => firstFieldRef.current?.focus(), 60);
@@ -116,7 +136,10 @@ export default function PackageEnquiryModal({
   const field =
     'w-full rounded-md bg-black/60 border border-neutral-700 px-3 py-2.5 text-white placeholder-neutral-500 focus:border-[#FFD700] focus:outline-none focus:ring-1 focus:ring-[#FFD700]';
 
-  return (
+  // Rendered into <body>, not where the button sits. A pricing card has a backdrop filter, and a filter makes the
+  // card the containing block for anything position:fixed inside it, so the form opened inside the card's own box,
+  // overlapped the cards beside it and ran off the bottom of the screen. Outside the card it covers the viewport.
+  return createPortal(
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       role="dialog"
@@ -258,6 +281,7 @@ export default function PackageEnquiryModal({
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

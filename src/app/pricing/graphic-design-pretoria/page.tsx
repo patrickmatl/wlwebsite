@@ -1,356 +1,268 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { FaCheck } from 'react-icons/fa';
-import RelatedServices from '@/components/RelatedServices';
-import GetInTouchButton from '@/components/GetInTouchButton';
-import { serviceFAQs } from '@/data/serviceFAQs';
+import Image from 'next/image';
 import Link from 'next/link';
+import GetInTouchButton from '@/components/GetInTouchButton';
 import GetStartedButton from '@/components/GetStartedButton';
+import PackageCard from '@/components/PackageCard';
+import RelatedServices from '@/components/RelatedServices';
+import { generateFAQSchema } from '@/lib/schema';
+import {
+  CLOSING_LEAD,
+  EXTRA_ROWS,
+  FAQS,
+  IDENTITY_LEAD,
+  IDENTITY_ROWS,
+  INCLUDED_IN_EVERY_PROJECT,
+  INTRO,
+  INTRO_NOTE,
+  LOGO_LEAD,
+  LOGO_ROWS,
+  PACKAGES,
+  PACKAGES_LEAD,
+  PORTFOLIO_LOGOS,
+  PRINT_LEAD,
+  PRINT_ROWS,
+  RELATED_SERVICES,
+  SERVICE_SCHEMA,
+  STATIONERY_LEAD,
+  STATIONERY_ROWS,
+  STUDIO_LINE,
+  SYSTEM_ROWS,
+  type PriceRow,
+} from './content';
 
-const GraphicDesignPage = () => {
-  // Mirrors pricing.ts design-essential, design-professional, design-enterprise.
-  // Client component: keep these strings in step with that file by hand.
-  const designPackages = [
-    {
-      name: "Essential Design Package",
-      price: "From R3,850",
-      description: "Perfect for startups and small businesses",
-      features: [
-        "Logo Design (2 Concepts)",
-        "Business Card Design",
-        "Social Media Profile Kit",
-        "Basic Brand Guidelines",
-        "2 Revision Rounds",
-        "Final Print-Ready Files",
-        "5-7 Day Delivery",
-        "Email Support"
-      ],
-      icon: <FaCheck className="w-8 h-8 text-[#FFD700]" />
-    },
-    {
-      name: "Professional Design Package",
-      price: "From R7,850",
-      description: "Comprehensive design solutions for growing businesses",
-      features: [
-        "Logo Design (4 Concepts)",
-        "Complete Stationery Design",
-        "Social Media Kit (5 Templates)",
-        "Brochure/Flyer Design",
-        "Comprehensive Brand Guidelines",
-        "Email Signature Design",
-        "3 Revision Rounds",
-        "Final Print-Ready Files",
-        "Priority Support",
-        "3-5 Day Delivery",
-        "1 Month Free Design Support"
-      ],
-      icon: <FaCheck className="w-8 h-8 text-[#FFD700]" />
-    },
-    {
-      name: "Enterprise Design Package",
-      price: "From R15,850",
-      description: "Premium design solutions for established brands",
-      features: [
-        "Logo Design (6 Concepts)",
-        "Complete Brand Identity",
-        "Social Media Kit (10 Templates)",
-        "Marketing Collateral Design",
-        "Packaging Design",
-        "Website Graphics",
-        "Advanced Brand Guidelines",
-        "Unlimited Revisions",
-        "Final Print-Ready Files",
-        "24/7 Priority Support",
-        "2-3 Day Delivery",
-        "3 Months Free Design Support"
-      ],
-      icon: <FaCheck className="w-8 h-8 text-[#FFD700]" />
-    }
-  ];
+const SERVICE = 'Graphic design';
 
-  // Mirrors pricing.ts logo-2, social-graphics-monthly, flyer and packaging.
-  const additionalServices = [
-    {
-      name: "Logo Design",
-      price: "From R2,080",
-      features: ["2 Concepts", "2 Revisions", "Final Files", "Brand Colours & Fonts Documented"]
-    },
-    {
-      name: "Social Media Graphics",
-      price: "From R1,850/month",
-      features: ["10 Posts/Month", "2 Revisions/Post", "Custom Templates", "Content Calendar"]
-    },
-    {
-      name: "Print Design",
-      price: "From R950",
-      features: ["Business Cards", "Flyers", "Brochures", "Print-Ready Files"]
-    },
-    {
-      name: "Packaging Design",
-      price: "From R4,850",
-      features: ["3D Mockups", "Print-Ready Files", "Technical Specifications", "Production Support"]
-    }
-  ];
+const linkClass = 'text-[#FFD700] underline underline-offset-2 hover:text-[#FFE55C]';
+const h2Class = 'text-3xl font-bold text-center text-[#FFD700]';
+const leadClass = 'text-center text-neutral-300 max-w-3xl mx-auto mb-10';
 
-  const relatedServices = [
-    {
-      title: 'Brand Identity',
-      href: '/branding-solutions-pretoria',
-      description: 'Complete brand identity solutions',
-      anchor: 'Brand Identity'
-    },
-    {
-      title: 'Marketing Materials',
-      href: '/pricing/marketing-materials-pretoria',
-      description: 'Professional marketing collateral design',
-      anchor: 'Marketing'
-    },
-    {
-      title: 'Website Design',
-      href: '/pricing/website-design-pretoria',
-      description: 'Custom website design services',
-      anchor: 'Web Design'
-    },
-    {
-      title: 'Contact Us',
-      description: 'Get in touch for graphic design quotes and advice.',
-      href: '/get-in-touch-pretoria',
-      anchor: 'Contact Us'
-    }
-  ];
+const JUMP_LINKS: [string, string][] = [
+  ['#design-packages', 'Design packages'],
+  ['#logo-design', 'Logo design'],
+  ['#corporate-identity-packs', 'Corporate identity packs'],
+  ['#business-stationery', 'Business stationery'],
+  ['#print-and-digital', 'Print and digital'],
+  ['#extras-and-printing', 'Extras and printing'],
+  ['#included-in-every-project', 'What is included'],
+  ['#price-questions', 'Questions'],
+];
 
+/** One bordered list of priced items. Every row's price and includes come from pricing.ts. */
+function PriceList({ rows }: { rows: PriceRow[] }) {
+  return (
+    <ul className="divide-y divide-[#FFD700]/10 overflow-hidden rounded-lg border border-[#FFD700]/20 bg-zinc-900/50">
+      {rows.map((item) => (
+        <li key={item.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-6">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-lg font-semibold text-white">{item.name}</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-400 marker:text-[#FFD700]/70 sm:columns-2 sm:gap-x-8">
+              {item.includes.map((line) => (
+                <li key={line} className="break-inside-avoid">
+                  {line}
+                </li>
+              ))}
+            </ul>
+            {item.note ? <p className="mt-2 text-sm text-neutral-400">{item.note}</p> : null}
+          </div>
+          <div className="flex items-center justify-between gap-4 sm:shrink-0 sm:flex-col sm:items-end sm:gap-2">
+            <p className="whitespace-nowrap text-xl font-bold text-[#FFD700]">{item.price}</p>
+            {item.enquire === false ? null : (
+              <GetStartedButton
+                packageName={item.name}
+                packagePrice={item.price}
+                service={SERVICE}
+                label="Enquire"
+                variant="outline"
+                className="!px-4 !py-2 text-sm"
+              />
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function GraphicDesignPricesPage() {
   return (
     <div className="min-h-screen bg-black text-white">
-      {/* BEGIN: FAQPage Structured Data for Graphic Design Pretoria */}
-      <script type="application/ld+json" suppressHydrationWarning>
-        {`
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What graphic design services do you offer?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "We offer logo design, branding, packaging, marketing materials, social media graphics, and more for Pretoria businesses."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How much does graphic design cost in Pretoria?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Standalone logo design starts from R2,080, and full design packages start from R3,850. Pricing depends on project scope, complexity, and deliverables."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can you design a logo for my Pretoria business?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Absolutely! We create memorable, professional logos tailored to your Pretoria brand identity and audience."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do you provide brand guidelines?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, all comprehensive packages include detailed brand guidelines for Pretoria clients to ensure consistent visual identity."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can you design for print and digital?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, we design for both print (business cards, flyers, packaging) and digital (social media, web graphics) for Pretoria businesses."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How long does a design project take?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Most Pretoria design projects are completed within 3–10 days, depending on complexity and revisions."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How many revisions are included?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Revision rounds vary by package, but all Pretoria clients receive at least 2–3 rounds to ensure satisfaction."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do you provide source files?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Final files are supplied ready for print and digital use. Native working files (editable source files) are not included in our prices and can be quoted separately."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can you work with my existing brand?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, we can refresh or extend your current Pretoria brand identity to keep it modern and consistent."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Which areas of Pretoria do you serve?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "We serve all of Pretoria and surrounding regions, including Centurion, Hatfield, Brooklyn, Pretoria East, and more."
-              }
-            }
-          ]
-        }
-        `}
-      </script>
-      {/* END: FAQPage Structured Data for Graphic Design Pretoria */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        
-        {/* Hero Section */}
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mt-12 mb-16"
-        >
-          <h1 className="text-4xl font-bold mb-4">Graphic Design in Pretoria</h1>
-          <p className="text-xl text-gray-400">Professional graphic design solutions for your brand</p>
-        </motion.div>
+      {/* Both JSON-LD blocks are built from the same data the page renders: FAQS feeds the visible
+          FAQ and the FAQPage node, and the Service offers come from the catalogue ids behind the price rows. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: generateFAQSchema(FAQS) }} />
 
-        {/* Design Packages */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {designPackages.map((pkg, index) => (
-            <motion.div
-              key={pkg.name}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-zinc-900 rounded-lg p-8 border border-[#FFD700]/20 hover:border-[#FFD700]/40 transition-colors"
-            >
-              <div className="flex items-center justify-center mb-6">
-                {pkg.icon}
-              </div>
-              <h3 className="text-2xl font-bold text-[#FFD700] text-center mb-4">{pkg.name}</h3>
-              <p className="text-3xl font-bold text-center mb-4">{pkg.price}</p>
-              <p className="text-neutral-300 text-center mb-6">{pkg.description}</p>
-              <div className="space-y-4">
-                <ul className="space-y-2">
-                  {pkg.features.map((feature, i) => (
-                    <li key={i} className="flex items-start">
-                      <FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" />
-                      <span className="text-neutral-300">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-8">
-                <GetInTouchButton 
-                  variant="primary" 
-                  text="Get Started" 
-                  className="w-full py-3 px-4 bg-[#FFD700] text-black font-semibold rounded hover:bg-[#FFE44D] transition-colors"
-                />
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Additional Services */}
-        <div className="mt-20">
-          <h2 className="text-3xl font-bold text-center mb-12">Additional Services</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {additionalServices.map((service, index) => (
-              <motion.div
-                key={service.name}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-zinc-900 rounded-lg p-6 border border-[#FFD700]/20"
-              >
-                <h3 className="text-xl font-bold text-[#FFD700] mb-2">{service.name}</h3>
-                <p className="text-2xl font-bold mb-4">{service.price}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, i) => (
-                    <li key={i} className="flex items-start">
-                      <FaCheck className="text-[#FFD700] mr-2 flex-shrink-0 mt-1" />
-                      <span className="text-neutral-300">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <GetStartedButton
-                  packageName={service.name}
-                  packagePrice={service.price}
-                  service="Graphic design"
-                  label="Enquire"
-                  className="mt-4 w-full"
-                />
-              </motion.div>
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        {/* The breadcrumb comes from the site layout; a second one here would duplicate it. */}
+        <header className="mx-auto mb-16 mt-12 max-w-3xl text-center">
+          <h1 className="mb-6 text-4xl font-bold md:text-5xl">Graphic Design Prices in Pretoria</h1>
+          <p className="mb-4 text-xl text-white/90">{INTRO}</p>
+          <p className="text-neutral-400">{INTRO_NOTE}</p>
+          <nav aria-label="On this page" className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            {JUMP_LINKS.map(([href, label]) => (
+              <a key={href} href={href} className={linkClass}>
+                {label}
+              </a>
             ))}
-          </div>
-        </div>
+          </nav>
+        </header>
 
-        {/* FAQ Section */}
-        <section className="py-20 bg-neutral-800 rounded-lg mt-20">
-          <div className="max-w-4xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-white text-center mb-12">
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-6">
-              {serviceFAQs['graphic-design']?.map((faq, index) => (
-                <motion.div
-                  key={faq.question}
-                  className="bg-neutral-900 rounded-lg p-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <h3 className="text-xl font-bold text-white mb-3">{faq.question}</h3>
-                  <p className="text-neutral-400">{faq.answer}</p>
-                </motion.div>
-              )) || []}
-            </div>
+        <section id="design-packages" aria-labelledby="design-packages-heading" className="mb-20 scroll-mt-24">
+          <h2 id="design-packages-heading" className={`${h2Class} mb-4`}>
+            Design packages
+          </h2>
+          <p className={leadClass}>{PACKAGES_LEAD}</p>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {PACKAGES.map((pkg) => (
+              <PackageCard key={pkg.id} name={pkg.name} price={pkg.price} features={pkg.features} service={SERVICE} />
+            ))}
           </div>
         </section>
 
-        {/* Related Services */}
-        <div className="mt-20">
-          <RelatedServices 
-            currentService="graphic-design"
-            services={relatedServices}
-          />
-        </div>
-        {/* Contextual link to homepage with varied phrasing */}
-        <div className="mt-10 text-center">
-          <p className="text-neutral-400 text-sm">
-            Discover more from our <Link href="/" className="text-[#FFD700] hover:underline">graphic designers in Pretoria</Link> on the homepage.
+        <section id="logo-design" aria-labelledby="logo-design-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="logo-design-heading" className={`${h2Class} mb-4`}>
+            Logo design
+          </h2>
+          <p className={leadClass}>{LOGO_LEAD}</p>
+          <PriceList rows={LOGO_ROWS} />
+          <p className="mt-6 text-center text-neutral-300">
+            How a logo project runs, and what you receive, is on the{' '}
+            <Link href="/logo-design-pretoria" className={linkClass}>
+              logo design page
+            </Link>
+            .
           </p>
-        </div>
-      </div>
+        </section>
 
-      <section className="mx-auto max-w-4xl px-4 py-12 prose prose-invert prose-headings:font-syne prose-headings:text-[#FFD700] prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white">
-        <h3>Frequently Asked Questions about Graphic Design in Pretoria</h3>
-        <div><h4>What graphic design services do you offer?</h4><p>We offer logo design, branding, packaging, marketing materials, social media graphics, and more for Pretoria businesses. Our services are tailored to your specific goals and industry, ensuring your brand stands out in a crowded marketplace.</p><p>From initial brainstorming to final files, we work closely with Pretoria clients to deliver creative solutions that drive results and support your business growth.</p></div>
-        <div><h4>How much does graphic design cost in Pretoria?</h4><p>Standalone logo design starts from R2,080, and full design packages start from R3,850. Pricing depends on project scope, complexity, and deliverables. We provide transparent quotes and flexible options for Pretoria businesses of all sizes.</p><p>Our goal is to deliver exceptional value and quality, helping Pretoria companies invest confidently in their brand’s visual presence.</p></div>
-        <div><h4>Can you design a logo for my Pretoria business?</h4><p>Absolutely! We create memorable, professional logos tailored to your Pretoria brand identity and audience. Our logo design process includes research, concept development, and multiple revisions to ensure the perfect result.</p><p>Your logo will be delivered in all necessary formats for print and digital use, giving your Pretoria business a strong and versatile visual foundation.</p></div>
-        <div><h4>Do you provide brand guidelines?</h4><p>Yes, all comprehensive packages include detailed brand guidelines for Pretoria clients to ensure consistent visual identity. These guidelines cover logo usage, color palettes, typography, and more.</p><p>Brand guidelines empower Pretoria businesses to maintain a cohesive look and feel across all marketing channels, both now and in the future.</p></div>
-        <div><h4>Can you design for print and digital?</h4><p>Yes, we design for both print (business cards, flyers, packaging) and digital (social media, web graphics) for Pretoria businesses. Our team understands the unique requirements of each medium and ensures your designs look great everywhere.</p><p>We provide print-ready files and digital assets, so Pretoria clients can launch campaigns with confidence and consistency.</p></div>
-        <div><h4>How long does a design project take?</h4><p>Most Pretoria design projects are completed within 3–10 days, depending on complexity and revisions. We provide clear timelines and regular updates, so you always know what to expect.</p><p>For urgent needs, we offer expedited services to help Pretoria businesses meet tight deadlines without sacrificing quality.</p></div>
-        <div><h4>How many revisions are included?</h4><p>Revision rounds vary by package, but all Pretoria clients receive at least 2–3 rounds to ensure satisfaction. We believe in a collaborative process and work with you until the design meets your expectations.</p><p>Additional revisions can be arranged if needed, providing flexibility and peace of mind for Pretoria businesses.</p></div>
-        <div><h4>Do you provide source files?</h4><p>Final files are supplied ready for print and digital use. Native working files (editable source files) are not included in our prices and can be quoted separately.</p><p>Ask for native files when you request a quote if you plan to edit the artwork yourself or hand it to another designer.</p></div>
-        <div><h4>Can you work with my existing brand?</h4><p>Yes, we can refresh or extend your current Pretoria brand identity to keep it modern and consistent. Our team respects your existing brand equity while introducing creative updates that align with your goals.</p><p>Updating your brand is a cost-effective way for Pretoria businesses to stay relevant and competitive in a dynamic market.</p></div>
-        <div><h4>Which areas of Pretoria do you serve?</h4><p>We serve all of Pretoria and surrounding regions, including Centurion, Hatfield, Brooklyn, Pretoria East, and more. Our digital-first approach allows us to work with clients remotely or in person, providing the same high level of service wherever you are.</p><p>No matter your location in Pretoria, WL CreationX is ready to help you achieve your graphic design goals and elevate your brand presence.</p></div>
-      </section>
+        {/* Switched off: PORTFOLIO_LOGOS is empty until the owner confirms the work and the permission
+            to show it (D6, D7). With an empty list nothing below renders. */}
+        {PORTFOLIO_LOGOS.length > 0 ? (
+          <section id="logo-portfolio" aria-labelledby="logo-portfolio-heading" className="mb-20 scroll-mt-24">
+            <h2 id="logo-portfolio-heading" className={`${h2Class} mb-4`}>
+              Logo examples
+            </h2>
+            <p className={leadClass}>
+              The{' '}
+              <Link href="/logo-design-pretoria" className={linkClass}>
+                logo design page
+              </Link>{' '}
+              has more, and the{' '}
+              <Link href="/project-showcase-pretoria" className={linkClass}>
+                project showcase
+              </Link>{' '}
+              covers packaging as well.
+            </p>
+            <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {PORTFOLIO_LOGOS.map((logo) => (
+                <figure key={logo.src} className="overflow-hidden rounded-lg bg-zinc-900">
+                  <Image
+                    src={logo.src}
+                    alt={logo.alt}
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
+                    className="h-auto w-full"
+                  />
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section id="corporate-identity-packs" aria-labelledby="corporate-identity-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="corporate-identity-heading" className={`${h2Class} mb-4`}>
+            Corporate identity packs
+          </h2>
+          <p className={leadClass}>{IDENTITY_LEAD}</p>
+          <PriceList rows={IDENTITY_ROWS} />
+        </section>
+
+        <section id="business-stationery" aria-labelledby="business-stationery-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="business-stationery-heading" className={`${h2Class} mb-4`}>
+            Business stationery
+          </h2>
+          <p className={leadClass}>{STATIONERY_LEAD}</p>
+          <PriceList rows={STATIONERY_ROWS} />
+        </section>
+
+        <section id="print-and-digital" aria-labelledby="print-and-digital-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="print-and-digital-heading" className={`${h2Class} mb-4`}>
+            Print and digital design
+          </h2>
+          <p className={leadClass}>{PRINT_LEAD}</p>
+          <PriceList rows={PRINT_ROWS} />
+        </section>
+
+        <section id="brand-guidelines-and-social" aria-labelledby="brand-guidelines-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="brand-guidelines-heading" className={`${h2Class} mb-10`}>
+            Brand guidelines and social media graphics
+          </h2>
+          <PriceList rows={SYSTEM_ROWS} />
+        </section>
+
+        <section id="extras-and-printing" aria-labelledby="extras-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="extras-heading" className={`${h2Class} mb-10`}>
+            Extra rounds and printing
+          </h2>
+          <PriceList rows={EXTRA_ROWS} />
+        </section>
+
+        <section id="included-in-every-project" aria-labelledby="included-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="included-heading" className={`${h2Class} mb-8`}>
+            Included in every design project
+          </h2>
+          <div className="rounded-xl bg-zinc-900/50 p-6 md:p-8">
+            <ul className="list-inside list-disc space-y-3 text-white/80">
+              {INCLUDED_IN_EVERY_PROJECT.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="price-questions" aria-labelledby="price-questions-heading" className="mx-auto mb-20 max-w-4xl scroll-mt-24">
+          <h2 id="price-questions-heading" className={`${h2Class} mb-8`}>
+            Graphic design price questions
+          </h2>
+          {/* Every answer is printed in full. A closed accordion would add nothing for a few short
+              answers, and this domain has had a hidden-text manual action. */}
+          <div className="space-y-4">
+            {FAQS.map((faq) => (
+              <div key={faq.question} className="rounded-lg border border-[#FFD700]/20 bg-zinc-900/50 p-5 sm:p-6">
+                <h3 className="text-xl font-semibold text-[#FFD700]">{faq.question}</h3>
+                <p className="mt-2 text-neutral-300">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-neutral-300">
+            What moves the price of a job is covered in our{' '}
+            <Link href="/creative-industry-blog-pretoria/graphic-design-cost-pretoria-2026" className={linkClass}>
+              graphic design cost guide
+            </Link>
+            .
+          </p>
+        </section>
+
+        <RelatedServices currentService="Graphic Design" services={RELATED_SERVICES} />
+
+        <section aria-labelledby="quote-heading" className="mx-auto mt-20 max-w-3xl text-center">
+          <h2 id="quote-heading" className={`${h2Class} mb-4`}>
+            Ask for a quote
+          </h2>
+          <p className="mb-4 text-neutral-300">{CLOSING_LEAD}</p>
+          <p className="mb-8 text-neutral-400">{STUDIO_LINE}</p>
+          <div className="flex justify-center">
+            <GetInTouchButton text="Ask for a quote" />
+          </div>
+          <p className="mt-8 text-sm text-neutral-400">
+            See everything WL CreationX does on the{' '}
+            <Link href="/" className={linkClass}>
+              homepage
+            </Link>
+            .
+          </p>
+        </section>
+      </div>
     </div>
   );
-};
-
-export default GraphicDesignPage;
+}

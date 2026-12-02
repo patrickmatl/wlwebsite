@@ -1,18 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { sharedViewport } from '@/app/shared-metadata';
+import { META_DESCRIPTION } from './content';
 
 export const viewport = sharedViewport;
 
 export const metadata: Metadata = {
   title: 'Marketing Materials Pricing Pretoria',
-  description: 'Marketing material design pricing from WL CreationX in Pretoria. Brochures, flyers, business cards and branded collateral with clear per-item design rates.',
+  description: META_DESCRIPTION,
   alternates: {
     canonical: 'https://wlcreationx.co.za/pricing/marketing-materials-pretoria',
   },
   openGraph: {
     title: 'Marketing Materials Pricing Pretoria',
-    description: 'Marketing material design pricing from WL CreationX in Pretoria. Brochures, flyers, business cards and branded collateral with clear per-item design rates.',
+    description: META_DESCRIPTION,
     url: 'https://wlcreationx.co.za/pricing/marketing-materials-pretoria',
     siteName: 'WL CreationX',
     locale: 'en_ZA',
