@@ -1,18 +1,17 @@
 import type { AreaPage } from '@/data/area-pages';
 import { includedFigure, rand, randInline } from '@/data/faqs/catalogue';
 
-/** "4", read from the catalogue line "4 vertical videos edited from footage you supply". */
+/** Clip count of the social pack, read from its catalogue line so the copy cannot drift. */
 const SOCIAL_VIDEOS = includedFigure('social-video-pack', /^(\d+) vertical videos/i);
 
 /**
- * Video editing and post production, Pretoria. In person at the Pretoria
- * studio (194 Bancor Avenue, Waterkloof Glen), remote elsewhere. Every price
- * is read from the catalogue through the rand helpers (video-edit-only,
- * social-video-pack, video-extra-cutdowns, video-subtitles, logo-sting). The
- * catalogue says edit-only is "you supply the footage, we cut and grade it",
- * so captions and sound finishing are not promised on a base edit, and no
- * project-file wording is used (D2). Do not copy this entry for another city:
- * each location page has its own copy.
+ * Video editing and post production, Pretoria: in person at the studio, 194
+ * Bancor Avenue, Waterkloof Glen; remote for anyone further away. All prices
+ * go through the rand helpers (video-edit-only, social-video-pack,
+ * video-extra-cutdowns, video-subtitles, logo-sting, video-script-storyboard).
+ * Edit-only means the client supplies the footage and we cut and grade it, so a
+ * base edit promises no captions or sound finishing, and there is no
+ * project-file wording (D2). Pretoria copy only: other cities have their own.
  */
 const page: AreaPage = {
   kind: 'video-editing',
@@ -40,39 +39,39 @@ const page: AreaPage = {
     'Our edit-only service is for exactly that: you supply the footage, and we cut and grade it. We also edit short vertical videos for social media, add subtitles in English and Afrikaans, animate logos for intros and outros, and cut extra versions of a finished film for different platforms.',
     'The studio is in Pretoria, so clients in Pretoria and Centurion can arrange to come in, watch a cut with us and decide on changes there and then. Clients elsewhere review each version online, and feedback is most precise when it names the timecode.',
   ],
-  servicesHeading: 'What we edit',
+  servicesHeading: 'Editing at the Waterkloof Glen studio',
   servicesIntro:
-    'Video post-production from the price list.',
+    'Catalogue prices. The edit itself is confirmed in a fixed quote before we start.',
   services: [
     {
-      title: 'Edit-only and post production',
+      title: 'Edit-only post production',
       priceId: 'video-edit-only',
       body:
-        'You supply the footage and we cut and grade it. The price is for the edit, so the quote depends on the length and the amount of footage, and is confirmed before we start.',
+        'For Menlyn corporate teams and Centurion event companies with footage already shot: bring it on a drive or send a link, and we cut and grade it. The running time and the volume of footage set the quote.',
       href: '/videography-services-pretoria',
       linkLabel: 'Videography services',
     },
     {
-      title: 'Short-form social video edits',
+      title: 'Social video pack',
       priceId: 'social-video-pack',
       body:
-        'Four vertical videos edited from footage you supply, up to 60 seconds each, with captions, on-screen text, licensed music and exports sized for every platform.',
+        `For creators and small businesses in Brooklyn and Lynnwood who film every week: ${SOCIAL_VIDEOS} vertical clips cut from your own footage and sized for each platform.`,
       href: '/pricing/social-media-pretoria',
       linkLabel: 'Social media pricing',
     },
     {
-      title: 'Extra social cutdowns',
+      title: 'Extra vertical cutdowns',
       priceId: 'video-extra-cutdowns',
       body:
-        'Vertical 9:16 versions of a finished film, cut for Reels and TikTok.',
+        'Already have a finished film? We recut it in 9:16 for Reels and TikTok instead of cropping the wide version.',
       href: '/videography-services-pretoria',
-      linkLabel: 'Extra cutdown prices',
+      linkLabel: 'Cutdown prices',
     },
     {
-      title: 'Subtitles',
+      title: 'English and Afrikaans subtitles',
       priceId: 'video-subtitles',
       body:
-        'Burned-in or SRT subtitles in English and Afrikaans, so a video works with the sound off.',
+        'Useful for Arcadia public bodies and associations whose awareness videos are often watched on mute: burned into the picture or supplied as an SRT file.',
       href: '/videography-services-pretoria',
       linkLabel: 'Subtitle prices',
     },
@@ -80,9 +79,9 @@ const page: AreaPage = {
       title: 'Animated logo sting',
       priceId: 'logo-sting',
       body:
-        'Your logo animated as a 3 to 5 second intro or outro, with a licensed sound effect, in Full HD and 4K and a transparent-background version for other editors.',
+        'A short animated opener or closer for a Hatfield lecture series, a podcast or a company channel, with a transparent-background version that other editors can drop in.',
       href: '/pricing/corporate-video-pretoria',
-      linkLabel: 'Animated logo sting price',
+      linkLabel: 'Logo sting price',
     },
     {
       title: 'Scripts and explainers',
@@ -142,58 +141,54 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How a video editing project runs',
+  processHeading: 'How an edit runs at the studio',
   process: [
     {
-      title: 'Brief and footage handover',
-      body: 'We agree the purpose, audience, length and platforms. You send the footage through a file-transfer link or, by arrangement, bring it to the studio on a drive.',
+      title: 'Brief at the studio or by email',
+      body: 'Tell us who the video is for, where it will play and how long it should be. Drop the footage at Bancor Avenue on a drive, by arrangement, or send a transfer link.',
     },
     {
-      title: 'First cut',
-      body: 'We assemble a first cut with placeholder music and graphics. You review it online, noting your changes against timecodes, or at the studio by arrangement.',
+      title: 'Watch the first cut together',
+      body: 'Pretoria and Centurion clients can sit in at the studio for the first cut and settle changes in the room. If you cannot come in, you get a link and note changes by timecode.',
     },
     {
-      title: 'Changes and colour grade',
-      body: 'We make the changes from one consolidated list, then grade the picture.',
+      title: 'Revisions, then the grade',
+      body: 'Your changes go into one list and are made together. The colour grade follows once the cut is agreed.',
     },
     {
-      title: 'Delivery',
-      body: 'You receive the final video in the formats you need for your platforms.',
+      title: 'Exports',
+      body: 'Final files for each platform named in the brief, with subtitles or a logo sting if those are part of the job. Both are available as add-ons.',
     },
   ],
   faqs: [
     {
       q: 'How much does video editing cost?',
-      a: `Edit-only and post production starts ${randInline('video-edit-only')}, where you supply the footage and we cut and grade it. The final price depends on the length and the amount of footage and is confirmed before we start. Four short vertical social videos are ${rand('social-video-pack')}, extra social cutdowns start ${randInline('video-extra-cutdowns')} and subtitles ${randInline('video-subtitles')}.`,
+      a: `Editing footage you supply starts ${randInline('video-edit-only')}. The running time and the amount of footage decide the final figure, which we confirm before starting. The social pack of ${SOCIAL_VIDEOS} vertical videos is ${rand('social-video-pack')}, extra cutdowns start ${randInline('video-extra-cutdowns')} and subtitles ${randInline('video-subtitles')}.`,
     },
     {
-      q: 'Can I supply my own footage?',
-      a: 'Yes, that is what edit-only is for. Phone and camera footage both work, provided the files are the originals and the audio is usable.',
+      q: 'Can I sit in on the edit at the studio?',
+      a: 'Yes, by arrangement, at 194 Bancor Avenue in Waterkloof Glen. It works best for the first cut, when most decisions get made. Clients outside Pretoria and Centurion review online.',
     },
     {
-      q: 'Can I come to the studio?',
-      a: 'Yes, by arrangement at 194 Bancor Avenue in Waterkloof Glen. Clients in Pretoria and Centurion can watch the cut with us there. Everyone else reviews online.',
+      q: 'We recorded a lecture series in Hatfield. Can you tidy it up?',
+      a: 'Yes. We trim the dead air at the start and end, cut out the breaks, and can add a logo sting and subtitles if you want them. Send the original recordings, with audio that is clear enough to use.',
+    },
+    {
+      q: 'Will phone footage work?',
+      a: 'Usually, if you send the original files rather than copies saved from a messaging app, and the sound is usable.',
     },
     {
       q: 'Do you film as well?',
-      a: 'Yes. We offer corporate video, event coverage and drone video. If you want us to shoot and edit, see our videography services.',
-    },
-    {
-      q: 'What do I receive at the end?',
-      a: 'The final video exported for the platforms you need.',
-    },
-    {
-      q: 'Can you add subtitles in Afrikaans?',
-      a: 'Yes. Subtitles are available in English and Afrikaans, burned in or as an SRT file.',
+      a: 'Yes, though this page is about editing. For corporate video, event coverage or drone filming in Pretoria, see our videography services.',
     },
   ],
-  closingHeading: 'Tell us about your video',
+  closingHeading: 'Bring us your footage',
   closing:
-    'Send the length and amount of footage, where the video will be shown and your deadline. We will confirm a fixed quote, and you can arrange to bring the footage to the studio.',
+    'Send a note on what you filmed, what the video is for and the date you need it. We will reply with a fixed quote, and you can arrange to drop the drive off at the studio.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
-    { href: '/creative-industry-blog-pretoria/how-to-prepare-footage-for-video-editing', label: 'How to prepare footage for editing' },
-    { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
+    { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'What video editing costs' },
+    { href: '/creative-industry-blog-pretoria/how-to-prepare-footage-for-video-editing', label: 'Getting footage ready for an editor' },
+    { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'Editing video for social platforms' },
   ],
 };
 

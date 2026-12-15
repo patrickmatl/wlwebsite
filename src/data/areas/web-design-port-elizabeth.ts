@@ -1,5 +1,4 @@
 import type { AreaPage } from '@/data/area-pages';
-import { rand } from '@/data/faqs/catalogue';
 
 /**
  * Port Elizabeth (Gqeberha) web design: served remotely from the Pretoria
@@ -20,22 +19,22 @@ const page: AreaPage = {
   eyebrow: 'Gqeberha · Nelson Mandela Bay, built remotely',
   h1: 'Web Design for Port Elizabeth (Gqeberha) Businesses',
   lead:
-    'Port Elizabeth, officially Gqeberha, is a city of automotive suppliers, harbours, citrus exporters and coastal tourism. WL CreationX builds websites and online shops for Nelson Mandela Bay businesses from a Pretoria studio: the scope and price are written down first, and the design is reviewed on a link and a call.',
+    'Port Elizabeth, officially Gqeberha, is a city of automotive suppliers, harbours, citrus exporters and coastal tourism. Many of the people reading a Bay company’s website have never been to the Eastern Cape. WL CreationX designs for that reader from Pretoria, agreeing the pages and the fee before design begins and sharing each stage online.',
   ctaLabel: 'Get a Port Elizabeth website quote',
   quickFacts: [
     { label: 'Names used', value: 'Port Elizabeth and Gqeberha' },
     { label: 'Studio', value: 'One studio, in Pretoria' },
-    { label: 'Quotes', value: 'By page count and features' },
+    { label: 'Written for', value: 'Plant buyers, importers, visitors' },
   ],
   introHeading: 'Websites for a city that sells to the rest of the world',
   intro: [
     'Nelson Mandela Bay trades far beyond its own borders. Component makers supply vehicle plants, exporters ship citrus and manufactured goods through the port, and tourism operators sell the coast to visitors who have never been here. Their websites have to work for buyers who are not local, which changes what a good site looks like.',
     'A supplier or exporter site is read by procurement teams and overseas buyers who want proof you are a serious operation: what you make, to what standard, your certifications and a person to contact. A tourism or hospitality site is read on phones, often by someone planning a trip, so speed, clear prices and a simple booking or enquiry route matter more than elaborate design.',
-    'People in the Bay still search for both names, Port Elizabeth and Gqeberha, and a good site uses the name its own customers use. The work is remote: a written scope, a private staging link for review and a call to talk it through.',
+    'People in the Bay still search for both names, Port Elizabeth and Gqeberha, and a good site uses the name its own customers use. Our studio is at the other end of the country, in Pretoria, which suits a business used to selling at a distance: the brief, the drafts and the sign-off all happen by email and video.',
   ],
   servicesHeading: 'Website packages for Nelson Mandela Bay businesses',
   servicesIntro:
-    'These are the published rates for each package.',
+    'Exporters and component makers mostly need the nine-page or catalogue site; guest houses and practices, six pages.',
   services: [
     {
       title: 'A nine-page business website',
@@ -43,13 +42,13 @@ const page: AreaPage = {
       body:
         'Manufacturers, exporters and larger service firms usually need a page for each product line or service, a page for quality and certifications, and a clear contact route. Nine pages gives that room.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Website design packages and prices',
+      linkLabel: 'Nine-page website detail',
     },
     {
       title: 'A six-page business website',
       priceId: 'website-6',
       body:
-        'Six pages fit a smaller firm, a practice or a guest house: home, about, key services or rooms, a gallery or case-study page and contact.',
+        'A Summerstrand guest house might use the six for home, rooms, the area, a photo gallery, rates and booking. A Newton Park practice would swap rooms for practitioners and treatments.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Six-page website detail',
     },
@@ -57,7 +56,7 @@ const page: AreaPage = {
       title: 'A catalogue website for suppliers',
       priceId: 'website-catalog',
       body:
-        'Component suppliers and trade distributors can list products with search and filtering, so a buyer finds the right part and phones or emails to order.',
+        'Struandale and Deal Party component makers can publish part ranges by vehicle platform or material, with filters, and let a plant buyer request a quote against a specific item.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Catalogue website detail',
     },
@@ -65,9 +64,9 @@ const page: AreaPage = {
       title: 'An online shop',
       priceId: 'ecommerce',
       body:
-        'For retailers and producers who sell outside the Eastern Cape. The Basic package starts with an online store and a product catalogue, with payment gateway integration.',
+        'For a Bay brand that wants customers in Johannesburg or Cape Town to buy without phoning first. Basic comes with the store, a product catalogue and payment gateway integration.',
       href: '/pricing/ecommerce-pretoria',
-      linkLabel: 'E-commerce website pricing',
+      linkLabel: 'Online shop pricing',
     },
     {
       title: 'A custom web application',
@@ -81,14 +80,14 @@ const page: AreaPage = {
       title: 'Technical SEO audit',
       priceId: 'seo-technical-audit',
       body:
-        'A site that exporters and procurement teams cannot find needs diagnosing before it is rebuilt. The audit shows what is holding it back.',
+        'An existing site that importers cannot find is worth diagnosing before anyone rebuilds it. The audit shows what is holding it back.',
       href: '/pricing/seo-pretoria',
-      linkLabel: 'SEO services and pricing',
+      linkLabel: 'Technical audit pricing',
     },
   ],
   districtsHeading: 'Nelson Mandela Bay business areas and the sites they need',
   districtsIntro:
-    'Remote work means one price for every suburb. The notes show what each part of the Bay tends to need.',
+    'Summerstrand or Coega, the fee is identical. These notes are about what each part of the Bay should put first.',
   districts: [
     {
       name: 'Central & Richmond Hill',
@@ -121,7 +120,7 @@ const page: AreaPage = {
     {
       name: 'Exporters and logistics',
       body:
-        'Overseas buyers read in plain English and expect clear information about what you ship, where, and how to get a quote. A short quote request form and visible contact details on every page help.',
+        'Overseas buyers read in plain English and expect clear information about what you ship, where, and how to ask for a price. A short request form and a named contact help.',
     },
     {
       name: 'Tourism and hospitality',
@@ -131,58 +130,54 @@ const page: AreaPage = {
     {
       name: 'Professional and medical practices',
       body:
-        'Make the location, the practitioner and the booking route the first things a visitor sees, then give each service its own page.',
+        'Make the location, the practitioner and the booking route the first things a visitor sees, then split the treatments or services across separate pages.',
     },
   ],
   localWork: [],
   processHeading: 'How a remote Nelson Mandela Bay website project runs',
   process: [
     {
-      title: 'A call, then the scope in writing',
-      body: 'On a video call we go through your buyers, what you supply and the content you have. Pages, features and a fixed price then come back in a written scope by email.',
+      title: 'Start with the buyer',
+      body: 'We ask who reads your site, an OEM buyer, an importer abroad, a family booking a holiday, and what they need to trust you. The page plan and fixed price come back by email.',
     },
     {
-      title: 'Design shared on a staging link',
-      body: 'The design is reviewed on a staging link, on whatever devices you use. Changes can come back as a marked-up PDF or a WhatsApp message. Two rounds of changes are built into the quoted price.',
+      title: 'Your evidence, gathered once',
+      body: 'Quality certificates, product data, shipping regions, room photographs. We list it per page and agree when each item reaches us, so nothing is invented to fill a gap.',
     },
     {
-      title: 'Content, build and testing',
-      body: 'A component maker supplies quality and capability details, and a guest house supplies rates and room photographs. These reach us on dates we agree, and the finished site is tested on mobile and desktop before launch.',
+      title: 'Review at your own pace',
+      body: 'The site is built on a staging address you can share with your export manager or owner. Notes come back by email or WhatsApp; the quote includes two rounds.',
     },
     {
-      title: 'Launch and handover',
-      body: 'The site goes live. Because content management is part of the three-, six- and nine-page packages, your team can change copy and images without us.',
+      title: 'Launch',
+      body: 'After go-live, staff change copy, rates and photos themselves, since the page-count packages include content management.',
     },
   ],
   faqs: [
-    {
-      q: 'Is there a WL CreationX office in Port Elizabeth?',
-      a: 'No. Our only studio is at 194 Bancor Ave, Waterkloof Glen, Pretoria, with no office, staff or phone line in Port Elizabeth or Gqeberha. Nelson Mandela Bay sites are built remotely by the team that works with our Pretoria clients.',
-    },
     {
       q: 'Should the site say Port Elizabeth or Gqeberha?',
       a: 'It depends on what your customers call the city. Many people still search for Port Elizabeth, and the official name is Gqeberha. We can use both where it reads naturally, so people searching either name can find you.',
     },
     {
-      q: 'How much does a website cost?',
-      a: `A six-page site is ${rand('website-6')} and a nine-page site is ${rand('website-9')}. A catalogue website for a supplier is ${rand('website-catalog')}. The rates are the same for every client, and hosting and domain registration are paid separately to the provider.`,
-    },
-    {
-      q: 'How long does a website take?',
-      a: 'We do not publish a standard timeline. The number of pages matters, and so does how soon the technical information and photographs are ready.',
-    },
-    {
       q: 'Can you build a site for an exporter or supplier?',
-      a: 'Yes. We structure the site around what a buyer needs: products or capabilities, quality information and a clear route to a quote. We will not invent certifications or claims, so we ask you for the real information.',
+      a: 'Yes. The site is organised around a buyer’s checklist: what you make, the standards you meet and how to request a price. We publish only certifications and claims you can back up, so we ask for the documents.',
     },
     {
-      q: 'Who holds the domain and the logins?',
-      a: 'The domain is best registered to you or your company, and the administrator logins reach you at launch.',
+      q: 'Our buyers are overseas. Does that change the site?',
+      a: 'It changes the wording more than the design. Plain English, no local shorthand, and contact details that include the country code and your time zone. Product pages carry the specifications a buyer would otherwise email to ask for.',
+    },
+    {
+      q: 'Can a guest house take bookings through the site?',
+      a: 'A six-page site can send a booking enquiry, or link to the booking system you already use. Taking payment on the site itself moves you into the online shop packages or custom work, which we would scope first.',
+    },
+    {
+      q: 'Is anyone from WL CreationX based in the Bay?',
+      a: 'No. There is one studio, in Waterkloof Glen, Pretoria, and no office, staff or phone line in Nelson Mandela Bay. Everything runs by video call, email and courier, and on-site work is possible only by arrangement, with travel quoted and agreed first.',
     },
   ],
   closingHeading: 'What should your site show buyers?',
   closing:
-    'Tell us what you make or sell, who buys it and when the site has to be live. A video call comes first, then a written scope and a fixed quote that you can approve from Port Elizabeth.',
+    'Describe what you make or offer, who buys it and where they are. We set up a video call, then email a page plan and a fixed quote you can approve from the Bay.',
 };
 
 export default page;

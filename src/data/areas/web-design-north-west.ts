@@ -1,5 +1,4 @@
 import type { AreaPage } from '@/data/area-pages';
-import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
  * North West province web design: a province-level page that covers several
@@ -20,82 +19,82 @@ const page: AreaPage = {
   metaTitle: 'Web Design North West & Rustenburg | WL CreationX',
   metaDescription:
     'Web design for Rustenburg, Potchefstroom, Klerksdorp, Mahikeng and Brits mining suppliers, farms and professional firms, built remotely from Pretoria.',
-  eyebrow: 'North West · built in Pretoria, run remotely',
+  eyebrow: 'Rustenburg to Mahikeng · from our Pretoria studio',
   h1: 'Web Design for North West Businesses',
   lead:
-    'WL CreationX builds business websites, catalogue sites and online shops for companies in Rustenburg, Potchefstroom, Klerksdorp, Mahikeng and Brits. Our studio is in Pretoria. You get the scope and price in writing first, and the design is reviewed on a private link, a video call or WhatsApp.',
+    'A mine’s procurement office in Rustenburg, a parent in Potchefstroom and a department in Mahikeng all check a supplier’s website before they make contact. WL CreationX designs those sites for North West companies from its Pretoria studio, just over the provincial line from Brits. You agree the pages and the price before any design starts, and you follow the build from your own office.',
   ctaLabel: 'Get a North West website quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria, visits by arrangement' },
+    { label: 'Studio', value: 'Pretoria, near Brits and Madibeng' },
     { label: 'Covers', value: 'Any town in the province' },
-    { label: 'Reviews', value: 'Private link, call, WhatsApp' },
+    { label: 'Contact', value: 'Video call, email, courier' },
   ],
   introHeading: 'One province, several very different towns',
   intro: [
     'North West is not one market. Rustenburg is a mining and industrial centre with a supplier base to match. Potchefstroom is a university town with education, research and student-facing businesses. Klerksdorp and the surrounding area mix mining services with farming and retail. Mahikeng is the provincial capital, with government, professional services and the businesses that sell to them. Brits sits close to Pretoria and serves manufacturers and farms.',
     'The searches that matter are specific: a supplier or practice, plus the town. A site that names what you do and where you work, on its own pages, gives search engines something clear to match.',
-    'The work is remote. Brits is close to Pretoria and the other towns are a drive away, so a meeting at the studio in Waterkloof Glen is possible by arrangement, but nothing in the project depends on it. The scope is written down first and the design is reviewed on a private link.',
+    'We work with the province remotely, from Pretoria. Briefs and reviews happen over video and email, and anything physical, such as printed brochures to scan or product samples to photograph, can travel by courier. A Brits or Rustenburg client passing through can arrange to meet at the studio, though the project never depends on it.',
   ],
   servicesHeading: 'Website packages for North West businesses',
   servicesIntro:
-    'Each card shows what the package costs and what it covers.',
+    'Mine suppliers usually weigh the catalogue against the six-page site; smaller firms in Potchefstroom or Klerksdorp often start with three pages.',
   services: [
     {
       title: 'A six-page business website',
       priceId: 'website-6',
       body:
-        'Home, about, two or three service pages and contact, which suits a practice, a contractor, a school or a services firm that wants to be found in its own town.',
+        'Suits an engineering contractor with a few distinct capabilities, a Potchefstroom practice, or a Mahikeng consultancy that needs a page each for its services, its people and its credentials.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Website design packages and prices',
+      linkLabel: 'Six-page package detail',
     },
     {
       title: 'A starter business website',
       priceId: 'website',
       body:
-        'A small business that is just starting out needs three things on its site: what it does, where it is and how to reach it. The starter package covers those and leaves room to add pages.',
+        'A tutor near the campus, a new practice in Klerksdorp or a one-van contractor gets a home page, an about page and a contact page, and can add more once enquiries come in.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Starter website detail',
+      linkLabel: 'What the starter site covers',
     },
     {
       title: 'A catalogue website for suppliers',
       priceId: 'website-catalog',
       body:
-        'A mining supplier or an equipment dealer can list a full range with search and filtering. The buyer finds the item and then phones or emails to order.',
+        'Fasteners, PPE, pumps or spares for the platinum belt: a catalogue lets a buyer at the mine filter your range by category and send an enquiry for the line item, without you publishing prices.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Catalogue website detail',
+      linkLabel: 'Catalogue sites for suppliers',
     },
     {
       title: 'An online shop',
       priceId: 'ecommerce',
       body:
-        'Retailers and producers in the province can sell nationally from a Basic shop: online store, payment gateway and product catalogue.',
+        'For a North West retailer or farm producer who wants customers in other provinces to order and pay online. The Basic shop has the store, the catalogue and a payment gateway.',
       href: '/pricing/ecommerce-pretoria',
-      linkLabel: 'E-commerce website pricing',
+      linkLabel: 'Shop package detail',
     },
     {
       title: 'Local search set-up',
       priceId: 'seo-local-setup',
       body:
-        'Customers search by town, and a supplier in Rustenburg and a practice in Potchefstroom each want to appear for their own. This is the item for that.',
+        'People add the town to the search: “welding Rustenburg”, “physio Potch”. This item works on showing up for the town you trade in.',
       href: '/pricing/seo-pretoria',
-      linkLabel: 'SEO services and pricing',
+      linkLabel: 'Local SEO set-up',
     },
     {
       title: 'POPIA set-up',
       priceId: 'popia',
       body:
-        'Mining suppliers and schools both collect personal details through enquiry forms. The package comes with a privacy policy, cookie consent and data handling notices. It is not legal advice.',
+        'Schools collecting learner enquiries and suppliers collecting buyer contact details both handle personal information. This adds the policy, a cookie banner and notices about how the data is handled. It is set-up, not legal advice.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'POPIA set-up',
+      linkLabel: 'POPIA add-on',
     },
   ],
   districtsHeading: 'North West towns and what each needs',
   districtsIntro:
-    'Because we work remotely, your town never changes the price.',
+    'From Brits to Mahikeng, the rate is identical. Each town’s note is about content, not cost.',
   districts: [
     {
       name: 'Rustenburg',
-      note: 'Mining suppliers, engineering and fabrication, contractors and a large retail and services trade. Capability and catalogue sites for corporate and mine buyers.',
+      note: 'Mining suppliers, engineering and fabrication, contractors and a large retail and services trade. Sites that show capability and a product range to mine buyers.',
     },
     {
       name: 'Potchefstroom',
@@ -103,7 +102,7 @@ const page: AreaPage = {
     },
     {
       name: 'Klerksdorp & Matlosana',
-      note: 'Mining services, agriculture, retailers and professional practices. Practical service and catalogue sites.',
+      note: 'Mining services, agriculture, retail and professional practices. Straightforward sites listing what you do and for whom.',
     },
     {
       name: 'Mahikeng',
@@ -111,7 +110,7 @@ const page: AreaPage = {
     },
     {
       name: 'Brits & Madibeng',
-      note: 'Manufacturers, agricultural businesses and service firms close to Pretoria. Product and service sites for trade buyers.',
+      note: 'Manufacturers, agricultural businesses and service firms close to Pretoria. Product pages written for the trade buyer.',
     },
   ],
   industriesHeading: 'Website notes for North West sectors',
@@ -119,7 +118,7 @@ const page: AreaPage = {
     {
       name: 'Mining suppliers and engineering',
       body:
-        'Procurement teams look for capabilities, safety and quality credentials and a named contact. Put those first, list your products or services on separate pages, and make company registration and accreditation details easy to find. We will not invent credentials, so we ask for the real documents.',
+        'Procurement teams look for capabilities, safety and quality credentials and a named contact. Put those first, list your products or services on separate pages, and keep registration numbers and accreditations one click away. We publish only credentials you can show us.',
     },
     {
       name: 'Agriculture and agri-suppliers',
@@ -138,54 +137,50 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How a North West website project runs',
+  processHeading: 'Four steps, run from Pretoria',
   process: [
     {
-      title: 'A call, then a written scope',
-      body: 'A video call comes first, covering what you do, who buys it and what content you already have. The email that follows sets out the pages, the features and a fixed price.',
+      title: 'Talk through the buyer',
+      body: 'On video we ask who signs off on buying from you, a mine’s procurement officer, a parent, a department, and what they need to see. The pages and the fixed price follow by email.',
     },
     {
-      title: 'Review on a private link',
-      body: 'Open the design on a private link whenever it suits you, and send changes as a marked-up PDF or on WhatsApp. Two rounds of changes are built into the quoted price.',
+      title: 'Gather the paperwork',
+      body: 'Supplier sites stand on their documents: product lists, registrations, accreditations, a company profile. Email what you have, or courier printed material that needs scanning.',
     },
     {
-      title: 'Content, build and testing',
-      body: 'A mining supplier sends product lists and registration details, and a school sends fees and dates. Each piece has a date for when it reaches us, and the site is tested on mobile and desktop before it goes live.',
+      title: 'Check it on site, on your phone',
+      body: 'We send a link you can open at the mine gate or the farm office, where the signal is the real test. Two rounds of changes are included in the quote.',
     },
     {
-      title: 'Launch',
-      body: 'The site goes live. If you want to change a price list, a term date or a notice later, content management in the three-, six- and nine-page packages lets you do it yourself.',
+      title: 'Go live',
+      body: 'The site launches, and price lists, term dates or notices can be changed from the content management system included in the page-count packages.',
     },
   ],
   faqs: [
     {
-      q: 'Is there a WL CreationX office in North West?',
-      a: 'No. WL CreationX has one studio, at 194 Bancor Ave in Waterkloof Glen, Pretoria. Nobody from the team is stationed in the province, and there is no local phone line or meeting room. You can meet us at the studio by arrangement.',
-    },
-    {
       q: 'Which towns do you work with?',
-      a: 'Any business in the province, including Rustenburg, Potchefstroom, Klerksdorp, Mahikeng and Brits. The work is remote, so the town does not affect the price.',
+      a: 'Any business in the province, including Rustenburg, Potchefstroom, Klerksdorp, Mahikeng and Brits. There is no WL CreationX office in North West; everything runs from the Pretoria studio, so the town has no bearing on the price.',
     },
     {
-      q: 'How much does a website cost?',
-      a: `A six-page website is ${rand('website-6')}, a starter site is ${randInline('website')} and a catalogue website is ${rand('website-catalog')}.  Hosting and domain registration are paid to the provider, not to us.`,
+      q: 'Can we visit the studio, or can you come to us?',
+      a: 'You are welcome at the studio in Waterkloof Glen, Pretoria, by appointment. A visit to your premises is possible by arrangement, with the travel cost quoted and agreed before anything is booked.',
     },
     {
-      q: 'How long does a website take?',
-      a: 'We have no standard timeline to quote. The pages you choose set the amount of work, and your text, photos and comments set how quickly it moves.',
+      q: 'We supply the mines. Should our prices be on the website?',
+      a: 'Not if you quote each order separately. Then a catalogue site that shows the range and asks for a quote fits better than an online shop with fixed prices.',
+    },
+    {
+      q: 'Will the site work on a weak signal outside town?',
+      a: 'We build for it: compressed images, light pages and a phone number that can be tapped. We also check the drafts on a phone before launch.',
     },
     {
       q: 'Can you help our business show up for searches in our town?',
-      a: 'Basic SEO setup comes with the three-page package, and SEO setup and analytics with the six- and nine-page packages. Local SEO set-up and the monthly SEO packages go further, and nobody can promise a position on Google.',
-    },
-    {
-      q: 'Who holds the domain and the logins?',
-      a: 'You or your company should be the registered holder of the domain, and the administrator logins come to you when the site goes live.',
+      a: 'Basic SEO setup comes with the three-page package, and SEO setup and analytics with the six- and nine-page packages. Local SEO set-up and the monthly SEO packages go further. No one can guarantee a position on Google.',
     },
   ],
   closingHeading: 'Tell us what your website has to do',
   closing:
-    'Send a short note about your business and when you need the site live. We will arrange a video call, then send a written scope and a fixed quote you can approve from wherever you are in the province.',
+    'Say which town you trade from, who buys from you and what they ask before they do. We set up a call, then email the page plan and a fixed quote for you to approve.',
 };
 
 export default page;

@@ -17,98 +17,98 @@ const page: AreaPage = {
   metaTitle: 'Web Design Johannesburg & Sandton | WL CreationX',
   metaDescription:
     'Web design and online shops for Johannesburg, Sandton and Randburg consultancies, suppliers and retailers, from a Pretoria studio founded in 2013.',
-  eyebrow: 'Johannesburg & Sandton · built in Pretoria',
+  eyebrow: 'Johannesburg & Sandton · from a Pretoria studio',
   h1: 'Web Design for Johannesburg & Sandton Businesses',
   lead:
-    'WL CreationX is a Pretoria studio that builds business websites and online shops, and Johannesburg, Sandton, Rosebank and Randburg companies can commission one without anyone making the trip. We brief by video call, WhatsApp and email, and our studio in Waterkloof Glen, Pretoria, is about 45 to 60 minutes up the N1 if you would like to meet in person.',
+    'Firms in Sandton, Rosebank, Randburg and the rest of Joburg can have a website or online shop built by WL CreationX without leaving the office. Briefs and reviews run over video, WhatsApp and email. Our studio sits in Waterkloof Glen, Pretoria, roughly 45 to 60 minutes up the N1, for anyone who prefers to sit across a table.',
   ctaLabel: 'Get a Johannesburg website quote',
   quickFacts: [
-    { label: 'From our studio', value: 'About 45–60 min via the N1' },
-    { label: 'Meetings', value: 'Video call, or at our Pretoria studio' },
-    { label: 'Pricing', value: 'Published by page count' },
+    { label: 'Distance', value: 'Pretoria, about 45–60 min up the N1' },
+    { label: 'How it runs', value: 'Video briefs and a staging site' },
+    { label: 'Pricing', value: 'One published price per page count' },
   ],
   introHeading: 'A Johannesburg website that is priced before it is built',
   intro: [
-    'Johannesburg, or Joburg as most people say, has no shortage of web design agencies. We quote by the page. A three-page site, a six-page site and a nine-page site each have a published price, and a catalogue or online shop has its own. You see the number and the scope before anything starts.',
-    'Many Johannesburg companies sell to other companies: consultancies, engineering and industrial suppliers, financial advisers, and firms that live on tenders and referrals. Their buyers read a website to decide whether a supplier is serious. That means clear service pages, named people, proof of what you have done, and a contact route that does not take hunting for.',
-    'We are a Pretoria studio, not a Johannesburg one. The upside is that much of the work happens on a call with a staging link open on your screen, and if you would like to meet in person, you can book a time at our Pretoria studio.',
+    'Joburg has more web agencies than any buyer has time to compare, so we keep the money side plain. Three, six and nine pages each have a fixed published rate, and a catalogue site or an online shop has its own. The figure is on this page before we have spoken.',
+    'Much of the city trades business to business. A Sandton consultancy, a Midrand distributor, a Rosebank financial adviser or a company that wins work through tenders is checked online before anyone picks up the phone. The person checking wants a service they recognise, the names of the people they would deal with, some evidence of past work, and an enquiry route they can find in seconds.',
+    'Being in Pretoria means a Joburg project runs at a distance. Day to day, that is a screen share with the staging site open and your team on the line. A meeting at the studio can be booked whenever a conversation in person would help.',
   ],
   servicesHeading: 'Website options for Johannesburg businesses',
   servicesIntro:
-    'Each price is the published rate for that package.',
+    'From the broad multi-service site down to a stand-alone audit. Amounts are the studio’s published rates per package.',
   services: [
     {
-      title: 'A nine-page business website',
+      title: 'A nine-page site for a multi-service firm',
       priceId: 'website-9',
       body:
-        'A Johannesburg firm that sells several services needs more than a brochure: separate pages for each service, a team page, a case-study or portfolio page, and contact. Nine pages lets each service have a page of its own, which gives search engines something specific to rank.',
+        'A Sandton consultancy or a Rosebank advisory practice rarely sells just one thing. Nine pages gives every service an address of its own, with room left for the team, past work and contact, and each service page can then match a separate search.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Website design packages and prices',
+      linkLabel: 'Compare the website packages',
     },
     {
-      title: 'A six-page business website',
+      title: 'A six-page site for a smaller practice',
       priceId: 'website-6',
       body:
-        'The right size for a smaller consultancy or practice that offers a handful of services. Built to be found, to explain what you do, and to produce enquiries.',
+        'Fits a Bryanston adviser or a Randburg practice with two or three services. It says what you do, who does it and how a client gets in touch, and SEO setup and analytics come with it.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Six-page website detail',
+      linkLabel: 'What the six-page package covers',
     },
     {
-      title: 'An online shop',
+      title: 'An online shop for Joburg retailers',
       priceId: 'ecommerce',
       body:
-        'For retailers and brands selling to customers across Gauteng and the rest of the country. The Basic package covers the store, the product catalogue and the payment gateway. Larger shops can move up to the Advanced or Premium packages.',
+        'Fourways and Randburg retailers who want national orders start on the Basic package: online store, product catalogue and payment gateway integration. Advanced and Premium are there once the range outgrows it.',
       href: '/pricing/ecommerce-pretoria',
-      linkLabel: 'E-commerce website pricing',
+      linkLabel: 'Online shop packages',
     },
     {
-      title: 'A catalogue website for suppliers',
+      title: 'A product catalogue for Midrand suppliers',
       priceId: 'website-catalog',
       body:
-        'Engineering, industrial and trade suppliers need buyers to find the right product fast. A catalogue site with search and filtering gives them that, and the buyer phones or emails to order.',
+        'Distributors and industrial suppliers often need a searchable range more than a checkout. Products filter by type, each has a page, and orders placed over the phone or by email still land with your sales desk.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Catalogue website detail',
+      linkLabel: 'Catalogue site in detail',
     },
     {
-      title: 'Custom web applications',
+      title: 'Client portals and internal tools',
       priceId: 'custom-web-app',
       body:
-        'For companies that need a client portal, an internal tool or a system that does something a standard website cannot. Scoped carefully before a price is confirmed.',
+        'Some financial and professional firms need client logins or an admin area for staff. That is a custom web application, priced after a scoping conversation rather than off a list.',
       href: '/pricing/custom-development-pretoria',
-      linkLabel: 'Custom development pricing',
+      linkLabel: 'Portal and app pricing',
     },
     {
-      title: 'Technical SEO audit',
+      title: 'An audit before a rebuild',
       priceId: 'seo-technical-audit',
       body:
-        'If you already have a site that is not being found, an audit shows what is holding it back, such as slow pages, missing metadata or structure problems, before you decide on a rebuild.',
+        'When a site exists but nobody finds it, a technical SEO audit looks at speed, metadata and structure first. Sometimes the fixes are enough; sometimes the audit shows a rebuild is worth the money.',
       href: '/pricing/seo-pretoria',
-      linkLabel: 'SEO services and pricing',
+      linkLabel: 'SEO audit pricing',
     },
   ],
-  districtsHeading: 'Johannesburg business areas and what each needs',
+  districtsHeading: 'Johannesburg business areas, one by one',
   districtsIntro:
-    'Everything is done remotely from Pretoria, wherever you are in the north or centre of the city. If you would like to meet in person, our Pretoria studio is about 45 to 60 minutes away.',
+    'The work is remote whichever part of the city you trade from. These are the areas where the brief tends to shift.',
   districts: [
     {
       name: 'Sandton & Rosebank',
-      note: 'Financial services, consultancies and regional head offices. Credible, well-structured sites with a clear route to the right person.',
+      note: 'Head offices, financial firms and consultancies. Usually a credibility brief: tidy structure, named partners and a direct line to the right desk.',
     },
     {
       name: 'Randburg & Fourways',
-      note: 'Growing service businesses, retailers and professional practices. Practical business sites and small online shops.',
+      note: 'Service businesses on the way up, shops and practices. Often a first proper website, or a small shop alongside the store.',
     },
     {
       name: 'Bryanston & Rivonia',
-      note: 'Advisers, property firms and owner-managed companies. Clean sites that are easy for the owner to update.',
+      note: 'Owner-managed firms, property companies and advisers who want to change their own text and photos without asking anyone.',
     },
     {
       name: 'Midrand & Waterfall',
-      note: 'Logistics, technology and distribution companies between Johannesburg and Pretoria. Capability and catalogue sites for corporate buyers.',
+      note: 'Logistics, technology and distribution between the two metros. Capability statements and product ranges written for corporate procurement.',
     },
     {
       name: 'Johannesburg CBD & Braamfontein',
-      note: 'Legal, media and education organisations. Sites that explain several services or programmes to different audiences.',
+      note: 'Law firms, media houses and education providers with more than one audience, so the menu has to send each kind of visitor somewhere different.',
     },
   ],
   industriesHeading: 'Practical website notes for Johannesburg sectors',
@@ -116,69 +116,65 @@ const page: AreaPage = {
     {
       name: 'Consultancies and professional services',
       body:
-        'Buyers compare several firms before they call anyone. Give each service its own page, name the people, and show the kind of problems you solve. Keep the contact route obvious on every page.',
+        'Before calling, a buyer tends to read two or three rival sites side by side. A page per service, real names and faces, and the kinds of problem you take on help yours survive that comparison. The enquiry form should be one click from anywhere.',
     },
     {
       name: 'Financial services',
       body:
-        'Clients look for credibility and clarity. Keep the language plain, make it easy to see who you are and how to reach a person, and give separate products separate pages so each can be found in search.',
+        'Plain language earns trust here. Say who the advisers are and how a new client begins, and split each product onto its own page so it can be searched for on its own terms.',
     },
     {
       name: 'Industrial and engineering suppliers',
       body:
-        'A procurement officer wants specifications, accreditations and a person to phone. Put those first, and use a catalogue structure so each product or service has its own page.',
+        'Procurement wants the specification sheet, the accreditation and a named contact. Lead with those, and let a catalogue structure carry the range.',
     },
     {
       name: 'Retail and e-commerce brands',
       body:
-        'Speed and trust decide whether a visitor buys. Clear delivery information, a simple checkout and consistent product photography matter more than an elaborate home page.',
+        'Shoppers leave when delivery costs are hidden or checkout drags. State delivery up front, keep checkout short and photograph products the same way so the range looks like one shop.',
     },
   ],
   localWork: [],
-  processHeading: 'How a Johannesburg website project runs',
+  processHeading: 'A Joburg project, step by step',
   process: [
     {
-      title: 'A kick-off meeting and a written scope',
-      body: 'We meet on video, or at our Pretoria studio by arrangement, to go through the business, the audience and the content. A written scope follows with the pages, features and a fixed price.',
+      title: 'Brief over video',
+      body: 'Your team joins a video call, or comes to the Waterkloof Glen studio if that suits, and talks us through the services, the buyers and the material already on hand. We reply with a written scope that lists the pages and features beside a fixed price.',
     },
     {
-      title: 'Design shared on a staging link',
-      body: 'You review the design on a private link on your own devices. Changes are collected in one marked-up PDF or on a call. Two rounds of changes are built into the quoted price.',
+      title: 'Screen-share reviews',
+      body: 'The site takes shape on a private staging address. We walk through it with you on a shared screen, your team gathers its comments into one list, and the quote allows for two rounds of changes.',
     },
     {
-      title: 'Content, build and testing',
-      body: 'We agree who supplies which text and photos and by when. The site is tested on mobile and desktop before launch.',
-    },
-    {
-      title: 'Launch and handover',
-      body: 'We take the site live and hand over the administrator logins. Content management is part of the three-, six- and nine-page packages.',
+      title: 'Go-live and logins',
+      body: 'When the copy and images are in and the site has been checked on phones and desktops, it goes live and the administrator logins pass to you.',
     },
   ],
   faqs: [
     {
-      q: 'You are in Pretoria. Can you really build a site for a Johannesburg business?',
-      a: 'Yes. Johannesburg and Sandton projects run remotely, with a staging link open on your screen and a call to talk it through. If you would like to meet in person, our studio in Pretoria is about 45 to 60 minutes up the N1.',
+      q: 'Will we have to drive to Pretoria at any point?',
+      a: 'No. Briefs, reviews and sign-off all happen over video, WhatsApp and email, and there is no Joburg office. The studio at 194 Bancor Ave, Waterkloof Glen, is about 45 to 60 minutes up the N1 if you would like to meet face to face.',
     },
     {
-      q: 'Is there a WL CreationX office in Johannesburg?',
-      a: 'No. We have one studio, at 194 Bancor Ave, Waterkloof Glen, Pretoria.',
+      q: 'Our firm sells several services. Should each have its own page?',
+      a: 'Usually, yes. A buyer often searches for one specific service, and a page about only that service has a better chance of matching the search than a single list. The nine-page package leaves room for it.',
     },
     {
-      q: 'How much does a website cost?',
-      a: 'The package prices on this page are our published rates. Hosting and domain registration are paid separately to the provider. Our website cost guide explains what changes the price.',
+      q: 'Can you build a client login area for a financial or professional firm?',
+      a: 'Yes, as a custom web application with user accounts, permissions and an admin area for your staff. It is scoped before a price is confirmed, because no two portals do the same job.',
     },
     {
-      q: 'Can you rebuild or improve a website we already have?',
-      a: 'Yes. Start with a technical SEO audit if the aim is to be found in search, or brief a rebuild if the site no longer fits the business. We will say which one we think makes sense.',
+      q: 'Our current site brings in nothing. Should we fix it or start again?',
+      a: 'First find out why. A technical SEO audit points to speed, metadata or structure problems. If the content and design no longer fit the firm, starting over is the better spend. We will tell you which we would pick.',
     },
     {
-      q: 'Who holds the domain and the logins?',
-      a: 'The domain should be registered to you or your company, and we hand over the administrator logins when the site goes live.',
+      q: 'In whose name is the domain registered?',
+      a: 'It should be registered to you or your company. Hosting and registration are paid to the provider rather than to us, and on launch day you are given the administrator logins.',
     },
   ],
-  closingHeading: 'Let us scope your website',
+  closingHeading: 'Tell us what the site is for',
   closing:
-    'Tell us what the site has to do and the date you need it live. We will arrange a call or a meeting, then send a written scope and a fixed quote.',
+    'A short note on what the website must achieve and when it has to be live is enough. From there we arrange a call or a meeting in Waterkloof Glen, then put the scope and price in writing.',
 };
 
 export default page;

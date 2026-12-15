@@ -1,7 +1,7 @@
 import type { AreaPage } from '@/data/area-pages';
 import { includedFigure, rand } from '@/data/faqs/catalogue';
 
-/** "24" and "12", read from the catalogue (book-layout note, lead-magnet name) so the copy cannot drift. */
+/** The page minimum and the short e-book page limit, both looked up in pricing.ts. */
 const MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
 const E_BOOK_PAGES = includedFigure('lead-magnet', /up to (\d+) pages/i);
 
@@ -24,44 +24,44 @@ const page: AreaPage = {
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Book Layout and Typesetting for Cape Town Authors',
   lead:
-    'WL CreationX typesets books and e-books for authors, small presses and organisations in Cape Town and the Western Cape: memoir, travel, food and wine, poetry, academic and illustrated books. The studio is in Pretoria, so Cape Town projects run remotely by video call, email and PDF, and your printer anywhere in the country receives the files.',
+    'Typesetting and cover design for Cape Town and Western Cape books: memoir, travel, food and wine, poetry, academic and illustrated titles, for independent authors, small presses and organisations. We work from Pretoria, so the project runs over video calls and emailed PDF proofs, and the final files go to whichever printer you choose.',
   ctaLabel: 'Get a Cape Town book quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Price', value: `${rand('book-layout')}, cover included` },
+    { label: 'Where the work is done', value: 'Our Pretoria studio' },
+    { label: 'Proofs', value: 'Numbered PDFs by email' },
+    { label: 'Rate', value: `${rand('book-layout')}, cover included` },
   ],
   introHeading: 'Books from a city of writers, readers and illustrators',
   intro: [
     'Cape Town has a strong culture of writing and making books: independent authors, small presses, tourism and travel writers, food and wine publishers, poets, and a large academic community around the universities. Many of these books are visual. They carry photographs, maps, recipes, illustrations or tables, and they have to look right as well as read well.',
     'That affects layout. A recipe book needs a repeating structure that is easy to follow with floury hands. A photographic book needs the right image resolution and a gutter that does not swallow the picture. A poetry collection needs white space, and a line that is never broken in the wrong place. We set each kind with its own rules, and the cover is designed to match.',
-    'Everything is run from the Pretoria studio. Because the work is remote, proofs are numbered PDFs with a consolidated list of changes, and the finished files are print-ready for a printer in the Western Cape or anywhere else.',
+    'From Pretoria the process works on paper rather than across a table: proofs arrive as numbered PDFs, you send back one combined list of changes, and the print-ready file is built for a Western Cape printer or any other.',
   ],
   servicesHeading: 'Publishing services for Cape Town authors',
   servicesIntro:
-    'From the price list, in the order most books need them.',
+    'Four price-list items that suit visual books and the businesses around them.',
   services: [
     {
       title: 'Book and e-book layout',
       priceId: 'book-layout',
       body:
-        `Full interior typesetting, a matching cover design, and a print-ready PDF plus a screen PDF. Priced per page with a minimum of ${MIN_PAGES} pages.`,
+        `For a photographic or recipe-led book, the interior is typeset and the cover designed with it, then delivered as a print-ready file and a version for screens. Charged per page; the smallest job is ${MIN_PAGES} pages.`,
       href: '/book-layout-design-pretoria',
-      linkLabel: 'Book layout and typesetting',
+      linkLabel: 'How we set books',
     },
     {
       title: 'Copy editing and proofreading',
       priceId: 'copy-editing',
       body:
-        'Have the text edited for grammar, consistency and tone before layout, priced per page of roughly 400 to 500 words.',
-      href: '/manuscript-editing-and-proofreading-pretoria',
-      linkLabel: 'Manuscript editing and proofreading',
+        'A language pass on the text before it is set, so corrections are not made on finished pages. Charged per page of about 400 to 500 words.',
+      href: '/manuscript-editing-cape-town',
+      linkLabel: 'Editing for Cape Town writers',
     },
     {
       title: 'Magazine and periodical layout',
       priceId: 'magazine-layout',
       body:
-        'For tourism magazines, club journals and organisation newsletters: a grid and style system, image placement and basic clean-up.',
+        'For a tourism magazine, a wine club journal or a society newsletter: a grid and type system set up once, with images placed and tidied on every page.',
       href: '/pricing/print-design-pretoria',
       linkLabel: 'Print design prices',
     },
@@ -69,9 +69,9 @@ const page: AreaPage = {
       title: 'Short e-books and lead magnets',
       priceId: 'lead-magnet',
       body:
-        `A branded e-book of up to ${E_BOOK_PAGES} pages for a business, guesthouse or farm, with a cover concept and a screen PDF sized for download.`,
+        `A guesthouse, an estate or a farm stall can offer a branded download of up to ${E_BOOK_PAGES} pages, with a cover concept, sized for email.`,
       href: '/pricing/content-marketing-pretoria',
-      linkLabel: 'Content marketing prices',
+      linkLabel: 'E-book and lead magnet prices',
     },
   ],
   districtsHeading: 'Where Cape Town\'s books come from',
@@ -109,7 +109,7 @@ const page: AreaPage = {
     {
       name: 'Travel and photographic books',
       body:
-        'Send images at the highest resolution available and agree the colour approach with your printer. Maps need to be legible at final size, so provide them as vectors where possible.',
+        'Supply the original photo files, not copies saved from social media or email, and agree the colour approach with your printer. Maps must stay legible at final size, so send them as vectors where you can.',
     },
     {
       name: 'Poetry and literary titles',
@@ -126,51 +126,51 @@ const page: AreaPage = {
   processHeading: 'How a Cape Town book project runs',
   process: [
     {
-      title: 'Briefing by video call',
-      body: 'We agree trim size, page count, binding and audience, and you send a sample of the text and any images.',
+      title: 'A first video call',
+      body: 'We talk through the kind of book, who will read it, the trim size and binding, and how many images it carries. You then email a chapter and a selection of pictures.',
     },
     {
-      title: 'Sample pages and cover direction',
-      body: 'A few interior pages and a cover direction as a PDF. You approve the look before the whole book is set.',
+      title: 'Test spreads',
+      body: 'A few spreads and a cover idea come back as a PDF, so you can judge the type and the image handling before the whole book is set.',
     },
     {
-      title: 'Layout and proof rounds',
-      body: 'The book is laid out and sent as numbered PDF proofs. You return one consolidated list of changes per round.',
+      title: 'Proofs by email',
+      body: 'The full layout follows as numbered PDF proofs. Mark them up, gather every change into one list per round and send it back.',
     },
     {
-      title: 'Files for your printer',
-      body: 'We supply a print-ready PDF built to your printer\'s specification, and a screen PDF.',
+      title: 'Handover to your printer',
+      body: 'The final PDF is built to the specification your printer gives us, with a lighter PDF for screens.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Cape Town?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue, and nobody on our team is based in the Western Cape. You deal directly with the designer by video call, phone and email. If a meeting in person is needed, it can be arranged by agreement, and travel is costed and agreed with you first.',
+      q: 'Is anyone from WL CreationX based in Cape Town?',
+      a: 'No. We work only from our Pretoria studio, and no one on the team is based in the Western Cape. You talk to the designer directly by video call, phone and email. A meeting in Cape Town can be arranged if it is really needed, with the travel cost quoted and agreed with you first.',
     },
     {
-      q: 'How much does book layout cost?',
-      a: `${rand('book-layout')} with a minimum of ${MIN_PAGES} pages, and the cover design is included. Printing is separate and quoted from a trade printer.`,
+      q: 'Can my book go to a Cape Town printer?',
+      a: 'Yes. Ask the printer for their file specification and we build the print-ready PDF to it, wherever they are based.',
     },
     {
-      q: 'Can I use a Cape Town printer?',
-      a: 'Yes. We build the print-ready PDF to your printer\'s specification, wherever they are.',
+      q: 'Is the cover part of the price?',
+      a: `Yes. ${rand('book-layout')} pays for the interior and the cover design together, with a ${MIN_PAGES}-page minimum. Printing is not part of it; a printer quotes for that.`,
     },
     {
-      q: 'Do you handle ISBNs and distribution?',
-      a: 'No. Those are the publisher\'s responsibility. Our self-publishing guide explains the steps.',
+      q: 'How do you handle photographs in a food or travel book?',
+      a: 'Images are placed at the size they will print and checked for resolution, and spreads are planned so nothing important falls into the gutter. Send the original files and we will tell you which ones will not print well.',
     },
     {
-      q: 'Can you edit my text first?',
-      a: 'We offer copy editing and proofreading, priced per page of roughly 400 to 500 words. We do not offer structural or developmental editing.',
+      q: 'Can you edit the text before layout?',
+      a: 'Yes, as copy editing and proofreading, charged per page. We do not offer structural or developmental editing. See our Cape Town editing page for the details.',
     },
   ],
   faqHeading: 'Questions about book layout for Cape Town authors',
-  closingHeading: 'Tell us about your book',
+  closingHeading: 'Start with a sample chapter',
   closing:
-    'Send the page count, the trim size you have in mind and a sample of the text and images. We will set up a video call and send a fixed quote.',
+    'Email a chapter, a few of the pictures, and the page count and trim size you are thinking of. We will arrange a video call and send a fixed quote.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },
-    { href: '/creative-industry-blog-pretoria/self-publishing-in-south-africa-guide', label: 'Self-publishing in South Africa' },
+    { href: '/creative-industry-blog-pretoria/how-to-prepare-files-for-print-south-africa', label: 'Preparing files for print' },
+    { href: '/creative-industry-blog-pretoria/self-publishing-in-south-africa-guide', label: 'A guide to publishing your own book' },
   ],
 };
 

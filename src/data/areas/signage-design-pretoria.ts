@@ -45,33 +45,33 @@ const page: AreaPage = {
       title: 'Signage and advertising boards',
       priceId: 'signage',
       body:
-        'Two unique options and one final concept, with print-ready files. The price depends on the size of the board, so send the dimensions and a photograph of where it will go.',
+        'Shopfronts in Menlyn and Hatfield, office-park boards in Centurion, yard signs in Silverton and Waltloo. You see two unique options, then one final concept with print-ready files. Board size sets the final price, so bring the dimensions and a photograph of the spot.',
       href: '/pricing/print-design-pretoria',
-      linkLabel: 'Signage board design price',
+      linkLabel: 'Board design price list',
     },
     {
       title: 'Vehicle branding',
       priceId: 'vehicle-branding',
       body:
-        'Artwork laid out to your wrap installer\'s template, with every side of the vehicle visualised so you can see the whole design before it is fitted.',
+        'Livery for Centurion logistics fleets, trade bakkies and company cars. The artwork is laid out on your installer\'s template, and you see every side of the vehicle before it goes to the wrap shop.',
       href: '/pricing/print-design-pretoria',
-      linkLabel: 'Vehicle branding design price',
+      linkLabel: 'Price of a vehicle livery design',
     },
     {
       title: 'Pull-up banners',
       priceId: 'pullup-banner',
       body:
-        'Print-ready banner artwork at full size for events, exhibitions and reception areas. Covers one design.',
+        'One banner design at full print size, for a stand at an expo, a university open day or the reception of a Pretoria East practice.',
       href: '/banner-design-pretoria',
-      linkLabel: 'Banner design',
+      linkLabel: 'Banner design in Pretoria',
     },
     {
       title: 'Wall graphics and office branding',
       priceId: 'office-branding',
       body:
-        'Wall, window and reception artwork designed to your measurements and shown on photographs of your own space, with installer-ready print files and a material specification.',
+        'Reception walls and window graphics for CBD and Arcadia offices or Menlyn showrooms, mocked up on photographs of the actual room. The installer gets full-size print files and a material specification.',
       href: '/branding-solutions-pretoria',
-      linkLabel: 'Branding solutions',
+      linkLabel: 'Office branding in Pretoria',
     },
   ],
   districtsHeading: 'Signage across Pretoria',
@@ -126,20 +126,20 @@ const page: AreaPage = {
   processHeading: 'How a signage design project runs',
   process: [
     {
-      title: 'Brief, photos and measurements',
-      body: 'Send photographs of the site or vehicle, the dimensions, your logo and any landlord or council requirements.',
+      title: 'Bring the site to the studio',
+      body: 'Come to Waterkloof Glen with photographs, measurements and your logo, or email them if that suits you better. Put any landlord or council conditions in the brief.',
     },
     {
-      title: 'Options and visualisation',
-      body: 'A board gets two unique options to compare. Vehicle branding and wall graphics are visualised on photographs of your vehicle or space, so you see scale, colour and legibility in place.',
+      title: 'Compare the options together',
+      body: 'We go through the two board options with you at the studio. A vehicle or wall design is shown on your own photographs, so scale, colour and legibility can be judged in place.',
     },
     {
-      title: 'Final concept',
-      body: 'You choose one and we refine it, within the rounds of changes in your quote.',
+      title: 'Settle the final design',
+      body: 'You choose a direction, and we make the changes your quote allows, face to face or by email.',
     },
     {
-      title: 'Production-ready files',
-      body: 'We prepare print-ready artwork to your supplier\'s size and template.',
+      title: 'Hand over to your supplier',
+      body: 'The final artwork goes to the sign maker or wrap installer you pick, sized to their template. They quote for making and fitting it.',
     },
   ],
   faqs: [
@@ -152,21 +152,21 @@ const page: AreaPage = {
       a: `Signage and advertising board design starts ${randInline('signage')} and the final price varies with the size of the board. Vehicle branding design is ${rand('vehicle-branding')}, a pull-up banner is ${rand('pullup-banner')} and wall graphics and office branding start ${randInline('office-branding')}.`,
     },
     {
-      q: 'Can you work to my installer\'s template?',
-      a: 'Yes. Send their template or specification at the start and we lay the artwork out to it.',
+      q: 'Can I bring my photographs and measurements to the studio?',
+      a: 'Yes. Clients in Pretoria, Centurion and Pretoria East can arrange a time at the studio in Waterkloof Glen to talk the sign through. Clients further away can do the same by video call and email.',
     },
     {
-      q: 'Do I need council approval for a sign?',
-      a: 'Ask your municipality and your landlord before you order. We do not give regulatory advice.',
+      q: 'Our shopping centre in Menlyn has its own sign rules. Can you design within them?',
+      a: 'Yes. Send the landlord\'s guidelines with the brief and we design to the size, position and colours they set. Ask the landlord and your municipality about approval before you order. We do not give regulatory advice.',
     },
     {
-      q: 'Can you design outside Pretoria?',
-      a: 'Yes. We can work with clients across South Africa by video call and email, using photographs and measurements.',
+      q: 'Can our vehicles in Centurion carry matching livery?',
+      a: 'Yes. Send photographs of each vehicle type with the installer\'s template for it, and we keep the name, colours and phone number in the same places so the vehicles read as one company. Tell us how many vehicle types there are and we will confirm the price.',
     },
   ],
   closingHeading: 'Tell us about your sign',
   closing:
-    'Send photographs, the size and where it will be seen. We will confirm a fixed price.',
+    'Bring or send photographs of the site, its measurements and how far away people will read it from, and we will quote a fixed price.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/signage-design-guide-south-africa', label: 'Signage design guide' },
     { href: '/creative-industry-blog-pretoria/pull-up-banner-design-guide-south-africa', label: 'Pull-up banner design guide' },

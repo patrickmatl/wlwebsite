@@ -1,16 +1,15 @@
 import type { AreaPage } from '@/data/area-pages';
 import { includedFigure, rand } from '@/data/faqs/catalogue';
 
-/** "24", read from the catalogue note "Minimum 24 pages" so the copy cannot drift. */
+/** The smallest book the layout service takes, read from pricing.ts. */
 const BOOK_MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
 
 /**
  * Copy editing and proofreading, Cape Town. Served REMOTELY from the Pretoria
- * studio. Priced per page from the catalogue (copy-editing). The catalogue
- * says only "grammar, consistency and tone edit of copy you already have", so
- * this page names no editing method, no named style guide and no timing
- * (OWNER-DECISIONS rows 5 and 16). No structural or developmental editing on
- * the price list. Do not copy this entry for another city.
+ * studio. Priced per page from the catalogue (copy-editing). This page names
+ * no editing method, no named style guide and no timing (OWNER-DECISIONS rows
+ * 5 and 16), and offers no structural or developmental editing, which the
+ * price list does not carry. Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'editing',
@@ -25,36 +24,36 @@ const page: AreaPage = {
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Manuscript Editing and Proofreading for Cape Town Writers',
   lead:
-    'WL CreationX edits and proofreads text for writers, students and businesses in Cape Town and the Western Cape: manuscripts, theses, tourism and wine-estate copy, and company documents. Editing is priced per page of roughly 400 to 500 words and run remotely from our Pretoria studio.',
+    'Editing and proofreading for Cape Town and Western Cape writers, from novelists and postgraduate students to guesthouses and wine estates. The work is done remotely from our Pretoria studio: you email the text, it comes back corrected with a short list of queries, and the fee is worked out per page of roughly 400 to 500 words.',
   ctaLabel: 'Get a Cape Town editing quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by email and call' },
-    { label: 'Price', value: rand('copy-editing') },
+    { label: 'Based in', value: 'Pretoria; Cape Town work is remote' },
+    { label: 'Contact', value: 'Email and video call' },
+    { label: 'Rate', value: rand('copy-editing') },
   ],
   introHeading: 'Clean text for a city that sells itself in words',
   intro: [
     'In Cape Town, words do a lot of selling. Guesthouses, wine estates, restaurants and tour operators rely on copy to convince a visitor from another country, and a stray typo or an awkward phrase undermines the picture. Writers and students produce a great deal of text too: novels and memoirs, dissertations at the local universities, and reports for the many organisations in the city.',
-    'A copy edit corrects grammar, spelling and punctuation, keeps names and terms consistent, and smooths unclear sentences while keeping your voice. A proofread is the last pass over laid-out pages. We do both, and we flag queries for you to decide.',
-    'We do not offer structural or developmental editing, where the shape of the whole manuscript is questioned. If your text needs that, find a developmental editor first and send the revised text to us. Everything is remote: you send your files by email, we return the edited text, and we talk through queries by video call.',
+    'Our job is the sentence level. We put grammar, spelling and punctuation right, make sure an estate, a cultivar or a street name is spelt the same way on every page, and smooth wording that trips the reader, without changing how you sound. Proofreading is a separate, final pass over pages that have already been laid out. Wherever we are unsure what you meant, we ask rather than assume.',
+    'Structural and developmental editing, the kind that reorders chapters or reworks a plot, are not services we sell. If your draft needs that, a developmental editor should see it before we do. Nobody needs to travel for this: files come and go by email, and a video call settles anything a written query cannot.',
   ],
-  servicesHeading: 'Editing services for Cape Town clients',
+  servicesHeading: 'What Cape Town writers can send us',
   servicesIntro:
-    'From the price list.',
+    'Three services from the price list, each handled from Pretoria.',
   services: [
     {
       title: 'Copy editing and proofreading',
       priceId: 'copy-editing',
       body:
-        'A grammar, consistency and tone edit of copy you already have, priced per page of roughly 400 to 500 words, from a short document to a full manuscript.',
+        'Corrects and steadies text that already exists, from a one-page tasting note to a full dissertation. The rate is set per page.',
       href: '/manuscript-editing-and-proofreading-pretoria',
-      linkLabel: 'Manuscript editing and proofreading',
+      linkLabel: 'How our editing works',
     },
     {
       title: 'Copywriting',
       priceId: 'copywriting',
       body:
-        'Original copy written to your brief, for websites, brochures and tourism material, with one round of changes.',
+        'For a guesthouse, tour operator or estate that needs fresh text rather than corrections: new copy written to your brief, with one round of changes included.',
       href: '/pricing/copywriting-services-pretoria-johannesburg',
       linkLabel: 'Copywriting prices',
     },
@@ -62,17 +61,9 @@ const page: AreaPage = {
       title: 'Book layout',
       priceId: 'book-layout',
       body:
-        `After editing, we can lay out the book with its cover. Priced per page with a minimum of ${BOOK_MIN_PAGES} pages.`,
+        `Once a Cape Town manuscript is edited, we can typeset it and design its cover, ready for a printer in the Western Cape or elsewhere. Charged by the page, with ${BOOK_MIN_PAGES} pages as the minimum.`,
       href: '/book-layout-design-cape-town',
       linkLabel: 'Book layout in Cape Town',
-    },
-    {
-      title: 'Transcription',
-      priceId: 'transcription',
-      body:
-        'Typed transcripts of clear audio, useful for turning interviews and dictated chapters into text.',
-      href: '/pricing/transcription-services-pretoria-johannesburg',
-      linkLabel: 'Transcription prices',
     },
   ],
   districtsHeading: 'Where Cape Town\'s text comes from',
@@ -81,93 +72,89 @@ const page: AreaPage = {
   districts: [
     {
       name: 'The City Bowl and the universities',
-      note: 'Dissertations, articles and book manuscripts from students and academics.',
+      note: 'Postgraduate dissertations, journal papers and first books by academics.',
     },
     {
       name: 'The Atlantic Seaboard and Waterfront',
-      note: 'Hospitality, property and tourism copy for international readers.',
+      note: 'Hotel, property and tour copy read by visitors from abroad.',
     },
     {
       name: 'The Southern Suburbs',
-      note: 'Memoirs, family histories and professional books.',
+      note: 'Memoirs, family histories and books by retired professionals.',
     },
     {
       name: 'Stellenbosch, Paarl and Franschhoek',
-      note: 'Wine-estate websites, brochures, tasting notes and history books.',
+      note: 'Estate websites, brochures, tasting notes and farm histories.',
     },
   ],
-  industriesHeading: 'Advice for Cape Town text',
+  industriesHeading: 'Before you send Cape Town copy for editing',
   industries: [
     {
       name: 'Tourism and wine copy',
       body:
-        'International readers notice small errors. Keep names of estates, grape varieties and places consistent, and avoid idioms that overseas readers may not follow. Short, clear sentences work best.',
+        'Visitors from abroad pick up small mistakes quickly. Decide how estate names, cultivars and place names are spelt and stick to it, and swap local idioms for plain wording a first-time visitor will follow.',
     },
     {
       name: 'Dissertations and theses',
       body:
-        'Tell us your institution\'s referencing style and send the final draft, with figures and tables in place. The argument and the research remain yours.',
+        'Send the version you plan to submit, with tables and figures already in place, and name the referencing style your faculty uses. We edit the language; the findings are yours to defend.',
     },
     {
       name: 'Memoir and fiction',
       body:
-        'We correct errors and query anything unclear, while the voice stays yours. Read the text aloud before you send it.',
+        'Your voice stays. We mark slips and inconsistencies, such as a date that moves between chapters, and leave the choices to you. Printing the draft and reading it on paper first catches a lot.',
     },
     {
       name: 'Organisation reports and websites',
       body:
-        'Agree a glossary and one spelling convention, so the text reads as one voice from page to page.',
+        'Pick one spelling convention and keep a short list of house terms, so a report written by several people still sounds like one organisation.',
     },
   ],
   localWork: [],
-  processHeading: 'How an editing project runs',
+  processHeading: 'How a Cape Town editing job runs remotely',
   process: [
     {
-      title: 'Sample and quote',
-      body: 'Send a sample and the total length. We confirm the page count and the price before starting.',
+      title: 'Email the text',
+      body: 'Send the full document, or one chapter if it is long, and say how long the whole thing is. We reply with the page count and the price before any editing starts.',
     },
     {
-      title: 'Edit and queries',
-      body: 'We do a grammar, consistency and tone edit of the copy you send, and list anything unclear as a query for you to decide.',
+      title: 'Corrections and a query list',
+      body: 'The edited text comes back by email, with a separate list of questions wherever your meaning was unclear.',
     },
     {
-      title: 'Your review by call or email',
-      body: 'You review the edit and answer the queries. We discuss anything unclear on a video call.',
-    },
-    {
-      title: 'Clean copy',
-      body: 'We deliver a clean copy, and proofread laid-out pages if we typeset the book.',
+      title: 'A call if you need one',
+      body: 'Questions that are easier to talk through are settled on a video call. After that the final clean copy follows, and if we are also typesetting the book, its laid-out pages get a proofread.',
     },
   ],
   faqs: [
     {
       q: 'Do you have an office in Cape Town?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. You deal directly with us by email, phone and video call.',
+      a: 'No. There is one studio, in Pretoria. Cape Town editing is handled by email and video call, and none of it needs a meeting in person.',
     },
     {
-      q: 'How much does editing cost?',
-      a: `Copy editing and proofreading is ${rand('copy-editing')}, where a page is roughly 400 to 500 words. Larger projects are confirmed in writing before we start.`,
+      q: 'What does editing cost for Cape Town clients?',
+      a: `The rate is ${rand('copy-editing')} wherever you are, with a page counted as roughly 400 to 500 words. For a long manuscript we confirm the page count in writing first.`,
     },
     {
-      q: 'Do you do developmental editing?',
-      a: 'No. We offer copy editing and proofreading only.',
+      q: 'Can you edit wine-estate and tourism copy for overseas visitors?',
+      a: 'Yes. Tell us who will read it and we will favour plain, clear wording, and keep the names of estates, cultivars and places consistent.',
     },
     {
-      q: 'Can you edit to a style guide?',
-      a: 'Send the style guide with your sample and we will say what the edit can cover. A copy edit keeps spelling, punctuation, terms and references consistent.',
+      q: 'Will you restructure my novel?',
+      a: 'No. Structural and developmental editing are outside our service. We copy edit and proofread, so the shape of the book stays as you wrote it.',
     },
     {
-      q: 'Can you edit text for an international audience?',
-      a: 'We edit for clarity and consistency. If your readers are international, tell us, and we will favour plain, clear wording.',
+      q: 'Can you follow my faculty\'s style guide?',
+      a: 'Send it with your sample and we will tell you which parts of it an edit can apply. Spelling, punctuation, terms and the format of references are kept the same throughout.',
     },
   ],
   faqHeading: 'Questions about editing for Cape Town authors',
-  closingHeading: 'Tell us about your text',
+  closingHeading: 'Email us your text',
   closing:
-    'Send a sample, the total length and the style you need. We will confirm the price.',
+    'Attach a sample, say how long the whole document is and which spelling or referencing rules apply. We will reply with a price, and a video call if it helps.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/copy-editing-vs-proofreading-explained', label: 'Copy editing vs proofreading explained' },
-    { href: '/creative-industry-blog-pretoria/self-publishing-in-south-africa-guide', label: 'Self-publishing in South Africa' },
+    { href: '/creative-industry-blog-pretoria/how-to-prepare-a-manuscript-for-layout', label: 'Getting a manuscript ready for layout' },
+    { href: '/creative-industry-blog-pretoria/website-content-checklist-south-africa', label: 'Website content checklist' },
   ],
 };
 

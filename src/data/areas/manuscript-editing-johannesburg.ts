@@ -1,16 +1,15 @@
 import type { AreaPage } from '@/data/area-pages';
 import { includedFigure, rand } from '@/data/faqs/catalogue';
 
-/** "24", read from the catalogue note "Minimum 24 pages" so the copy cannot drift. */
+/** Page minimum for book layout, looked up in the catalogue. */
 const BOOK_MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
 
 /**
  * Copy editing and proofreading, Johannesburg. Served REMOTELY from the
- * Pretoria studio. Priced per page from the catalogue (copy-editing). The
- * catalogue says only "grammar, consistency and tone edit of copy you already
- * have", so this page names no editing method and no timing (OWNER-DECISIONS
- * rows 5 and 16). No structural or developmental editing on the price list.
- * Do not copy this entry for another city.
+ * Pretoria studio and priced per page from the catalogue (copy-editing). No
+ * editing method and no timing are named here (OWNER-DECISIONS rows 5 and
+ * 16). Structural and developmental editing are not on the price list and are
+ * not offered. Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'editing',
@@ -27,44 +26,36 @@ const page: AreaPage = {
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Manuscript Editing and Proofreading in Johannesburg',
   lead:
-    'WL CreationX edits and proofreads text for professionals, authors and companies in Johannesburg, Sandton and the surrounding metro: reports, proposals, tender responses, manuscripts and web copy. Editing is priced per page of roughly 400 to 500 words and run remotely from our Pretoria studio.',
+    'For Johannesburg and Sandton professionals, companies and authors, we copy edit and proofread reports, proposals, tender responses, manuscripts and website text. Work is billed by the page, each page being 400 to 500 words or so, and handled remotely from our Pretoria studio.',
   ctaLabel: 'Get a Johannesburg editing quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by email and call' },
-    { label: 'Price', value: rand('copy-editing') },
+    { label: 'Billed', value: rand('copy-editing') },
+    { label: 'Done from', value: 'Our Pretoria studio' },
+    { label: 'Meetings', value: 'Video call' },
   ],
   introHeading: 'Text that has to survive a hostile reader',
   intro: [
     'Much of what is written in Johannesburg is read by someone who is looking for a reason to say no: a tender evaluator, an investor, a regulator, a prospective client comparing five proposals. In that situation, errors cost credibility. A misplaced decimal, an inconsistent company name or a sentence that has to be read twice can tip the balance.',
-    'A copy edit catches those problems. We correct grammar and spelling, make names, terms and numbers consistent, and tighten sentences that are unclear, in your voice and to your house style. A proofread is the last check over the laid-out document. We flag queries for you to decide and return a clean copy.',
-    'We do not offer structural or developmental editing. Johannesburg is close to our Pretoria studio, but editing is a remote service: files by email, queries by video call, and nobody has to travel.',
+    'That is the work: grammar and spelling put right, company names, defined terms and figures made to agree wherever they appear, and sentences that need a second reading tightened, in your house style and your voice. The proofread comes last, on the designed document. Anything we cannot resolve alone goes back to you as a question.',
+    'We do not do structural or developmental editing. Johannesburg is near our Pretoria studio, yet editing runs remotely: the document travels by email and questions are settled on a video call.',
   ],
-  servicesHeading: 'Editing services for Johannesburg clients',
+  servicesHeading: 'Editing, and the documents that follow it',
   servicesIntro:
-    'From the price list.',
+    'Copy editing first, then the design work an edited document often goes on to.',
   services: [
     {
       title: 'Copy editing and proofreading',
       priceId: 'copy-editing',
       body:
-        'We edit copy you already have for grammar, consistency and tone, priced per page of roughly 400 to 500 words, whether it is a short proposal or a full manuscript.',
+        'For a bid that must read cleanly on the first pass, a board pack or a book: the text you have is checked for grammar, consistency and tone, and charged per page.',
       href: '/manuscript-editing-and-proofreading-pretoria',
-      linkLabel: 'Manuscript editing and proofreading',
-    },
-    {
-      title: 'Copywriting',
-      priceId: 'copywriting',
-      body:
-        'Original copy written to your brief for websites, brochures and company profiles, with one round of changes.',
-      href: '/pricing/copywriting-services-pretoria-johannesburg',
-      linkLabel: 'Copywriting prices',
+      linkLabel: 'Our editing service in full',
     },
     {
       title: 'Company profile design',
       priceId: 'company-profile',
       body:
-        'Once the text is edited, it can be designed as a company profile, priced per page.',
+        'Once the wording is settled, a Sandton consultancy or an East Rand manufacturer can have it designed as a company profile, priced per page.',
       href: '/company-profile-design-pretoria',
       linkLabel: 'Company profile design',
     },
@@ -72,12 +63,12 @@ const page: AreaPage = {
       title: 'Book layout',
       priceId: 'book-layout',
       body:
-        `For a book, we lay out the edited text with a matching cover. Priced per page with a minimum of ${BOOK_MIN_PAGES} pages.`,
+        `A leadership book or company history is typeset after the edit, with a cover to match. Per-page pricing, ${BOOK_MIN_PAGES} pages minimum.`,
       href: '/book-layout-design-johannesburg',
       linkLabel: 'Book layout in Johannesburg',
     },
   ],
-  districtsHeading: 'Where Johannesburg\'s text comes from',
+  districtsHeading: 'Who writes what in Johannesburg',
   districtsIntro:
     'Proposals, investor documents and theses are all read by someone checking for mistakes.',
   districts: [
@@ -87,7 +78,7 @@ const page: AreaPage = {
     },
     {
       name: 'Braamfontein and the university precinct',
-      note: 'Theses, journal articles and book manuscripts from researchers.',
+      note: 'Theses, journal papers and academic books, where references and terms must match from the first chapter onwards.',
     },
     {
       name: 'Randburg, Fourways and the northern suburbs',
@@ -98,7 +89,7 @@ const page: AreaPage = {
       note: 'Technical manuals, safety procedures and tender documents.',
     },
   ],
-  industriesHeading: 'Advice for Johannesburg text',
+  industriesHeading: 'Notes for Johannesburg documents',
   industries: [
     {
       name: 'Tenders and proposals',
@@ -108,12 +99,12 @@ const page: AreaPage = {
     {
       name: 'Investor and corporate documents',
       body:
-        'Agree a glossary and one spelling and numbering convention. Send the final draft, not one that is still changing. Legal and financial accuracy remain with your advisers.',
+        'Settle a glossary and one numbering convention up front. Send the final draft, not one that is still changing. Legal and financial accuracy remain with your advisers.',
     },
     {
       name: 'Books and manuscripts',
       body:
-        'Edit before layout. We keep your voice and query anything unclear. Read the text aloud before you send it.',
+        'Get the edit done before the book goes to layout, because every correction after typesetting means re-flowing pages. Your voice is kept, and unclear passages come back as questions.',
     },
     {
       name: 'Web and marketing copy',
@@ -122,54 +113,50 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How an editing project runs',
+  processHeading: 'How a Johannesburg editing job runs',
   process: [
     {
-      title: 'Sample and quote',
-      body: 'Send a short sample and the total length. We confirm the page count and the price before work starts.',
+      title: 'Send the document and the deadline',
+      body: 'Email the draft, or part of it if it is long, with its length and the date it must be submitted. We confirm the page count and price in writing.',
     },
     {
-      title: 'Edit and queries',
-      body: 'The edit covers grammar, consistency and tone. Anything unclear becomes a query for you to decide.',
+      title: 'Edit and question list',
+      body: 'Grammar, consistency and tone are corrected throughout, and any figure or name that disagrees with itself elsewhere in the document is flagged for you to check.',
     },
     {
-      title: 'Your review',
-      body: 'You review the edit and answer the queries, by email or on a video call.',
-    },
-    {
-      title: 'Clean copy',
-      body: 'We return a clean copy, and proofread laid-out pages where we typeset the document.',
+      title: 'Answers, then the final copy',
+      body: 'You answer the questions by email or on a video call, and we return the clean version. Where we also design the document, its laid-out pages get a proofread.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Johannesburg?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. Editing is done remotely, by email, phone and video call.',
-    },
-    {
-      q: 'How much does editing cost?',
-      a: `Editing is priced at ${rand('copy-editing')}, and a page is roughly 400 to 500 words. We confirm larger projects in writing before we start.`,
+      q: 'Is there a Johannesburg office?',
+      a: 'No, only the studio in Waterkloof Glen, Pretoria. Johannesburg clients send documents by email, and we talk through questions by phone or video call.',
     },
     {
       q: 'Do you check facts and figures?',
       a: 'We check consistency, such as a number that appears differently in two places, and query it. We do not verify facts or give legal or financial advice. That remains with you and your advisers.',
     },
     {
-      q: 'Do you do developmental editing?',
-      a: 'No. We offer copy editing and proofreading only.',
+      q: 'Can you restructure a proposal or a book?',
+      a: 'No. Structural and developmental editing are not part of our service. We edit the language of the document you send, in the order you wrote it.',
     },
     {
       q: 'Can you work to a tender deadline?',
-      a: 'Tell us your deadline at the start. The schedule is confirmed when the 50% deposit books the job.',
+      a: 'Give us the submission date when you first send the document. The schedule is fixed when the 50% deposit books the job.',
+    },
+    {
+      q: 'Can you edit to our house style?',
+      a: 'Send the house style or writing guide with the draft. Its rules for spelling, capitals and numbers are then followed through the edit.',
     },
   ],
-  faqHeading: 'Questions about editing for Johannesburg authors',
-  closingHeading: 'Tell us about your text',
+  faqHeading: 'Questions about editing Johannesburg documents',
+  closingHeading: 'Send the draft and the deadline',
   closing:
-    'Send a sample, the total length and your deadline. We will confirm the price.',
+    'Email the document, its length and when it is due. We will come back with a price.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/copy-editing-vs-proofreading-explained', label: 'Copy editing vs proofreading explained' },
-    { href: '/creative-industry-blog-pretoria/how-to-prepare-a-manuscript-for-layout', label: 'How to prepare a manuscript for layout' },
+    { href: '/creative-industry-blog-pretoria/what-to-include-in-a-company-profile-south-africa', label: 'What to include in a company profile' },
+    { href: '/creative-industry-blog-pretoria/copy-editing-vs-proofreading-explained', label: 'Which do you need: a copy edit or a proofread?' },
   ],
 };
 

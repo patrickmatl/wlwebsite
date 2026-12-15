@@ -1,5 +1,5 @@
 import type { AreaPage } from '@/data/area-pages';
-import { rand, randInline } from '@/data/faqs/catalogue';
+import { rand } from '@/data/faqs/catalogue';
 
 /**
  * Vaal Triangle web design (Vanderbijlpark, Vereeniging, Meyerton). Served
@@ -18,77 +18,77 @@ const page: AreaPage = {
   linkLabel: 'Web design in Vanderbijlpark & Vereeniging',
   metaTitle: 'Web Design Vanderbijlpark & Vereeniging | WL CreationX',
   metaDescription:
-    'Web design for Vanderbijlpark, Vereeniging and Meyerton engineering firms, contractors and guest houses, built remotely from Pretoria at published prices.',
-  eyebrow: 'Vaal Triangle · built in Pretoria, run remotely',
+    'Web design for Vanderbijlpark, Vereeniging and Meyerton engineering firms, contractors and guest houses, run remotely by a Pretoria studio with set prices.',
+  eyebrow: 'Vaal Triangle · remote, from Pretoria',
   h1: 'Web Design for Vanderbijlpark & Vereeniging Businesses',
   lead:
-    'WL CreationX builds websites for businesses in Vanderbijlpark, Vereeniging, Meyerton and the rest of the Vaal Triangle from our Pretoria studio. The scope and price are fixed in writing first, reviews happen on a preview link and video call, and you can meet us at our Waterkloof Glen studio by arrangement.',
+    'From its Waterkloof Glen studio in Pretoria, WL CreationX builds websites for Vanderbijlpark fabricators, Vereeniging practices, Meyerton trades and guest houses along the Vaal River. A written scope and a fixed price come before any design, the design is reviewed on a preview link over a video call, and meetings at the studio are by arrangement.',
   ctaLabel: 'Get a Vaal website quote',
   quickFacts: [
-    { label: 'Websites', value: `${rand('website')} for three pages` },
-    { label: 'Reviews', value: 'Preview link, video call, WhatsApp' },
-    { label: 'Meetings', value: 'At the studio, by arrangement' },
+    { label: 'Starter site', value: `${rand('website')} for three pages` },
+    { label: 'Reviews', value: 'Preview link and WhatsApp notes' },
+    { label: 'Studio meetings', value: 'Pretoria, by arrangement' },
   ],
   introHeading: 'A website for an industrial town with a river on its doorstep',
   intro: [
     'The Vaal Triangle is two economies side by side. Vanderbijlpark and the surrounding area are industrial: steel, engineering, fabrication and the contractors and suppliers that serve them, who sell to other businesses and to large buyers who vet suppliers before they order. Vereeniging, Meyerton and the river side lean towards retail, professional practices, property, guest houses and leisure, where customers decide quickly on a phone.',
-    'A website that works for one of those is not the same as one that works for the other. A supplier needs capability, certifications and a way to reach the right person. A guest house needs clear rooms, prices and a booking or enquiry route. We quote by page count and features, so you see the number and the scope before anything starts.',
-    'Vaal projects run remotely. The brief happens on a call, you review the design on a private preview link on your own devices, and changes are collected in one marked-up PDF or by WhatsApp.',
+    'A website that works for one of those is not the same as one that works for the other. A supplier needs capability, certifications and a way to reach the right person. A guest house needs clear rooms, prices and a booking or enquiry route. Pricing follows page count and features, and both are written down before work begins.',
+    'Nobody has to drive to Pretoria. The brief is a call, the design sits on a private preview link that opens just as well on the workshop PC as on the reception phone, and comments come back in a single marked-up PDF or a WhatsApp thread.',
   ],
   servicesHeading: 'Website packages for Vaal Triangle businesses',
   servicesIntro:
-    'The price on each card is the published rate for that package, and it is the same wherever you are in South Africa.',
+    'Every card carries the published rate, and being in the Vaal does not change it.',
   services: [
     {
-      title: 'A six-page business website',
+      title: 'Six pages for firms and practices',
       priceId: 'website-6',
       body:
-        'Home, about, two or three service pages and contact: room for an engineering firm, a contractor, a practice or a school to show what it does and be found.',
+        'A Vanderbijlpark engineering firm, a Vereeniging practice or a school gets home, about, contact and a couple of service pages: room to explain itself and be found.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Website design packages and prices',
+      linkLabel: 'All website sizes',
     },
     {
-      title: 'A starter website',
+      title: 'A starter site for a new contractor or guest house',
       priceId: 'website',
       body:
-        'A new contractor or a small guest house does not need a large site. Three pages say what you do, where you are and how to reach you, and more can be added.',
+        'Three pages: what you do, where to find you and how to get hold of you. More can be added once the business grows into them.',
       href: '/pricing/website-design-pretoria',
       linkLabel: 'Starter website detail',
     },
     {
-      title: 'A catalogue website for suppliers',
+      title: 'A product range online for fabricators and suppliers',
       priceId: 'website-catalog',
       body:
-        'A fabricator or an engineering supplier can put the range online with search and filtering, and the buyer phones or emails to order.',
+        'A searchable, filterable catalogue for steel and engineering suppliers whose buyers still prefer to phone or email the order through.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Catalogue website detail',
+      linkLabel: 'How catalogues work',
     },
     {
-      title: 'An online shop',
+      title: 'Selling online past the Vaal',
       priceId: 'ecommerce',
       body:
-        'Retailers and producers who want to sell beyond the Vaal can use the Basic package, which includes the store, the catalogue and payment gateway integration.',
+        'For retailers and producers with customers elsewhere in the country. Basic gives you the shop itself, the product listings and card payments through a gateway.',
       href: '/pricing/ecommerce-pretoria',
-      linkLabel: 'E-commerce website pricing',
+      linkLabel: 'Store tiers',
     },
     {
-      title: 'Local search set-up',
+      title: 'Showing up for Vereeniging and Vanderbijlpark searches',
       priceId: 'seo-local-setup',
       body:
-        'People search by town, and a firm in Vereeniging wants to show up for Vereeniging searches. This set-up is aimed at that.',
+        'A Vereeniging search should turn up Vereeniging firms. This set-up is aimed at getting yours among them.',
       href: '/pricing/seo-pretoria',
-      linkLabel: 'SEO services and pricing',
+      linkLabel: 'Local SEO pricing',
     },
     {
       title: 'POPIA set-up',
       priceId: 'popia',
       body:
-        'A guest house takes booking enquiries and a fabricator takes quote requests, and both collect personal details. The work is a privacy policy, cookie consent and data handling notices, and it is not legal advice.',
+        'A guest house takes booking enquiries and a fabricator takes quote requests, and both collect personal details. What you get is a privacy policy, a consent banner for cookies and wording on how data is used, as set-up work rather than legal advice.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'POPIA set-up',
+      linkLabel: 'POPIA details',
     },
   ],
-  districtsHeading: 'Vaal Triangle towns and what each needs',
+  districtsHeading: 'What each Vaal Triangle town needs from a site',
   districtsIntro:
     'The town you trade from does not change the price. What the site needs does vary, as the notes show.',
   districts: [
@@ -102,11 +102,11 @@ const page: AreaPage = {
     },
     {
       name: 'Meyerton & Henley-on-Klip',
-      note: 'Owner-run businesses, trades and small manufacturers close to the N1. Sites the owner can keep up to date.',
+      note: 'Owner-run businesses, trades and small manufacturers close to the N1, where the person updating the site is usually the person running the business.',
     },
     {
       name: 'Three Rivers & the Vaal River',
-      note: 'Guest houses, lodges, event venues and leisure businesses. Phone-friendly sites with clear prices and an easy way to enquire or book.',
+      note: 'Guest houses, lodges, event venues and leisure businesses. Phone-friendly sites where the prices and the enquiry route are never hard to find.',
     },
     {
       name: 'Sasolburg & the Free State side',
@@ -118,73 +118,65 @@ const page: AreaPage = {
     {
       name: 'Engineering, fabrication and industrial suppliers',
       body:
-        'A steel or fabrication buyer wants capability, standards and a named contact. List your processes and certifications near the top, add a page for each product line or service, and make the phone number easy to tap. Credentials go on the site only if you can show them, so we ask for the real documents.',
+        'A steel or fabrication buyer wants capability, standards and a named contact. List your processes and certifications near the top, give every product line or service a page, and make the phone number easy to tap. Credentials go on the site only if you can show them, so we work from the real documents.',
     },
     {
       name: 'Contractors and trades',
       body:
-        'Customers want proof that you do what you say. Show real projects with a short description of the scope, add your registrations, and make the phone number tappable on every page.',
+        'Customers want proof that you do what you say. Show real jobs with a line on what each involved, and add your registrations where people will see them.',
     },
     {
       name: 'Guest houses, lodges and leisure',
       body:
-        'Someone choosing a guest house or lodge compares photographs first. Make rooms and prices easy to find, keep the booking or enquiry button in view, and update seasonal information on a schedule.',
+        'Someone choosing a riverside stay compares photographs first. Rooms and prices should be two taps away, the enquiry button always visible, and the holiday rates changed before the holidays arrive.',
     },
     {
       name: 'Professional practices and retailers',
       body:
-        'A practice or shop is judged on three things: where it is, when it is open and who is behind it. Show them first, and give each service a page of its own.',
+        'A practice or shop is judged on three things: where it is, when it is open and who is behind it. Show them first, and let each service have its own page.',
     },
   ],
   localWork: [],
   processHeading: 'How a remote Vaal website project runs',
   process: [
     {
-      title: 'A call and a written scope',
-      body: 'On the first call we ask what you sell, who buys it and what material exists. The scope that follows in writing lists the pages, the features and a fixed price.',
+      title: 'One call, one written scope',
+      body: 'The first call is about your customers, your products or rooms, and the material you have on hand. The scope then arrives in writing, with every page and feature listed beside a fixed price.',
     },
     {
-      title: 'Design on a preview link',
-      body: 'The preview link shows the work as it develops. Changes come back as one marked-up PDF or by WhatsApp. Two rounds of changes are built into the quoted price.',
+      title: 'Preview link and one list of changes',
+      body: 'The work appears on the preview link as it develops. Send changes as one PDF or a WhatsApp thread; the price covers two rounds.',
     },
     {
-      title: 'Content, build and testing',
-      body: 'A fabricator supplies capability documents, and a guest house supplies rooms and rates. We agree who provides each and by when, then test on mobile and desktop.',
-    },
-    {
-      title: 'Launch and handover',
-      body: 'The site goes live. Content management is part of the three-, six- and nine-page packages, so seasonal rates and notices can be changed by you.',
+      title: 'Documents, rates and launch',
+      body: 'A fabricator sends capability documents and certificates, a guest house its rooms and rates. Once it has been tested on phones and laptops it goes live. Content management comes with the three-, six- and nine-page packages, so a new rate card is an edit you make.',
     },
   ],
   faqs: [
     {
-      q: 'Is there a WL CreationX office in Vanderbijlpark or Vereeniging?',
-      a: 'No. WL CreationX has one studio, at 194 Bancor Ave in Waterkloof Glen, Pretoria. There is no staff member, phone line or meeting room in the Vaal Triangle, and a Vaal site is built by the team that works with our Pretoria clients. You can book a time to visit the studio.',
+      q: 'Do you have an office in Vanderbijlpark or Vereeniging?',
+      a: 'No. The one studio is in Waterkloof Glen, Pretoria (194 Bancor Ave), and nobody on the team is based in the Vaal Triangle. A project can run entirely by video call, WhatsApp and the preview link, and the studio can host a meeting if one would help.',
     },
     {
-      q: 'Do we have to meet in person?',
-      a: 'No. A project can run entirely by video call, WhatsApp and a private preview link. If you would like to meet in person, we meet at the studio in Waterkloof Glen, Pretoria, by arrangement.',
+      q: 'We are in Sasolburg, on the Free State side. Does that change anything?',
+      a: 'No. The arrangement is the same remote one, at the same published prices. Our [website cost guide](/creative-industry-blog-pretoria/website-design-cost-pretoria-2026) explains what moves a price up or down.',
     },
     {
-      q: 'How much does a website cost?',
-      a: `A six-page site is ${rand('website-6')} and a starter site is ${randInline('website')}. A catalogue website is ${rand('website-catalog')}. Our [website cost guide](/creative-industry-blog-pretoria/website-design-cost-pretoria-2026) explains what changes the price.`,
-    },
-    {
-      q: 'How long will it take?',
-      a: 'We do not give a standard timeline. Page count changes it, and so does how soon your content and your comments reach us.',
+      q: 'What should a riverside guest house or lodge put first?',
+      a: 'Photographs of the rooms and the setting, the prices, and an enquiry or booking button that stays in view on a phone. A three-page starter site can carry all of that to begin with.',
     },
     {
       q: 'Can you improve a website we already have?',
-      a: 'Yes. If the problem is that nobody finds it, a technical SEO audit shows why. If it no longer fits the business, a rebuild is the answer, and we will say which of the two we think you need.',
+      a: 'Yes. When the trouble is that the site never shows up in search, a technical SEO audit finds the cause. When the business has moved on and the site has not, rebuilding makes more sense. You will get our honest view on which applies.',
     },
     {
-      q: 'Who holds the domain and the logins?',
-      a: 'Hosting and the domain are bought from a provider, and you pay that provider directly. The domain should be registered to you or your company, and you receive the administrator logins at launch.',
+      q: 'Whose name goes on the domain?',
+      a: 'Hosting and the domain come from a provider that you pay directly, and the domain is registered to you rather than to us. The administrator logins are handed over at launch.',
     },
   ],
   closingHeading: 'Send us the brief for your site',
   closing:
-    'Send the brief in a few lines: what the business does and when the site must be live. A video call follows, then a written scope and a fixed quote. You may also like our guide to [choosing a web design company](/creative-industry-blog-pretoria/how-to-choose-a-web-design-company-pretoria).',
+    'Two lines will do: what the business does and the date the site has to be working. We follow up with a video call, then the scope and quote on paper. You may also like our guide to [choosing a web design company](/creative-industry-blog-pretoria/how-to-choose-a-web-design-company-pretoria).',
 };
 
 export default page;

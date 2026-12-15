@@ -2,16 +2,15 @@ import type { AreaPage } from '@/data/area-pages';
 import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
- * Mobile app design and development, Pretoria. Every price is read from the
- * catalogue through the rand helpers (app-discovery, pwa, mobile-first-site,
- * app-native-mvp, app-native-full, mobile-custom, app-icon), so none is typed
- * here. App discovery is the paid first step on any native app and is always
- * quoted BEFORE a build price; the two native prices are FROM prices and only
- * after discovery; enterprise apps are scoped on a call and never given a
- * number. Never quote an app from an email alone. Store submission is the only
- * handover wording on this page: the catalogue's code-handover line is not
- * shown (D2, OWNER-DECISIONS row 10). In person at the studio, remote
- * elsewhere. Do not copy this entry for another city.
+ * Mobile app design and development, Pretoria, in person at the Waterkloof
+ * Glen studio. Prices come only from the catalogue helpers (app-discovery, pwa,
+ * mobile-first-site, app-native-mvp, app-native-full, mobile-custom, app-icon).
+ * Owner rules: discovery is the paid first step on any native app and is quoted
+ * before any build figure; both native prices are FROM prices, given only after
+ * discovery; enterprise work is scoped on a call with no number; an app is never
+ * quoted from an email alone. Store submission is the only handover wording
+ * here, and the code-handover line from the catalogue stays off the page (D2,
+ * OWNER-DECISIONS row 10). Written for Pretoria alone: never reuse it.
  */
 const page: AreaPage = {
   kind: 'design-service',
@@ -27,73 +26,73 @@ const page: AreaPage = {
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'Mobile App Development in Pretoria',
   lead:
-    'WL CreationX designs and builds mobile apps for businesses in Pretoria and across South Africa, from progressive web apps that install like an app to native iOS and Android apps. Every native app starts with a paid discovery stage, so that what gets built and what it costs are known before a line of code is written. The studio is in Waterkloof Glen, and you can arrange to talk it through in person.',
-  ctaLabel: 'Talk to us about your app',
+    'WL CreationX plans, designs and builds mobile apps from its studio at 194 Bancor Avenue in Waterkloof Glen. Clients in Pretoria and Centurion can sit down with us there to work an idea through, whether it ends up as a progressive web app, a mobile-first site or a native iOS and Android app. Native apps always begin with paid discovery, so scope and cost are settled before anyone writes code.',
+  ctaLabel: 'Book a first app conversation',
   quickFacts: [
-    { label: 'Discovery stage', value: rand('app-discovery') },
-    { label: 'Progressive web app', value: rand('pwa') },
-    { label: 'Native app', value: 'Scoped after discovery' },
+    { label: 'Paid first step on a native app', value: rand('app-discovery') },
+    { label: 'Installable web app', value: rand('pwa') },
+    { label: 'Native build', value: 'Priced once discovery is done' },
   ],
   introHeading: 'The expensive mistake is building before you know what to build',
   intro: [
     'Most failed apps do not fail because the code was bad. They fail because the idea was never pinned down: what the app must do on day one, who uses it, what they do in the first minute, and which features can wait. A price quoted from a one-line email is a guess, and a guess on an app tends to turn into a bigger bill later.',
-    'That is why we start every native app with discovery. Over a series of structured sessions we pin down what the app must actually do, document the features and user flows, draw every screen as a wireframe, and write a specification that a developer can build and quote from. It is a paid, fixed-price step.',
-    'After discovery you have a real basis for a build price, and the choice of what to build is yours. For many businesses the right answer is not a native app at all. A progressive web app installs to the home screen, works offline for content already loaded and needs no app-store submission, and a mobile-first website is a simpler first step. We tell you plainly which fits, even if it is the cheaper one.',
+    'So every native app starts with discovery, and in Pretoria those sessions can happen around a table at the studio. We work out with you what the app must do, write down the features and the path each user takes through them, wireframe every screen and finish with a specification that the build is then priced against. Discovery has a fixed fee.',
+    'Once it is done you have something solid to price a build against, and the next decision is yours. Plenty of Pretoria businesses find a native app is more than they need. An installable progressive web app, which keeps working offline for content already loaded and skips the app stores, or a mobile-first website may do the job, and we will say so even when it is the cheaper route.',
   ],
-  servicesHeading: 'What we build',
+  servicesHeading: 'App work we take on in Pretoria',
   servicesIntro:
-    'From the price list. Native app prices are FROM prices and are only confirmed after discovery.',
+    'Each card shows its catalogue price. A native build price is a starting point only and is confirmed after discovery.',
   services: [
     {
-      title: 'App discovery and specification',
+      title: 'Discovery sessions at the studio',
       priceId: 'app-discovery',
       body:
-        'The paid first step on any native app: structured sessions, a documented feature list and user flows, screen-by-screen wireframes and a written specification a developer can build and quote from.',
+        'Held in Waterkloof Glen or by video call. We agree the feature list and user flows, wireframe each screen and end with a written specification. Every native app on this page starts here.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'App discovery price',
+      linkLabel: 'What discovery costs',
     },
     {
       title: 'Progressive web app (PWA)',
       priceId: 'pwa',
       body:
-        'An app-like experience from the web: it installs to the home screen, works offline for content already loaded, supports push notifications and needs no app-store submission.',
+        'A good fit for a Menlyn retailer or a Hatfield booking idea: customers add it to the home screen straight from the browser, and there is no app-store listing to wait for.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Progressive web app price',
+      linkLabel: 'PWA pricing',
     },
     {
-      title: 'Native app: MVP build for iOS and Android',
+      title: 'Native MVP for iOS and Android',
       priceId: 'app-native-mvp',
       body:
-        'A cross-platform build that runs on both iOS and Android, with the core feature set agreed at discovery, the interface designed and built, and submission to the Apple and Google stores. A from price only, and only after discovery.',
+        'For a Brooklyn or Lynnwood founder ready to go beyond a test: the core features agreed at discovery, built once to run on both platforms and sent to the Apple and Google stores. A FROM price, quoted only after discovery.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Native app MVP price',
+      linkLabel: 'Native MVP starting price',
     },
     {
-      title: 'Native app with backend and user accounts',
+      title: 'Native app with accounts and a backend',
       priceId: 'app-native-full',
       body:
-        'Everything in the MVP build, plus user registration, login and profiles, a server, database and admin dashboard, and third-party integrations such as payments, maps or messaging. A from price only, and only after discovery.',
+        'When users must log in, or the app needs its own database and admin dashboard, or a link to payments, maps or messaging. Also a FROM price, and also only after discovery.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Native app with backend price',
+      linkLabel: 'Backend app starting price',
     },
     {
-      title: 'Custom mobile solution and mobile-first website',
+      title: 'Custom mobile tool and mobile-first website',
       priceId: 'mobile-custom',
       body:
-        'A custom mobile-web build around your workflow, with integration to your existing systems and an admin area. For a simpler start, our mobile-first website is designed for phone screens first.',
+        'Aimed at Centurion operations and field teams still on paper or spreadsheets: a mobile-web tool shaped around the job, linked to the systems already in use. If you only need a phone-friendly site, the mobile-first website is the lighter option.',
       href: '/pricing/mobile-solutions-pretoria',
-      linkLabel: 'Custom mobile solution and mobile-first website prices',
+      linkLabel: 'Custom tool and mobile-first site prices',
     },
     {
       title: 'App icon design',
       priceId: 'app-icon',
       body:
-        'Two icon concepts and one final icon, with every iOS and Android store size supplied and an adaptive Android version.',
+        'Drawn in the same studio as our logos: two concepts narrowed to one icon, exported at the sizes both stores ask for.',
       href: '/logo-design-pretoria',
       linkLabel: 'Logo design',
     },
   ],
-  districtsHeading: 'App needs across Pretoria',
+  districtsHeading: 'Where Pretoria app ideas start',
   districtsIntro:
     'App ideas start from different problems: bookings, field work, internal tools or a first product.',
   districts: [
@@ -142,54 +141,54 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How an app project runs',
+  processHeading: 'How an app project runs from the studio',
   process: [
     {
-      title: 'A first conversation',
-      body: 'Tell us the idea, who uses it and why. We say honestly whether a website, a progressive web app or a native app fits.',
+      title: 'A first meeting in Waterkloof Glen',
+      body: 'Come to the studio, or join by video call, and walk us through the idea and the people it serves. You leave knowing whether a site, a progressive web app or a native app makes sense.',
     },
     {
-      title: 'Discovery and specification',
-      body: 'Structured sessions, then documented features and user flows, wireframes and a written specification. A fixed price.',
+      title: 'Discovery, face to face',
+      body: 'The paid discovery sessions run at the studio where that suits you. They end in a written specification with wireframes for every screen.',
     },
     {
-      title: 'Build quote and design',
-      body: 'With the specification, we quote the build, design the interface and agree the plan and milestones.',
+      title: 'A build price against the specification',
+      body: 'Only now is the build quoted. Once you accept it, interface design starts and the milestones are set.',
     },
     {
-      title: 'Build, test and launch',
-      body: 'We build, test with you, and submit the app to the Apple and Google stores.',
+      title: 'Testing together, then the stores',
+      body: 'You try each build on your own phone, with us in the room if you like, before we submit the app to Apple and Google.',
     },
   ],
   faqs: [
     {
       q: 'How much does a mobile app cost?',
-      a: `It depends on what the app does, which is why we start with discovery at ${rand('app-discovery')}, a fixed price that produces a written specification. A progressive web app is ${rand('pwa')} and a mobile-first website is ${rand('mobile-first-site')}. A native iOS and Android MVP starts ${randInline('app-native-mvp')} and a native app with a backend and user accounts ${randInline('app-native-full')}, both only after discovery. Enterprise apps are scoped on a call.`,
+      a: `Discovery comes first at ${rand('app-discovery')}, a fixed fee that gives you a specification to price against. If a native app is not needed, a progressive web app is ${rand('pwa')} and a mobile-first website ${rand('mobile-first-site')}. An iOS and Android MVP starts ${randInline('app-native-mvp')}, and an app with a backend and user accounts ${randInline('app-native-full')}; neither is confirmed until discovery is done, and we do not quote a native app from an email. Enterprise apps are scoped on a call.`,
     },
     {
-      q: 'Why can\'t you quote a native app from an email?',
-      a: 'Because scope drives the price more than anything else, and the same sentence can describe a simple app or a complex one. Quoting before discovery would be a guess, and we would rather be accurate than quick.',
+      q: 'Can the discovery sessions happen at your studio?',
+      a: 'Yes. They can be held at 194 Bancor Avenue in Waterkloof Glen, which suits clients in Pretoria, Centurion and Pretoria East. Anyone who prefers can join by video call instead.',
     },
     {
-      q: 'What do I get from discovery?',
-      a: 'Structured sessions to pin down what the app must do, a documented feature list and user flows, screen-by-screen wireframes and a written specification that a developer can build and quote from.',
+      q: 'Our Centurion team still works on paper forms. Is that an app project?',
+      a: 'It can be, but the first job is to map the process and find the one step worth replacing. Often a custom mobile-web tool linked to your existing systems handles it without a native app. Discovery is where that gets decided.',
     },
     {
-      q: 'Should I build an app or a website?',
-      a: 'It depends on what users need to do. A mobile-first website or a progressive web app is often enough, and cheaper. We tell you honestly which fits.',
+      q: 'We are a public body in Arcadia. Can you give us a price for an app?',
+      a: 'Not before a conversation. Government and enterprise apps depend on existing systems and security requirements, so we scope them on a call before any figure is discussed.',
     },
     {
-      q: 'Do you submit the app to the app stores?',
-      a: 'Yes, store submission is included in our native app builds. Store approval is decided by Apple and Google.',
+      q: 'Is store submission part of the build?',
+      a: 'Yes, each native build includes submission to the Apple and Google stores. Whether the app is accepted rests with Apple and Google.',
     },
   ],
-  closingHeading: 'Tell us about your app',
+  closingHeading: 'Bring your app idea to the studio',
   closing:
-    'Send the idea in a few sentences and who it is for. We will set up a call and tell you whether discovery, a progressive web app or a simpler site is the right first step.',
+    'Write down the idea and who would use it, and send it through. We will invite you to Waterkloof Glen or set up a call, and recommend a first step: discovery for a native app, a PWA, or a plain mobile-first site.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/mobile-app-development-cost-south-africa', label: 'Mobile app development cost in South Africa' },
-    { href: '/creative-industry-blog-pretoria/how-to-build-a-mobile-app-south-africa', label: 'How to build a mobile app' },
-    { href: '/creative-industry-blog-pretoria/pwa-vs-native-app-which-to-build', label: 'PWA vs native app' },
+    { href: '/creative-industry-blog-pretoria/mobile-app-development-cost-south-africa', label: 'What an app costs in South Africa' },
+    { href: '/creative-industry-blog-pretoria/how-to-build-a-mobile-app-south-africa', label: 'Building an app, step by step' },
+    { href: '/creative-industry-blog-pretoria/pwa-vs-native-app-which-to-build', label: 'Choosing between a PWA and a native app' },
   ],
 };
 

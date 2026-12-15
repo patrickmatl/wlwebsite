@@ -1,5 +1,4 @@
 import type { AreaPage } from '@/data/area-pages';
-import { rand } from '@/data/faqs/catalogue';
 
 /**
  * East Rand web design: served remotely from the Pretoria studio. The owner
@@ -19,86 +18,86 @@ const page: AreaPage = {
   metaTitle: 'Web Design East Rand: Kempton Park, Boksburg | WL CreationX',
   metaDescription:
     'Web design and catalogue sites for Kempton Park, Boksburg, Benoni and Germiston manufacturers and distributors, from a Pretoria studio founded in 2013.',
-  eyebrow: 'Ekurhuleni · built in Pretoria, run remotely',
+  eyebrow: 'Ekurhuleni · a remote project from Pretoria',
   h1: 'Web Design for East Rand Businesses',
   lead:
-    'WL CreationX builds business websites, catalogue sites and online shops for manufacturers, distributors, freight agents and service firms in Kempton Park, Boksburg, Benoni and Germiston. We work with you remotely, by video call, WhatsApp and email, and our studio in Waterkloof Glen is about 35 to 50 minutes away if you would like to book a time to meet in person.',
+    'Manufacturers in Isando, freight agents around OR Tambo, engineering works in Boksburg and family firms in Benoni and Germiston can get a website, a product catalogue or an online shop from WL CreationX without stepping off the floor. Projects are handled by video call, WhatsApp and email, and the Waterkloof Glen studio is about 35 to 50 minutes up the R21 when you would rather meet.',
   ctaLabel: 'Get an East Rand website quote',
   quickFacts: [
-    { label: 'From our studio', value: 'About 35–50 min via the R21' },
-    { label: 'Meetings', value: 'Video call, or at our Pretoria studio' },
-    { label: 'Quotes', value: 'By page count and features' },
+    { label: 'Distance', value: 'About 35–50 min via the R21' },
+    { label: 'Kick-off', value: 'Video call or a studio meeting' },
+    { label: 'Pricing', value: 'Set by pages and features' },
   ],
   introHeading: 'Websites for the part of Gauteng that makes and moves things',
   intro: [
-    'The East Rand is where a large share of Gauteng manufactures, stores and ships goods. Factories in Isando, distributors in Boksburg, freight agents near OR Tambo, engineering works in Germiston and family-owned businesses in Benoni sell mostly to other businesses. Their buyers use a website to decide whether a supplier is serious, so the site has to answer practical questions quickly: what do you make or move, what are your capabilities, and who do I call?',
-    'That calls for a different site from a restaurant or a boutique. Product and service pages need to be structured so a buyer can find a specific item. Contact details, delivery areas and operating hours need to be clear on every page. For a distributor, a catalogue with search and filtering often works better than a full online shop, because buyers phone or email to order.',
-    'We quote by page count and features, not by the hour, so you know the price and the scope before work starts. A kick-off can happen on a video call. Send photos or a short walk-round video of the operation, which helps us write and structure the site properly, and book a time at our Pretoria studio if you would rather meet in person. After that, reviews happen on a private link and a short call.',
+    'The East Rand is where a large share of Gauteng manufactures, stores and ships goods. Factories in Isando, distributors in Boksburg, freight agents near OR Tambo, engineering works in Germiston and family-owned businesses in Benoni sell mostly to other businesses. Their buyers vet suppliers online, so the site has to answer practical questions quickly: what do you make or move, what can you handle, and who do I call?',
+    'That is a different job from a restaurant or boutique site. Product and service pages have to be grouped so a buyer can land on one specific item. Contact numbers, delivery areas and trading hours belong on every page. And for a distributor whose customers order by phone or email, a filterable catalogue usually beats a full online shop.',
+    'Price and scope are agreed before work starts, based on pages and features. Photographs or a short phone video walking through the plant or warehouse help a great deal, because they show us how to structure the product and capability pages. After that, reviews are a private link and a short call.',
   ],
   servicesHeading: 'Website packages for East Rand businesses',
   servicesIntro:
-    'The prices on the cards are the published rates.',
+    'Published package rates, ordered for companies that sell to other companies.',
   services: [
     {
-      title: 'A catalogue website for distributors and suppliers',
+      title: 'A catalogue site for Germiston and Boksburg distributors',
       priceId: 'website-catalog',
       body:
-        'List your range with search and filtering so a buyer finds the right item without phoning first. Suited to distributors, engineering suppliers and wholesalers who take orders by phone or email.',
+        'Put the whole range online with filters by product type, so a buyer can locate the right item before calling. Orders still come in by phone or email, the way your sales desk already handles them.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Catalogue website detail',
+      linkLabel: 'Product catalogue features',
     },
     {
-      title: 'A six-page business website',
+      title: 'Six pages for a works or a freight agent',
       priceId: 'website-6',
       body:
-        'Home, about, two or three service or product-line pages, and contact. Enough room for a manufacturer, a freight agent or a services firm to be found and trusted.',
+        'A home page and an about page, a few pages on product lines or services, and contact. Enough for an Isando manufacturer or an airport freight agent to be checked out and taken seriously.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Website design packages and prices',
+      linkLabel: 'Mid-size site pricing',
     },
     {
-      title: 'A nine-page business website',
+      title: 'Nine pages for a multi-division company',
       priceId: 'website-9',
       body:
-        'For companies with several divisions or product lines, a certifications or quality page, and a team page. Each service gets its own page, which also gives search engines more specific pages to rank.',
+        'Space for separate divisions, a page on quality and certifications, and the team. Splitting each process or service out also gives a buyer who searches for that one thing a page that answers it.',
       href: '/pricing/website-design-pretoria',
-      linkLabel: 'Nine-page website detail',
+      linkLabel: 'Larger-site pricing',
     },
     {
-      title: 'An online shop',
+      title: 'An online shop for direct sales',
       priceId: 'ecommerce',
       body:
-        'For businesses that sell direct to trade or retail customers. The Basic package has an online store, a payment gateway and a product catalogue.',
+        'When trade or retail customers should be able to pay without phoning, the Basic package supplies an online store with a product catalogue and card payments.',
       href: '/pricing/ecommerce-pretoria',
-      linkLabel: 'E-commerce website pricing',
+      linkLabel: 'E-commerce prices',
     },
     {
-      title: 'Local search set-up',
+      title: 'Being found by town',
       priceId: 'seo-local-setup',
       body:
-        'Buyers search for suppliers by area, such as Boksburg or Kempton Park. Add this to a site if those searches matter to your business.',
+        'Buyers type Boksburg or Kempton Park into a supplier search. This set-up is for firms where those searches bring in work.',
       href: '/pricing/seo-pretoria',
-      linkLabel: 'SEO services and pricing',
+      linkLabel: 'Search set-up by town',
     },
     {
       title: 'Monthly website maintenance',
       priceId: 'maintenance-essential',
       body:
-        'Software and plugin updates, security monitoring and monthly backups are handled for you each month, so nobody on the shop floor has to look after the site.',
+        'Updates to the software and plugins, security checks and backups each month, so the website is not one more job for the workshop manager.',
       href: '/pricing/website-maintenance-pretoria',
-      linkLabel: 'Website maintenance plans',
+      linkLabel: 'Maintenance options',
     },
   ],
   districtsHeading: 'East Rand nodes and what each needs',
   districtsIntro:
-    'The type of site follows the type of business. East Rand projects run remotely, and our Pretoria studio is close if you want to meet.',
+    'Every East Rand project is remote, with the studio close enough for a meeting. What changes from node to node is the buyer.',
   districts: [
     {
       name: 'Kempton Park & Isando',
-      note: 'The closest node, about 35 minutes from our studio. Manufacturing and distribution in Isando, plus offices and retail in Kempton Park. Catalogue and capability sites.',
+      note: 'The closest node, about 35 minutes from our studio. Manufacturing and distribution in Isando, offices and retail in Kempton Park. Sites built around capability and the product range.',
     },
     {
       name: 'OR Tambo airport precinct',
-      note: 'Freight and logistics agents, airport-related services and hospitality. Clear service pages, quote forms and contact details.',
+      note: 'Freight and logistics agents, airport-related services and hospitality. Service pages, quote forms and the phone number on the first screen.',
     },
     {
       name: 'Boksburg',
@@ -106,11 +105,11 @@ const page: AreaPage = {
     },
     {
       name: 'Benoni',
-      note: 'Family firms, retailers and light industry. Simple, readable sites that are easy for the owner to update.',
+      note: 'Family firms, retailers and light industry. Short, plain sites where the owner changes the prices and photos.',
     },
     {
       name: 'Germiston & Edenvale',
-      note: 'Heavy and light industry, wholesalers and professional practices. Catalogue sites and service sites for corporate buyers.',
+      note: 'Heavy and light industry, wholesalers and professional practices. Catalogues for trade buyers and service sites for corporate ones.',
     },
   ],
   industriesHeading: 'Website notes for East Rand industries',
@@ -118,73 +117,65 @@ const page: AreaPage = {
     {
       name: 'Manufacturing and engineering',
       body:
-        'A procurement officer is looking for capabilities, materials, tolerances and a person to phone. Put those first, show real photos of your operation, and give each product line or process its own page.',
+        'The buyer is checking capacity, materials, tolerances and who to speak to. Show those early, use real photographs of the shop floor, and add a page per product line or process.',
     },
     {
       name: 'Freight, logistics and airport services',
       body:
-        'Buyers want to know quickly what you move, where, and how to get a quote. A short quote request form and your service areas on the first screen help, and so does making accreditation details easy to find.',
+        'A shipper near the airport needs to know what you carry, to where, and how to request a rate. A short quote form, service areas on the opening screen and easy-to-find accreditation details do most of the work.',
     },
     {
       name: 'Wholesalers and distributors',
       body:
-        'Trade customers want to find the item, check the specification and place an order. A searchable catalogue, clear product names and downloadable data sheets do more than a polished home page.',
+        'Trade customers want to find the item, check the spec and order. Searchable ranges, clear product names and data sheets to download matter more than a showy home page.',
     },
     {
       name: 'Family-owned and retail businesses',
       body:
-        'Customers look for your address, hours and what you sell. Make those obvious, keep the site simple, and set it up so the owner can change prices and photos without calling a developer.',
+        'Customers want your address, your hours and what is on the shelves. Make those obvious, keep the site small, and set it up so the owner can update prices and photos without calling a developer.',
     },
   ],
   localWork: [],
   processHeading: 'How an East Rand website project runs',
   process: [
     {
-      title: 'A kick-off on video, or at our studio',
-      body: 'We go through what you make or move, who buys it and what content exists, then send a written scope with the pages, the features and a fixed price.',
+      title: 'Kick-off by video, or at the studio',
+      body: 'We ask what you make or move and who buys it; photos or a walk-round video help here. The written scope follows, with the pages, the features and a fixed price.',
     },
     {
-      title: 'Design shared on a staging link',
-      body: 'The design sits on a private link that opens on any of your devices. Changes come back in one marked-up PDF or on a call. Two rounds of changes are built into the quoted price.',
+      title: 'Products and pages agreed early',
+      body: 'For a distributor the product list is the heart of the job, so we settle early how the range is grouped and who sends the specs, images and data sheets. Pages then appear on a private link, and the price includes two rounds of changes.',
     },
     {
-      title: 'Content, build and testing',
-      body: 'A distributor sends the product list, and a manufacturer sends photos of the operation. We agree who supplies each piece and by when, and the site is tested on mobile and desktop before launch.',
-    },
-    {
-      title: 'Launch and handover',
-      body: 'The site goes live. Prices, photos and product pages can then be changed by the owner, because content management is part of the three-, six- and nine-page packages.',
+      title: 'Testing and handover',
+      body: 'After checks on phones and desktops the site launches. On the three-, six- and nine-page packages the owner can then change prices, photos and products in a browser.',
     },
   ],
   faqs: [
     {
-      q: 'Where are you based, and can we meet?',
-      a: 'Our only studio is at 194 Bancor Ave, Waterkloof Glen, Pretoria, about 35 to 50 minutes from most of the East Rand via the R21. East Rand projects run remotely, and you can book a time to visit the studio. Outside Pretoria our work is done remotely.',
+      q: 'Where is the studio, and can we meet there?',
+      a: 'We have a single studio, in Waterkloof Glen, Pretoria (194 Bancor Ave), about 35 to 50 minutes from most of the East Rand via the R21. There is no East Rand office. Projects run remotely, and you are welcome at the studio if you book ahead.',
     },
     {
-      q: 'Is there a WL CreationX office on the East Rand?',
-      a: 'No. We have one studio, in Waterkloof Glen.',
+      q: 'Does a distributor need an online shop, or is a catalogue enough?',
+      a: 'When orders arrive by phone or email, a catalogue site does the job. Taking payment on the site calls for a shop. Where the simpler one fits, we will say so.',
     },
     {
-      q: 'Should we get a catalogue website or an online shop?',
-      a: 'If customers phone or email to order, a catalogue website is usually enough. If you want customers to pay online, you need an online shop. We will recommend the simpler option if it fits.',
+      q: 'Can the site show our certifications and accreditations?',
+      a: 'Yes, on their own page or beside each product line. We only publish credentials you can document, so we ask for copies of the certificates.',
     },
     {
-      q: 'How much does a website cost?',
-      a: `A nine-page site is ${rand('website-9')} and a catalogue website is ${rand('website-catalog')}. An online shop starts with the Basic package at ${rand('ecommerce')}. The provider charges separately for hosting and domain registration.`,
+      q: 'Will buyers searching for Kempton Park or Boksburg suppliers find us?',
+      a: 'Naming your town and your products plainly on the page helps, and each website package from three pages up includes SEO setup. For firms that live on those searches, local search set-up goes a step further. No one can guarantee where you will rank.',
     },
     {
-      q: 'How long will it take?',
-      a: 'There is no standard timeline. The pages you choose, the product information you send and the speed of your comments all play a part.',
-    },
-    {
-      q: 'Who holds the domain and the logins?',
-      a: 'The domain should be registered to you or your company, and the administrator logins reach you when the site goes live.',
+      q: 'Who ends up with the domain and the admin logins?',
+      a: 'Registration should be in your name or your company’s. The administrator logins are handed to you on launch day.',
     },
   ],
   closingHeading: 'Let us scope your website',
   closing:
-    'Tell us what the site has to do and when you need it live. We will arrange a call, or a time at the studio if you would rather meet, then send a written scope and a fixed quote.',
+    'Send a line or two on what you make or move and when the site should be live. We will arrange a call, or a sit-down at the studio, and then send the scope and a fixed figure.',
 };
 
 export default page;

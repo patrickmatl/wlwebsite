@@ -15,98 +15,98 @@ const page: AreaPage = {
   metaTitle: 'Annual Report Design Polokwane | WL CreationX',
   metaDescription:
     'Annual report design for Polokwane and Limpopo municipalities, mining suppliers, agricultural businesses and development agencies, run remotely from Pretoria.',
-  eyebrow: 'Polokwane & Limpopo · remote from Pretoria',
+  eyebrow: 'Polokwane and Limpopo · three hours down the N1',
   h1: 'Annual Report Design in Polokwane',
   lead:
-    'WL CreationX designs annual reports, integrated reports and sustainability reports for organisations in Polokwane and across Limpopo: provincial and municipal bodies, development agencies, mining-related suppliers and agricultural businesses. The studio is in Pretoria, about three hours away on the N1, so Limpopo projects run remotely.',
+    'Limpopo’s capital produces a large share of the province’s formal reports: departments, public entities and municipalities, followed by the contractors that supply the mines, the farming businesses and the agencies that run development programmes. WL CreationX lays them out remotely from its Pretoria studio, about three hours south on the N1.',
   ctaLabel: 'Get a Polokwane report quote',
   quickFacts: [
     { label: 'Studio', value: 'Pretoria, up the N1' },
-    { label: 'Reviews', value: 'Video call and numbered PDF' },
-    { label: 'Founded', value: '2013' },
+    { label: 'Languages', value: 'Translated summaries set in the same design' },
+    { label: 'Working since', value: '2013' },
   ],
   introHeading: 'Reporting for a province of government, mining and farming',
   intro: [
     'Polokwane is Limpopo’s capital and its commercial centre, so a large share of its reports come from provincial departments, public entities and municipalities. Around that sit businesses tied to the province’s mining, agriculture and tourism economies, and the suppliers, contractors and professional firms that serve them.',
     'Those readers want different things. Public bodies follow prescribed structures but still want residents to understand them. Mining-related and agricultural businesses are asked by customers and funders about employment, local procurement, water and land. Development agencies need to show outcomes to funders in a way that does not depend on reading the whole document.',
-    'Everything is run from our Pretoria studio. We brief and review by video call and email, send proofs as numbered PDFs, and either arrange printing through a trade printer and courier the finished copies or supply press files to a printer in Limpopo.',
+    'A department in the city centre and a contractor in the industrial area work with us in exactly the same way: a video briefing, numbered PDF rounds that your officials annotate, and at the end either boxes couriered up from a Gauteng trade printer or press files for a printer in Limpopo.',
   ],
   servicesHeading: 'Reporting services for Polokwane organisations',
   servicesIntro:
-    'These suit Limpopo organisations, starting with the main report and moving to the material that travels with it.',
+    'Government reporting leads the list. After it come the pieces Limpopo businesses and agencies tend to need, including editions in the province’s other languages.',
   services: [
     {
-      title: 'Annual reports with full financials',
+      title: 'Departmental and municipal annual reports',
       priceId: 'annual-report-large',
       body:
-        'For a municipality, an entity or a company that publishes full financial statements with performance and governance sections. The page band sets the price, and the statements are laid out from your finance team’s files.',
+        'The long report a department, an entity or a district municipality tables each year: governance, programme performance and the audited statements, typeset from the files your finance office uses. Price is by page band.',
       href: '/pricing/annual-report-design-and-print-pretoria',
-      linkLabel: 'Annual report design and print',
+      linkLabel: 'Report price bands',
     },
     {
-      title: 'Integrated reports',
+      title: 'Integrated reports for larger groups',
       priceId: 'integrated-report',
       body:
-        'For groups whose report covers strategy, material matters and risk as well as the financials. A call comes first, and the scope follows from how much content there is.',
+        'A mining-services group or a large agricultural business reporting on strategy, risk and the communities around its sites. Scoped after a conversation about how much material there is.',
       href: '/pricing/annual-report-design-and-print-pretoria',
-      linkLabel: 'Integrated report scope',
+      linkLabel: 'Integrated report scoping',
     },
     {
-      title: 'Service-delivery and outcome infographics',
+      title: 'Province-wide reach maps',
       priceId: 'infographic',
       body:
-        'Graphics that show services delivered by district, budget spent against plan, or the reach of a development programme across a large province.',
+        'Limpopo is big, and a list of villages and clinics means little to a funder. A map of where a programme reached, or where services were delivered by district, does the explaining in one page.',
       href: '/pricing/infographic-data-visualization-design-pretoria',
       linkLabel: 'Infographic design',
     },
     {
-      title: 'Sustainability and ESG reports',
+      title: 'Local procurement and employment reporting',
       priceId: 'esg-report',
       body:
-        'For suppliers to the mining and agricultural sectors, and for businesses whose customers and funders ask about local employment, procurement, water and land.',
+        'Mines and large buyers ask their suppliers how many local people they employ and how much they spend in nearby communities. This report sets out those figures, plus water and land where they apply.',
       href: '/pricing/sustainability-esg-report-design-services-pretoria',
       linkLabel: 'ESG report design',
     },
     {
-      title: 'Company profiles',
+      title: 'Contractor profiles for mines and tenders',
       priceId: 'company-profile',
       body:
-        'For contractors and suppliers presenting capacity, experience and credentials to a mine, a municipality or a tender panel.',
+        'Equipment, people, safety record and past work, laid out so a mine’s procurement team or a municipal tender panel can find each item quickly.',
       href: '/company-profile-design-pretoria',
       linkLabel: 'Company profile design',
     },
     {
-      title: 'Oversight and funder presentations',
-      priceId: 'powerpoint',
+      title: 'Sepedi, Xitsonga and Tshivenda editions',
+      priceId: 'typesetting-translated',
       body:
-        'Briefing slides for a committee, a council or a funder, built on the report’s charts so the numbers match the printed pages.',
-      href: '/pricing/presentation-design-services-pretoria',
-      linkLabel: 'Presentation design',
+        'Once the translated text is ready, each page is set in the same design as the English edition, charted figures included, so the two versions match page for page.',
+      href: '/pricing/print-design-pretoria',
+      linkLabel: 'Translated edition typesetting',
     },
   ],
   districtsHeading: 'Where Polokwane’s reports come from',
   districtsIntro:
-    'Remote work means the same arrangement in every part of the city. The notes show who is based where and what their reports usually need.',
+    'Across the city the arrangement does not change. These are the organisations in each area and what they tend to publish.',
   districts: [
     {
-      name: 'The city centre and government offices',
-      note: 'Provincial departments, public entities and municipal offices. Reports with prescribed structures and performance tables.',
+      name: 'The CBD and the provincial government buildings',
+      note: 'Departments, public entities and the municipality. Tabled reports on a fixed outline with long performance tables.',
     },
     {
       name: 'Bendor and the eastern suburbs',
-      note: 'Professional practices, healthcare groups and retail. Company profiles and stakeholder reviews.',
+      note: 'Healthcare groups, professional practices and retailers. Profiles and reviews for stakeholders.',
     },
     {
       name: 'Fauna Park and the commercial nodes',
-      note: 'Regional offices, contractors and service businesses. Profiles for tenders and funders.',
+      note: 'Contractors, regional offices and service companies. Profiles prepared for tenders and funding applications.',
     },
     {
-      name: 'The industrial areas',
-      note: 'Engineering, supply and distribution companies serving mines and farms. Profiles and ESG data for customers.',
+      name: 'Ladanna and the industrial areas',
+      note: 'Engineering, supply and distribution firms that work for mines and farms. Capability profiles and the ESG figures customers request.',
     },
     {
       name: 'Mankweng and the university area',
-      note: 'Education institutions, research units and community bodies. Reports for councils and funders.',
+      note: 'The university, research units and community organisations. Reports for council and for programme funders.',
     },
   ],
   industriesHeading: 'Advice for Limpopo’s reporting sectors',
@@ -114,69 +114,65 @@ const page: AreaPage = {
     {
       name: 'Provincial and municipal bodies',
       body:
-        'Keep the prescribed structure and add a plain-language overview up front. One set of symbols should mark achieved and not achieved, and summaries in Sepedi, Xitsonga or Tshivenda are worth considering where your communities would use them.',
+        'The required outline is not negotiable, but the opening pages are yours. Use them for a short account in everyday language, and mark each target with the same symbol wherever it appears so oversight committees can scan quickly.',
     },
     {
       name: 'Mining-related contractors and suppliers',
       body:
-        'Buyers read your report for safety, compliance and local employment. Put safety statistics on a consistent chart, state the period and unit on every figure, and show local procurement and enterprise development plainly.',
+        'A mine reads a supplier’s report looking for safety and local employment. Put lost-time incidents on a chart that keeps its scale each year, label every figure with its period and unit, and give local spend a page of its own.',
     },
     {
       name: 'Agriculture and agri-processing',
       body:
-        'Explain the season, the crop and the land before the numbers. Show several seasons side by side, and give employment and water use sections of their own.',
+        'Readers outside farming need the crop and the land described before the numbers mean anything. Several seasons side by side make a dry year easier to explain.',
     },
     {
       name: 'Development agencies and NGOs',
       body:
-        'Funders want outcomes. Lead with what changed and for whom, keep one set of measures from year to year, and put the financial summary in a form a funder can scan.',
+        'A funder wants to know what changed and for whom. Open with that, measure the same things each year, and keep the money summary to a page they can read in a minute.',
     },
   ],
   localWork: [],
   processHeading: 'How a Polokwane report is planned and produced',
   process: [
     {
-      title: 'Brief and page plan',
-      body: 'A video call fixes the audience, the contents and the approvers. A page plan then gives every section an owner and a date.',
+      title: 'One call with everyone who signs off',
+      body: 'Departments and agencies often have several approvers. We try to get them on the first video call, agree the outline and the dates, and record who answers for which chapter.',
     },
     {
-      title: 'Sample pages',
-      body: 'Five sample pages go out as a PDF: cover, section opener, narrative, data and a financial statement. Once approved, they become the template for the rest.',
+      title: 'Pattern pages, then chapters',
+      body: 'A cover, a performance page and a statement page are approved first. Chapters are then laid out in the order officials release them.',
     },
     {
-      title: 'Typesetting and correction rounds',
-      body: 'Approved text and the final statements are laid out as they arrive. Corrections are returned as comments on numbered PDF proofs, so every change has a record.',
-    },
-    {
-      title: 'Print and delivery',
-      body: 'Print runs are bought from trade printers and priced on their own quote. Copies are couriered to Polokwane, or press-ready files go to a Limpopo printer. A screen PDF and the online edition are prepared alongside the print files.',
+      title: 'Language editions and release',
+      body: 'Translated summaries are set once the English text is final. Then the print run is quoted, and copies are couriered to Polokwane or a Limpopo printer receives the press files.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Polokwane?',
-      a: 'No. The only studio is in Waterkloof Glen, Pretoria, at 194 Bancor Ave, and nobody from the team is stationed in Limpopo. Polokwane projects run by video call, phone and email. A site visit can be arranged by agreement, with the travel costed and agreed with you first.',
+      q: 'Do we need to travel to Pretoria for meetings?',
+      a: 'No. Polokwane clients work with us by video call, phone and email, and nobody from the team is based in Limpopo. You are welcome at the studio, 194 Bancor Ave in Waterkloof Glen, if you are in Pretoria anyway. A visit to Polokwane can be arranged by agreement, with the travel costed and agreed with you first.',
     },
     {
-      q: 'Can you work inside a prescribed report structure?',
-      a: 'Yes. Send the structure with the brief and we design inside it. Officials and auditors stay responsible for what each section says.',
+      q: 'Our department works to a prescribed template. Can you design inside it?',
+      a: 'Yes. Send the template with the brief and the design follows its order and headings. What each chapter says remains the responsibility of your officials and auditors.',
     },
     {
-      q: 'Can you produce a summary in another language?',
-      a: 'We can lay out translated text that you supply or commission. We do not provide translation, so have it checked by a reliable translator before it goes to layout.',
-    },
-    {
-      q: 'How do we plan for the tabling date?',
-      a: 'Work back from the date the report must be tabled or published. Councils and funders need time to approve a report, so build their review into the plan, and tell us the date at the start so we can say honestly whether it is realistic.',
+      q: 'Can you produce the summary in Sepedi, Xitsonga or Tshivenda?',
+      a: 'Translation can be quoted as a separate item, or you can supply text from your own translator. Either way it should be checked by a first-language reader in your organisation before it is typeset.',
     },
     {
       q: 'We report to a council and to funders. Do we need two documents?',
       a: 'Not necessarily. The main report carries the full account, while an infographic or a company profile can carry the headline results for a funder. Each is priced as its own item.',
     },
+    {
+      q: 'A mine has asked for our ESG figures. Can you present them?',
+      a: 'We can chart and lay out the figures you provide. Checking them, and any claims based on them, stays with you; we offer no assurance.',
+    },
   ],
   closingHeading: 'Start a Polokwane report',
   closing:
-    'Send your year-end, your publication or tabling date and a copy of any previous report. We will set up a video call, propose a plan and send a fixed quote.',
+    'Send the tabling or publication date, last year’s report and the names of the people who approve it. A call, a schedule and a fixed quote come next.',
 };
 
 export default page;

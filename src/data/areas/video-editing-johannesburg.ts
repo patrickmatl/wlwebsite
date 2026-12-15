@@ -2,10 +2,10 @@ import type { AreaPage } from '@/data/area-pages';
 import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
- * Video editing, Johannesburg. Served REMOTELY from the Pretoria studio: the
- * footage travels online. In person only in Pretoria and Centurion; elsewhere
- * on-site by arrangement with travel costed and agreed first. Do not copy this
- * entry for another city.
+ * Video editing for Johannesburg, done REMOTELY at the Pretoria studio: footage
+ * arrives by transfer link and cuts are reviewed online. In person only in
+ * Pretoria and Centurion; anything on site in Johannesburg is by arrangement,
+ * with travel costed and agreed first. Johannesburg copy only.
  */
 const page: AreaPage = {
   kind: 'video-editing',
@@ -20,11 +20,11 @@ const page: AreaPage = {
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Video Editing Services in Johannesburg',
   lead:
-    'WL CreationX edits video for companies, creators and event teams in Johannesburg, Sandton and the surrounding metro. You upload the footage, we cut and grade it, and you review each version online. The studio is in Pretoria, so Johannesburg projects run remotely: nobody needs to travel and nothing waits for a courier.',
+    'WL CreationX edits footage for companies, creators and event teams across Johannesburg and Sandton. Your team shoots it and uploads the files, and we cut and grade them into finished videos that you check online. Our studio is in Pretoria, so Johannesburg projects run remotely and nothing waits for a courier.',
   ctaLabel: 'Get a Johannesburg editing quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Upload, review online' },
+    { label: 'Footage', value: 'Uploaded by transfer link' },
+    { label: 'Reviews', value: 'Online, by timecode' },
     { label: 'Edit-only', value: rand('video-edit-only') },
   ],
   introHeading: 'Edits for a city that records everything',
@@ -33,44 +33,44 @@ const page: AreaPage = {
     'That is where an edit-only service helps. Your team films what it already films, and we turn it into a finished video: a three-minute summary of a conference, a set of vertical clips for your social channels, a town-hall highlights reel with subtitles so it works in open-plan offices where the sound is off.',
     'Everything is remote. Footage goes to us through a transfer link, we send a first cut as an online link, and you note your changes against exact timecodes. Johannesburg is close to Pretoria, but nothing about editing needs a meeting in person, and if one is useful it can be arranged by agreement, with travel costed and agreed first.',
   ],
-  servicesHeading: 'Video services for Johannesburg clients',
+  servicesHeading: 'What Johannesburg teams send us',
   servicesIntro:
     'From the price list, in the order most Johannesburg clients use them.',
   services: [
     {
-      title: 'Edit-only and post production',
+      title: 'Editing your uploaded footage',
       priceId: 'video-edit-only',
       body:
-        'You upload the footage and we cut and grade it. The quote follows the length and the amount of footage and is confirmed before work starts.',
+        'Conference sessions, launch footage or a town hall: upload it and we cut and grade it. How long the video runs and how much footage there is decide the quote, which we confirm first.',
       href: '/video-editing-services-pretoria',
-      linkLabel: 'Video editing services',
+      linkLabel: 'Our Pretoria editing studio',
     },
     {
-      title: 'Short-form social video edits',
+      title: 'Vertical social clips',
       priceId: 'social-video-pack',
       body:
-        'Four vertical videos of up to 60 seconds each, with captions, on-screen text, licensed music and exports for every platform.',
+        'For Braamfontein creators and agencies who need fresh short material every week, cut from footage they send.',
       href: '/pricing/social-media-pretoria',
-      linkLabel: 'Social media pricing',
+      linkLabel: 'Social video pack',
     },
     {
-      title: 'Subtitles',
+      title: 'Subtitles for open-plan offices',
       priceId: 'video-subtitles',
       body:
-        'Burned-in or SRT subtitles in English and Afrikaans, for internal films and public ones.',
+        'English or Afrikaans, burned in or as an SRT file, so a Sandton town-hall video still makes sense on mute.',
       href: '/videography-services-pretoria',
-      linkLabel: 'Videography services',
+      linkLabel: 'Subtitle pricing',
     },
     {
       title: 'Corporate video',
       priceId: 'corporate-video-starter',
       body:
-        'If you need the film shot as well, our corporate video starter is a one-minute professionally filmed video. Outside Pretoria, filming is by arrangement, with travel costed and agreed before booking.',
+        'If nothing has been filmed yet, the corporate video starter is a one-minute professionally shot film. Filming in Johannesburg is by arrangement, and travel is costed and agreed before we book.',
       href: '/pricing/corporate-video-pretoria',
       linkLabel: 'Corporate video pricing',
     },
   ],
-  districtsHeading: 'Where Johannesburg\'s video comes from',
+  districtsHeading: 'Johannesburg footage by area',
   districtsIntro:
     'Conferences, town halls and launches produce long recordings that have to be cut down.',
   districts: [
@@ -91,12 +91,12 @@ const page: AreaPage = {
       note: 'Industrial and logistics companies with safety videos, process records and site walk-throughs.',
     },
   ],
-  industriesHeading: 'Advice for Johannesburg\'s video types',
+  industriesHeading: 'Getting the most from the edit',
   industries: [
     {
       name: 'Conferences and town halls',
       body:
-        'Record the room audio separately if you can, because speaker audio makes or breaks the edit. Tell us the moments that matter, and decide whether you need a short highlight reel, a full record, or both.',
+        'Record room audio separately if you can, because speaker sound makes or breaks the edit. Mark the sessions that count and say whether you want a highlights cut, the full sessions, or both.',
     },
     {
       name: 'Podcasts and creator content',
@@ -106,63 +106,63 @@ const page: AreaPage = {
     {
       name: 'Corporate communications',
       body:
-        'Keep it short. Lead with the point, add subtitles, and use the same title cards and colours as the rest of your brand material.',
+        'An executive message works best short, with the main point in the first sentence and title cards in your brand colours.',
     },
     {
       name: 'Safety and training videos',
       body:
-        'One video, one task. Add on-screen text for the steps, and agree the script with the person who owns the procedure.',
+        'Keep each video to a single task, put the steps on screen, and have the procedure owner sign off the script.',
     },
   ],
   localWork: [],
-  processHeading: 'How a Johannesburg video project runs',
+  processHeading: 'How a Johannesburg edit works',
   process: [
     {
-      title: 'Brief by call or email',
-      body: 'We agree the purpose, length, platforms and deadline.',
+      title: 'A call to set the brief',
+      body: 'Purpose, running time, platforms and the date you need it by, settled on a call or by email.',
     },
     {
-      title: 'Upload the footage',
-      body: 'Send the original files through a transfer link, with a short note of what matters.',
+      title: 'Transfer link',
+      body: 'Upload the original files rather than compressed copies, and flag the speakers or moments that matter.',
     },
     {
-      title: 'Review online',
-      body: 'We send a link to the first cut. You note your changes against timecodes, and we work from one consolidated list.',
+      title: 'Cut and comments',
+      body: 'You watch the first cut online and send comments with timecodes, which we collect into one list.',
     },
     {
-      title: 'Final files',
-      body: 'We deliver the video in the formats you need.',
+      title: 'Delivery',
+      body: 'Exports for the screens and platforms in the brief.',
     },
   ],
   faqs: [
     {
       q: 'Do you have an office in Johannesburg?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. You deal directly with the editor by email, phone and video call. If an in-person meeting is needed, it can be arranged by agreement, with travel costed and agreed with you first.',
+      a: 'No. Everything is edited at our one studio, in Pretoria on Bancor Avenue, and you work directly with the editor by email, phone and video call. A meeting in Johannesburg can be arranged if it is really needed, with travel costed and agreed first.',
     },
     {
-      q: 'How much does video editing cost?',
-      a: `Edit-only and post production starts ${randInline('video-edit-only')}, confirmed before we start. Four short vertical social videos are ${rand('social-video-pack')}, extra cutdowns start ${randInline('video-extra-cutdowns')} and subtitles ${randInline('video-subtitles')}.`,
+      q: 'What does an edit cost?',
+      a: `Edit-only work starts ${randInline('video-edit-only')} and the figure is confirmed before we begin. Extra cutdowns start ${randInline('video-extra-cutdowns')}, subtitles ${randInline('video-subtitles')}, and the pack of four short vertical videos costs ${rand('social-video-pack')}.`,
     },
     {
-      q: 'How do I send large video files?',
-      a: 'Through a file-transfer link. We tell you what to use when we agree the project.',
+      q: 'Can you turn a full-day conference into something people will watch?',
+      a: 'Yes. Send the session recordings with the programme, mark the speakers that matter, and tell us whether you want a short summary film, single talks cut down, or both.',
     },
     {
-      q: 'Can you work to a tight deadline?',
-      a: 'Tell us the deadline at the start. The schedule is confirmed when the 50% deposit books the job.',
+      q: 'Our results announcement has a fixed date. Can you work to it?',
+      a: 'Give us the date at the briefing. The schedule is fixed once the 50% deposit books the job.',
     },
     {
       q: 'Can you match our brand style?',
       a: 'Yes. Send your logo and brand guidelines, and we apply your fonts, colours and title style to the edit.',
     },
   ],
-  faqHeading: 'Questions about video editing in Johannesburg',
-  closingHeading: 'Tell us about your video',
+  faqHeading: 'Johannesburg video editing questions',
+  closingHeading: 'Send us the brief',
   closing:
-    'Send the length and amount of footage, where it will be shown and your deadline. We will confirm a fixed quote and set up the upload.',
+    'Let us know what you recorded, roughly how much of it there is, where the video will run and the deadline. You get a fixed quote and an upload link.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
-    { href: '/creative-industry-blog-pretoria/how-to-prepare-footage-for-video-editing', label: 'How to prepare footage for editing' },
+    { href: '/creative-industry-blog-pretoria/how-to-prepare-footage-for-video-editing', label: 'Preparing footage before you upload' },
+    { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing prices explained' },
   ],
 };
 

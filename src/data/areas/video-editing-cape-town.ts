@@ -2,9 +2,10 @@ import type { AreaPage } from '@/data/area-pages';
 import { rand, randInline } from '@/data/faqs/catalogue';
 
 /**
- * Video editing, Cape Town. Served REMOTELY from the Pretoria studio: the
- * footage travels online. No office, staff or routine visits in the Western
- * Cape. Do not copy this entry for another city.
+ * Video editing for Cape Town and the Western Cape. Edited at the Pretoria
+ * studio and handled REMOTELY: footage is uploaded, cuts are shared online.
+ * No office, staff or routine visits in the province; filming there only by
+ * arrangement with travel agreed first. Cape Town copy only.
  */
 const page: AreaPage = {
   kind: 'video-editing',
@@ -19,12 +20,12 @@ const page: AreaPage = {
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Video Editing Services in Cape Town',
   lead:
-    'WL CreationX edits video for tourism operators, wine estates, restaurants, creators and production companies in Cape Town and the Western Cape. You upload the footage, we cut and grade it, and you review online. The studio is in Pretoria, so Cape Town projects are fully remote.',
+    'WL CreationX edits video for tour operators, wine estates, restaurants, creators and production companies in Cape Town and the Western Cape. Send the footage from wherever it was shot, and we shape it, grade it and share each version online for your comments. The editing happens in Pretoria, so Cape Town clients never need to travel to us.',
   ctaLabel: 'Get a Cape Town editing quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Upload, review online' },
-    { label: 'Edit-only', value: rand('video-edit-only') },
+    { label: 'Where we edit', value: 'Our Pretoria studio' },
+    { label: 'Your part', value: 'Send the footage' },
+    { label: 'Cut and grade', value: rand('video-edit-only') },
   ],
   introHeading: 'Beautiful footage deserves a disciplined edit',
   intro: [
@@ -32,44 +33,44 @@ const page: AreaPage = {
     'An edit gives the footage a point. A thirty-second film that makes a viewer want to book, a vertical reel for the season, a longer story about the estate with subtitles for overseas guests who watch with the sound off. We edit all of these from footage you supply, and we grade it so the clips from different cameras and different days look like one piece.',
     'It is entirely remote. You send the files, we send back a link to each version, and you note your changes against exact moments. Cape Town to our Pretoria studio is a long way, and nothing about editing needs the trip.',
   ],
-  servicesHeading: 'Video services for Cape Town clients',
+  servicesHeading: 'Edits for Cape Town footage',
   servicesIntro:
-    'From the price list.',
+    'Catalogue prices, with the edit quote confirmed before we start.',
   services: [
     {
-      title: 'Edit-only and post production',
+      title: 'Cut and grade (edit-only)',
       priceId: 'video-edit-only',
       body:
-        'You supply the footage and we cut and grade it. The quote depends on the length and amount of footage and is confirmed before we start.',
+        'Hours of vineyard, venue or coastline footage shaped into a film with one clear point, and graded so that different cameras and days match.',
       href: '/video-editing-services-pretoria',
-      linkLabel: 'Video editing services',
+      linkLabel: 'How our editing works',
     },
     {
-      title: 'Short-form social video edits',
+      title: 'Vertical reels for the season',
       priceId: 'social-video-pack',
       body:
-        'Four vertical videos, each up to 60 seconds, with captions, on-screen text, licensed music and exports sized for each platform.',
+        'Short clips for a restaurant, guesthouse or tour operator to post through the season, cut from footage you send.',
       href: '/pricing/social-media-pretoria',
-      linkLabel: 'Social media pricing',
+      linkLabel: 'Social reel pack price',
     },
     {
       title: 'Subtitles for overseas viewers',
       priceId: 'video-subtitles',
       body:
-        'Burned-in or SRT subtitles in English and Afrikaans, so a film works with the sound off.',
+        'English or Afrikaans, burned in or as an SRT file, for guests abroad who watch with the sound off.',
       href: '/videography-services-pretoria',
-      linkLabel: 'Videography services',
+      linkLabel: 'Subtitle and add-on prices',
     },
     {
       title: 'Drone footage',
       priceId: 'drone-starter',
       body:
-        'Up to 1 hour of aerial filming and an edited highlight clip, delivered in Full HD. Drone work outside Pretoria is by arrangement, with travel costed and agreed with you first.',
+        'No aerial shots of the estate or coastline yet? The drone starter covers up to an hour of flying and a short edited clip. Outside Pretoria it is by arrangement, with travel costed and agreed with you first.',
       href: '/pricing/drone-video-pretoria',
       linkLabel: 'Drone video pricing',
     },
   ],
-  districtsHeading: 'Where Cape Town\'s video comes from',
+  districtsHeading: 'What Cape Town clients film',
   districtsIntro:
     'Harvest, tasting and tourism footage is cut differently from property and creator content.',
   districts: [
@@ -90,7 +91,7 @@ const page: AreaPage = {
       note: 'Wine estates and farms with harvest, cellar and tasting footage, where subtitles help international viewers follow.',
     },
   ],
-  industriesHeading: 'Advice for Cape Town\'s video types',
+  industriesHeading: 'Cutting Cape Town footage well',
   industries: [
     {
       name: 'Wine, food and hospitality',
@@ -114,54 +115,54 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How a Cape Town video project runs',
+  processHeading: 'From upload to finished film',
   process: [
     {
-      title: 'Brief by call or email',
-      body: 'We agree what the video is for, how long it should run, where it will be shown and when you need it.',
+      title: 'Short brief',
+      body: 'Tell us where the film will play, how long it should be and the date it is needed.',
     },
     {
-      title: 'Upload the footage',
-      body: 'Send the original files through a transfer link, with a note of what matters most.',
+      title: 'Send it all',
+      body: 'Upload every clip, sorted by day and camera, with your favourite shots marked.',
     },
     {
-      title: 'Review online',
-      body: 'You get a link to the first cut and send your changes against timecodes. We work from one consolidated list.',
+      title: 'Comment on a link',
+      body: 'Each version arrives as a link, and you reply with notes tied to timecodes.',
     },
     {
-      title: 'Final files',
-      body: 'The finished video in the formats you need.',
+      title: 'Graded and exported',
+      body: 'Once the cut is settled we grade it and export the versions you asked for.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Cape Town?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue, and nobody on our team is based in the Western Cape. Editing is done entirely remotely, by email, phone and video call.',
-    },
-    {
-      q: 'How much does video editing cost?',
-      a: `The edit-only service starts ${randInline('video-edit-only')}, and we confirm the quote before work begins. Subtitles start ${randInline('video-subtitles')}, and a pack of four short vertical social videos is ${rand('social-video-pack')}.`,
+      q: 'What will the edit cost?',
+      a: `Cutting and grading footage you supply starts ${randInline('video-edit-only')}, with the quote confirmed before the edit. Subtitles start ${randInline('video-subtitles')}. A pack of four short vertical social videos is ${rand('social-video-pack')}.`,
     },
     {
       q: 'Can you edit footage from several cameras and drones?',
       a: 'Yes. Send everything, labelled by day and camera, and we grade it so the clips look consistent.',
     },
     {
-      q: 'Can you add subtitles for international viewers?',
-      a: 'We offer subtitles in English and Afrikaans, burned in or as an SRT file.',
+      q: 'Our guests come from overseas. Which subtitle languages do you offer?',
+      a: 'English and Afrikaans, either burned into the picture or as an SRT file that the viewer can switch on.',
+    },
+    {
+      q: 'Can you cut a harvest film for a Winelands estate?',
+      a: 'Yes, from footage you send. Pick the moments that tell the story, such as picking, the cellar and a tasting, and we cut them into a short film, with vertical versions if you need them.',
     },
     {
       q: 'Do you film in Cape Town as well?',
-      a: 'Filming outside Pretoria is by arrangement, and travel is costed and agreed with you before anything is booked.',
+      a: 'We are based in Pretoria, so filming in the Western Cape is only by arrangement, once travel has been costed and agreed with you. Editing footage you shoot yourself needs no travel at all.',
     },
   ],
-  faqHeading: 'Questions about video editing in Cape Town',
-  closingHeading: 'Tell us about your video',
+  faqHeading: 'Cape Town editing questions',
+  closingHeading: 'Send us your footage list',
   closing:
-    'Tell us how much footage you have, where the film will be shown and when you need it. We will confirm a fixed quote and arrange the upload.',
+    'Give us a rough idea of how much footage there is, where the film will be shown and when it should go live. We reply with a fixed quote and upload instructions.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'Social media video editing guide' },
-    { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'Video editing cost in South Africa' },
+    { href: '/creative-industry-blog-pretoria/social-media-video-editing-guide-south-africa', label: 'A guide to social video edits' },
+    { href: '/creative-industry-blog-pretoria/video-editing-cost-south-africa', label: 'How editing is priced' },
   ],
 };
 

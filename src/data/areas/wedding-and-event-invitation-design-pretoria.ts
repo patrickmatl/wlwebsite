@@ -44,7 +44,7 @@ const page: AreaPage = {
       title: 'Wedding and event invitation suite',
       priceId: 'invitation-suite',
       body:
-        'Invitation concept and final artwork, RSVP and information card designs, a digital WhatsApp version and print-ready files with foil or emboss setup where needed. The price depends on how many pieces the suite needs, so ask before we quote.',
+        'For a garden wedding in Waterkloof or a venue wedding in Centurion: the invitation concept and final artwork, RSVP and information cards, a WhatsApp version and print-ready files, with foil or emboss set up where you want it. How many pieces the suite needs sets the price, so tell us before we quote.',
       href: '',
       linkLabel: '',
     },
@@ -52,7 +52,7 @@ const page: AreaPage = {
       title: 'Greeting and holiday cards',
       priceId: 'greeting-card',
       body:
-        'Two unique options and one final concept with outside and inside artwork, a digital e-card version and print-ready files. Useful for company year-end cards and thank-you cards.',
+        'Year-end cards for companies in Menlyn and Pretoria East, or thank-you cards after the wedding. Two unique options and one final concept, inside and outside artwork, an e-card version and print-ready files.',
       href: '',
       linkLabel: '',
     },
@@ -60,7 +60,7 @@ const page: AreaPage = {
       title: 'Digital and WhatsApp invitations',
       priceId: 'digital-flyer',
       body:
-        'A single digital invitation or announcement designed for phones, for events where a full printed suite is not needed.',
+        'One invitation sized for phones, for a graduation dinner in Hatfield, a baby shower or a birthday where a printed suite would be more than the occasion needs.',
       href: '',
       linkLabel: '',
     },
@@ -68,7 +68,7 @@ const page: AreaPage = {
       title: 'Certificates',
       priceId: 'certificate-design',
       body:
-        'Certificates for awards, events and functions: two unique options and one final concept, with print-ready files and foil or seal setup where needed.',
+        'Award certificates for university societies and company award evenings: two unique options and one final concept, print-ready, with foil or seal setup where needed.',
       href: '',
       linkLabel: '',
     },
@@ -121,20 +121,20 @@ const page: AreaPage = {
   processHeading: 'How an invitation project runs',
   process: [
     {
-      title: 'Brief and wording',
-      body: 'We agree the occasion, tone, colours and the pieces you need, and you send the full wording.',
+      title: 'Meet at the studio',
+      body: 'Come to Waterkloof Glen with the date, the venue, your colours and the pieces you have in mind, or start by email if you prefer. The full wording follows once the families have agreed it.',
     },
     {
-      title: 'Design concept',
-      body: 'We design the invitation concept, and you choose a direction.',
+      title: 'Choose a concept',
+      body: 'We show you the invitation concept, at the studio or as a PDF, and you pick the direction.',
     },
     {
-      title: 'The full suite',
-      body: 'We design the RSVP and information cards and the digital version, and refine them within the rounds of changes in your quote.',
+      title: 'Build the set',
+      body: 'The RSVP and information cards and the WhatsApp version are designed to match, then adjusted within the changes your quote allows.',
     },
     {
-      title: 'Print-ready files',
-      body: 'We prepare files for your printer, with foil or emboss setup where needed. Printing is quoted separately.',
+      title: 'Hand over for print',
+      body: 'Files go to the printer with any foil or emboss set up. Printing is quoted on its own.',
     },
   ],
   faqs: [
@@ -143,20 +143,20 @@ const page: AreaPage = {
       a: `Our invitation suite starts ${randInline('invitation-suite')} and the final price depends on how many pieces the suite needs. It includes the invitation concept and final artwork, RSVP and information card designs, a digital WhatsApp version and print-ready files. Printing is separate.`,
     },
     {
-      q: 'Is the design made from a template?',
-      a: 'No. Every invitation is designed from scratch for you.',
-    },
-    {
-      q: 'Can you design a WhatsApp version?',
-      a: 'Yes, a digital WhatsApp version is part of the suite.',
-    },
-    {
       q: 'Do you print the invitations?',
       a: 'Printing is bought from trade printers and quoted separately, because it depends on quantity, paper and finish. We prepare the files and can manage it for you at a trade price plus a handling fee.',
     },
     {
-      q: 'How early should I start?',
-      a: 'As early as you can, once the date and venue are fixed. Allow time for design, proofs and printing, especially if you want foil or emboss.',
+      q: 'Can we sit down at the studio to plan the invitations?',
+      a: 'Yes. Couples and planners in Pretoria, Centurion and Pretoria East can arrange a time at the studio in Waterkloof Glen. Bring the wording, colour ideas and anything from the venue that should set the tone.',
+    },
+    {
+      q: 'Will our invitation look like a template?',
+      a: 'No. Each suite is drawn from scratch around your occasion, not adapted from a stock design.',
+    },
+    {
+      q: 'Can a company function invitation use our brand?',
+      a: 'Yes. Year-end functions, launches and award evenings get an invitation in your brand colours and fonts, with a QR code or link for responses. Certificates for the same evening can be designed to match.',
     },
   ],
   faqHeading: 'Questions about wedding and event invitations',

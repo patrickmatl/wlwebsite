@@ -14,8 +14,8 @@ const page: AreaPage = {
   province: 'Gauteng',
   slug: 'signage-design-johannesburg',
   placeName: 'Johannesburg',
-  linkLabel: 'Signage and vehicle branding design in Johannesburg',
-  // 'Signage & Vehicle Branding Design Johannesburg | WL CreationX' is 61 characters and titles are kept to 60,
+  linkLabel: 'Johannesburg signage and fleet branding design',
+  // The full 'Design' wording would make this title 61 characters and titles are kept to 60,
   // so the keyword part is shortened and the brand stays.
   metaTitle: 'Signage & Vehicle Branding Johannesburg | WL CreationX',
   metaDescription:
@@ -23,54 +23,54 @@ const page: AreaPage = {
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Signage and Vehicle Branding Design for Johannesburg Businesses',
   lead:
-    'WL CreationX designs signage for businesses in Johannesburg, Sandton and the surrounding metro: shopfronts, office towers, industrial premises, fleets and event banners. We design the artwork from your photographs and measurements and prepare the files for the fabricator or installer you choose in Johannesburg.',
+    'Shopfronts on busy northern-suburbs roads, tenant signs in Sandton towers, depots on the East Rand, fleets and expo stands: WL CreationX designs the artwork for all of them across Johannesburg. We work from your photographs and measurements, and a Johannesburg fabricator or installer of your choosing makes and fits the result.',
   ctaLabel: 'Get a Johannesburg signage quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Photos, measurements, video call' },
-    { label: 'Signage design', value: rand('signage') },
+    { label: 'Design studio', value: 'Pretoria, working remotely' },
+    { label: 'Brief by', value: 'Photos, sizes and a video call' },
+    { label: 'Sign board design', value: rand('signage') },
   ],
   introHeading: 'Design here, fabricate there',
   intro: [
     'Johannesburg has a large and competitive signage trade, with fabricators and installers in every part of the city. What businesses often lack is good artwork to give them. A fabricator will build whatever file they are sent, so a weak design gets built just as faithfully as a strong one, and an expensive sign that cannot be read from the road is a poor investment.',
-    'We solve the design half. You send photographs of the building or vehicle and the measurements, along with your logo and any landlord or centre guidelines. We design two options for a board, and for vehicle branding and wall graphics we visualise the design on your own photographs, so you can judge scale, contrast and legibility in place. We then prepare the artwork to your fabricator\'s template, so you can compare quotes from several suppliers using the same file.',
-    'Johannesburg is close to our Pretoria studio, but signage design does not need a visit. Everything is done by photographs, measurements and video calls, and if a site meeting would genuinely help, it can be arranged by agreement, with travel costed and agreed with you first.',
+    'We handle the design half. With photographs of the frontage or vehicle, its measurements, your logo and the centre or landlord guidelines in hand, we draw two options for a board. Fleet livery and wall artwork are mocked up on your own pictures, so scale and contrast can be judged before money goes into materials. The final file is built to your fabricator\'s template, and the same design can go to several Johannesburg suppliers for comparison quotes.',
+    'Our studio in Pretoria is close by, yet a sign rarely needs anyone on site. Photographs, measurements, email and a video call cover it. Where a site meeting would genuinely help, it can be set up by arrangement, with the travel cost agreed with you beforehand.',
   ],
   servicesHeading: 'Signage services for Johannesburg businesses',
   servicesIntro:
-    'From the price list. Fabrication and installation are quoted by your local supplier.',
+    'Design fees from the price list. Your Johannesburg supplier prices the fabrication and installation.',
   services: [
     {
       title: 'Signage and advertising boards',
       priceId: 'signage',
       body:
-        'Two options and one final concept with print-ready files. The price varies with the size of the board, so send dimensions and a photograph.',
+        'Roadside boards for premises in Randburg, Fourways and the West Rand, and tenant signs in Sandton and Rosebank buildings. Two options lead to one final concept with print-ready files. Bigger boards cost more, so include dimensions and a photo.',
       href: '/signage-design-pretoria',
-      linkLabel: 'Signage design',
+      linkLabel: 'Our approach to sign design',
     },
     {
       title: 'Vehicle branding',
       priceId: 'vehicle-branding',
       body:
-        'Artwork laid out to your wrap installer\'s template, with every side of the vehicle visualised, for fleets and company cars.',
+        'Livery for East Rand and Midrand delivery fleets and for company cars, set out on your wrap installer\'s template and shown from every side.',
       href: '/pricing/print-design-pretoria',
-      linkLabel: 'Vehicle branding design price',
+      linkLabel: 'Fleet branding design price',
     },
     {
       title: 'Office and reception branding',
       priceId: 'office-branding',
       body:
-        'Wall, window and reception artwork designed to your measurements and shown on photographs of your space, with installer-ready files.',
+        'Reception walls and glass partitions in office towers, designed to your measurements and mocked up on photos of the floor, with files ready for the installer.',
       href: '/branding-solutions-pretoria',
-      linkLabel: 'Branding solutions',
+      linkLabel: 'Office branding',
     },
     {
       title: 'Pull-up banners',
       priceId: 'pullup-banner',
       body:
-        'Banners for expos and stands at Johannesburg venues. One design per price.',
+        'Stand banners for expos and conferences at Johannesburg venues, at full print size. One design per price.',
       href: '/banner-design-pretoria',
-      linkLabel: 'Banner design',
+      linkLabel: 'Pull-up banner design',
     },
   ],
   districtsHeading: 'Where Johannesburg signage comes from',
@@ -87,7 +87,7 @@ const page: AreaPage = {
     },
     {
       name: 'The East Rand and Midrand',
-      note: 'Warehouses, depots and fleet vehicles for logistics and distribution companies.',
+      note: 'Warehouses, depots and the delivery vehicles of distribution companies.',
     },
     {
       name: 'Braamfontein, Maboneng and the inner city',
@@ -108,12 +108,12 @@ const page: AreaPage = {
     {
       name: 'Roadside premises',
       body:
-        'Design for a moving viewer. Keep the name large, limit the text and make the phone number readable. Check legibility at the real distance and in evening light.',
+        'A driver gets a glance, not a read. Use a large name, one line about what you do and a phone number that can be taken in at speed, and test it at the real distance and after dark.',
     },
     {
       name: 'Fleets and trade vehicles',
       body:
-        'Your vehicles drive across the whole city. Keep the layout simple, with name and phone number readable from behind and the side. Ask your installer for their template before design starts.',
+        'A van can cross the metro in a day and is mostly read in traffic, from behind. Keep the layout simple, put the name and number on the back and both sides, and get the installer\'s template to us before we start.',
     },
     {
       name: 'Restaurants and cafés',
@@ -125,47 +125,47 @@ const page: AreaPage = {
   processHeading: 'How a Johannesburg signage project runs',
   process: [
     {
-      title: 'Brief and photos',
-      body: 'Send photographs, measurements, your logo and any landlord guidelines.',
+      title: 'Send the site pack',
+      body: 'Email photographs of the frontage or vehicles, the measurements, your logo and the centre or landlord guidelines.',
     },
     {
-      title: 'Options and visualisation',
-      body: 'A board gets two options to compare. Vehicle branding and wall graphics are visualised on photographs of your vehicle or space.',
+      title: 'Talk it through on video',
+      body: 'On a call we walk you through two board options and any fleet or wall mock-ups. You pick a direction and list what should change.',
     },
     {
-      title: 'Final concept',
-      body: 'You choose, and we refine within the rounds of changes in your quote.',
-    },
-    {
-      title: 'Files for your fabricator',
-      body: 'Print-ready artwork to your supplier\'s template.',
+      title: 'Hand-over to the fabricator',
+      body: 'Once the agreed changes are made, the artwork is set to your Johannesburg supplier\'s template and sent to them for quoting.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Johannesburg?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. Signage design is done remotely, from your photographs and measurements. If a site meeting is needed, it can be arranged by agreement, with travel costed and agreed with you first.',
+      q: 'Can we meet in Johannesburg about a sign?',
+      a: 'The work is done from our one studio, in Pretoria, by email and video call, and most signs never need a meeting. If one would help, a site meeting can be arranged, with travel costed and agreed before it is booked. You are also welcome at the Pretoria studio.',
     },
     {
-      q: 'Do you make and install the sign?',
-      a: 'No. We design the artwork. A fabricator or installer in Johannesburg produces and fits it and quotes for their own work.',
+      q: 'What will the design cost?',
+      a: `Board design is ${randInline('signage')}, rising with the size of the board. Vehicle branding design is ${rand('vehicle-branding')} and a pull-up banner is ${rand('pullup-banner')}.`,
     },
     {
-      q: 'How much does signage design cost?',
-      a: `${rand('signage')}, depending on the size of the board. Vehicle branding design is ${rand('vehicle-branding')} and wall graphics start ${randInline('office-branding')}.`,
+      q: 'Who makes and installs it?',
+      a: 'A Johannesburg fabricator or installer you appoint. We design the artwork and prepare it to their specification, and they quote for their own work.',
     },
     {
-      q: 'Can you work to a landlord\'s guidelines?',
-      a: 'Yes. Send them at the start and we design within them. Ask the landlord and the municipality about approval before you order. We do not give regulatory advice.',
+      q: 'Our Sandton building has strict tenant signage rules. Can you work within them?',
+      a: 'Yes. Send the building\'s signage guidelines with the brief and we design to the size, position, colour and lighting they set. Approval is for the landlord and the municipality to give. We do not give regulatory advice.',
+    },
+    {
+      q: 'Can the same design go to more than one fabricator?',
+      a: 'Yes. Send the specification of each supplier you are considering, and you can compare their quotes on one design.',
     },
   ],
-  faqHeading: 'Questions about signage design for Johannesburg businesses',
+  faqHeading: 'Johannesburg signage design questions',
   closingHeading: 'Tell us about your sign',
   closing:
-    'Send photographs, the size and where it will be seen. We will confirm a fixed price.',
+    'Tell us where the sign goes, how big it is and who needs to read it, with a few photographs, and a fixed price will follow.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/signage-design-guide-south-africa', label: 'Signage design guide' },
-    { href: '/creative-industry-blog-pretoria/signage-for-restaurants-and-shops-south-africa', label: 'Signage for restaurants and shops' },
+    { href: '/creative-industry-blog-pretoria/graphic-design-for-automotive-businesses-south-africa', label: 'Design for automotive and fleet businesses' },
   ],
 };
 

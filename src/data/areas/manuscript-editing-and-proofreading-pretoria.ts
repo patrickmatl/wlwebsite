@@ -1,17 +1,17 @@
 import type { AreaPage } from '@/data/area-pages';
 import { includedFigure, rand } from '@/data/faqs/catalogue';
 
-/** "24", read from the catalogue note "Minimum 24 pages" so the copy cannot drift. */
+/** Book layout's page minimum, taken from its catalogue note so the copy cannot drift. */
 const BOOK_MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
 
 /**
  * Manuscript copy editing and proofreading, Pretoria. In person at the
  * Pretoria studio, remote elsewhere. Priced per page (about 400 to 500 words)
- * from the catalogue (copy-editing). The catalogue says only "grammar,
- * consistency and tone edit of copy you already have", so this page names no
- * editing method, no named style guide and no timing (OWNER-DECISIONS rows 5
- * and 16). Developmental or structural editing is NOT on the price list, so
- * this page must not promise it. Do not copy this entry for another city.
+ * from the catalogue (copy-editing). The catalogue describes the service only
+ * as a language edit of existing copy, so this page names no editing method,
+ * no named style guide and no timing (OWNER-DECISIONS rows 5 and 16).
+ * Developmental or structural editing is NOT on the price list, so this page
+ * must not promise it. Do not copy this entry for another city.
  */
 const page: AreaPage = {
   kind: 'editing',
@@ -26,54 +26,54 @@ const page: AreaPage = {
   eyebrow: 'Pretoria · studio in Waterkloof Glen',
   h1: 'Manuscript Editing and Proofreading in Pretoria',
   lead:
-    'WL CreationX offers copy editing and proofreading from the Pretoria studio: grammar, consistency and tone edits for manuscripts, theses, reports and company documents, priced per page of roughly 400 to 500 words. Authors in Pretoria can arrange to talk their text through at the studio, and writers across South Africa can work with us by email and video call.',
+    'Copy editing and proofreading from our Waterkloof Glen studio, for manuscripts, theses, reports and company documents. We fix grammar and spelling, keep names and terms consistent and steady the tone, and charge per page, a page being about 400 to 500 words. Pretoria writers can book a time to go through the queries with us in person, and writers in other provinces work with us by email and video call.',
   ctaLabel: 'Get an editing quote',
   quickFacts: [
     { label: 'Price', value: rand('copy-editing') },
-    { label: 'A page is', value: 'About 400 to 500 words' },
-    { label: 'Studio', value: 'Waterkloof Glen, Pretoria' },
+    { label: 'Counted per', value: 'Page of about 400 to 500 words' },
+    { label: 'Meet us', value: '194 Bancor Ave, by arrangement' },
   ],
   introHeading: 'What editing can and cannot do for your text',
   intro: [
-    'People use the word editing for several different jobs, and it helps to know which one you are buying. A copy edit improves what is on the page: grammar, spelling, punctuation, consistency of terms and names, clarity, and tone. A proofread is the final check for errors in the text once it has been laid out. Both work on the sentences, not on the story.',
-    'Structural or developmental editing is a different job, where the shape of the whole manuscript is questioned: whether chapters are in the right order, whether the argument holds, whether the plot works. That is not on our price list, and we will say so plainly instead of pretending otherwise. If you need it, find a specialist developmental editor, and bring the text to us afterwards.',
-    'Where something is unclear we flag it as a query for you to decide instead of guessing, because it is your text. The best time to edit is before layout, since changes after typesetting cost time. We also lay out books, so the two services work together.',
+    'People use the word editing for several different jobs, and it helps to know which one you are buying. A copy edit works on what is already on the page: grammar, spelling, punctuation, the same term and name used throughout, clear sentences and an even tone. A proofread is the last check, done once the text has been laid out. Both deal with sentences, not with the story or the argument.',
+    'Developmental or structural editing, which asks whether the chapters sit in the right order, whether the plot works or whether a thesis argument holds, is a different job and is not on our price list. We say so up front. If your manuscript needs it, work with a specialist first and bring the revised text to us afterwards.',
+    'Where a sentence could mean two things we do not guess. It goes on a query list for you to decide, because the text is yours. Edit before layout if you can, since changes after typesetting take longer, and because we lay out books too, the edited file can move straight to that stage.',
   ],
-  servicesHeading: 'What we edit',
+  servicesHeading: 'What we edit, and what goes with it',
   servicesIntro:
-    'Editing and the writing and layout services that go with it, from the price list.',
+    'Editing on its own, or with the transcription, layout and writing work around it.',
   services: [
     {
       title: 'Copy editing and proofreading',
       priceId: 'copy-editing',
       body:
-        'A grammar, consistency and tone edit of copy you already have, priced per page of roughly 400 to 500 words, from a short document to a full manuscript.',
+        'The catalogue calls it a grammar, consistency and tone edit of copy you already have. That covers anything from a short policy to a full Hatfield thesis, and the price is per page.',
       href: '/pricing/copy-editing-services-pretoria-johannesburg',
       linkLabel: 'Copy editing prices',
-    },
-    {
-      title: 'Copywriting',
-      priceId: 'copywriting',
-      body:
-        'Original copy written to your brief, for websites, brochures and company profiles, with one round of changes. Priced per page of roughly 400 to 500 words.',
-      href: '/pricing/copywriting-services-pretoria-johannesburg',
-      linkLabel: 'Copywriting prices',
-    },
-    {
-      title: 'Book and e-book layout',
-      priceId: 'book-layout',
-      body:
-        `After editing, the book is laid out with the cover. Priced per page with a minimum of ${BOOK_MIN_PAGES} pages.`,
-      href: '/book-layout-design-pretoria',
-      linkLabel: 'Book layout and typesetting',
     },
     {
       title: 'Transcription',
       priceId: 'transcription',
       body:
-        'A typed transcript of clear audio, with speaker labels where needed, useful for turning interviews and dictated chapters into text before editing.',
+        'For researchers with recorded interviews and authors who dictate: a typed transcript of clear audio, with speaker labels where needed, ready to be shaped into chapters or appendices and then edited.',
       href: '/pricing/transcription-services-pretoria-johannesburg',
       linkLabel: 'Transcription prices',
+    },
+    {
+      title: 'Book and e-book layout',
+      priceId: 'book-layout',
+      body:
+        `When the edit is done, the clean text can be typeset at the same studio, with the cover designed alongside it. Charged per page, ${BOOK_MIN_PAGES} pages at least.`,
+      href: '/book-layout-design-pretoria',
+      linkLabel: 'Book layout and typesetting',
+    },
+    {
+      title: 'Copywriting',
+      priceId: 'copywriting',
+      body:
+        'When a Menlyn or Centurion firm needs new text rather than a polish of old text: original copy to your brief for a website, brochure or company profile, with one round of changes.',
+      href: '/pricing/copywriting-services-pretoria-johannesburg',
+      linkLabel: 'Copywriting prices',
     },
   ],
   districtsHeading: 'Writers across Pretoria',
@@ -93,8 +93,8 @@ const page: AreaPage = {
       note: 'Corporate writers with proposals, policies, tender responses and manuals that must read clearly.',
     },
     {
-      name: 'Arcadia and the government precinct',
-      note: 'Public bodies and associations with reports, guidelines and public notices that need a consistent voice.',
+      name: 'Arcadia and Sunnyside',
+      note: 'Associations, non-profits and institutions with reports, guidelines and notices that need to sound like one organisation.',
     },
   ],
   industriesHeading: 'Advice for different kinds of text',
@@ -102,12 +102,12 @@ const page: AreaPage = {
     {
       name: 'Fiction and memoir',
       body:
-        'A copy edit keeps your voice. We correct errors and inconsistencies, such as a character\'s eye colour changing, and query anything unclear, while the choices stay yours. Read your own text aloud before sending it, because it catches things the eye misses.',
+        'A copy edit keeps your voice. We correct errors and inconsistencies, such as a character\'s eye colour changing, and raise anything unclear as a question, while the choices stay yours. Read your own text aloud before sending it, because it catches things the eye misses.',
     },
     {
       name: 'Theses and academic writing',
       body:
-        'Tell us the referencing style your institution requires, so the edit keeps your references consistent. The argument and the research remain the author\'s.',
+        'Tell us the referencing style your institution requires, so the edit keeps your references consistent. The argument and the research belong to the author.',
     },
     {
       name: 'Business and technical documents',
@@ -117,62 +117,57 @@ const page: AreaPage = {
     {
       name: 'Websites and marketing copy',
       body:
-        'Short text needs more care, not less. Every word is seen. We can edit existing copy or write it from your brief. See our website content checklist for what to prepare.',
+        'Short text needs more care, not less, because every word is seen. We can edit existing copy or write it from your brief. See our website content checklist for what to prepare.',
     },
   ],
   localWork: [],
   processHeading: 'How an editing project runs',
   process: [
     {
-      title: 'Sample and quote',
-      body: 'Send a sample of the text and the total length. We confirm the page count and the price before starting.',
+      title: 'A sample and a page count',
+      body: 'Email a chapter or a few pages and tell us the full length. We count the pages and put the price in writing before any editing begins.',
     },
     {
-      title: 'Edit and queries',
-      body: 'We do a grammar, consistency and tone edit of the copy you send, and list anything unclear as a query for you to decide.',
+      title: 'The edit',
+      body: 'We work through the text for grammar, consistency and tone. Anything we cannot settle on your behalf goes on the query list.',
     },
     {
-      title: 'Your review',
-      body: 'You review the edit and answer the queries. If an issue needs a second look, we discuss it.',
+      title: 'Queries at the studio or by email',
+      body: 'Pretoria writers can book a time at 194 Bancor Avenue to go through the queries across the table. Anyone further away answers them by email or on a video call.',
     },
     {
-      title: 'Clean copy and proofread',
-      body: 'We produce a clean copy for layout, and proofread the laid-out pages if we typeset the book.',
+      title: 'Clean text, then a proofread',
+      body: 'You receive a clean file ready for layout. If we typeset the book as well, we proofread the laid-out pages before they go to print.',
     },
   ],
   faqs: [
     {
-      q: 'How much does editing cost?',
-      a: `Copy editing and proofreading is ${rand('copy-editing')}, where a page is roughly 400 to 500 words. A longer document is priced by its page count, and larger projects are confirmed in writing before we start.`,
+      q: 'What does copy editing cost?',
+      a: `${rand('copy-editing')}, and a page here means about 400 to 500 words of your text. We count your document, then confirm the price in writing before the edit starts.`,
     },
     {
       q: 'Do you do developmental or structural editing?',
-      a: 'No. Our service is copy editing and proofreading: grammar, consistency, clarity and tone. If your manuscript needs structural work, you will need a specialist developmental editor first.',
+      a: 'No. We copy edit and proofread: grammar, spelling, consistency and tone. A manuscript that needs its structure reworked should go to a specialist developmental editor first.',
     },
     {
-      q: 'Will you rewrite my text?',
-      a: 'A copy edit improves what you wrote and keeps your voice. If you want text written from scratch, that is copywriting, a separate service.',
+      q: 'Will you rewrite my thesis?',
+      a: 'No. The edit tidies the language and keeps it in your voice, and the research, the argument and the conclusions stay yours. Text written from scratch is copywriting, a separate service.',
     },
     {
-      q: 'Can you edit to a particular style guide?',
-      a: 'If your institution or publisher has a style guide, send it with your sample and we will say what the edit can cover. A copy edit keeps spelling, punctuation, terms and references consistent.',
+      q: 'Can you work to my university\'s referencing style?',
+      a: 'Send the style guide or the referencing rules with your sample, and we will tell you what the edit can cover. Within the edit we keep spelling, punctuation, terms and the form of references consistent.',
     },
     {
-      q: 'Can I come to the studio to discuss my manuscript?',
-      a: 'Yes, by arrangement at 194 Bancor Avenue in Waterkloof Glen. Writers elsewhere in South Africa can work with us by email and video call.',
-    },
-    {
-      q: 'How long will it take?',
-      a: 'It depends on the length and on how quickly you answer queries. Tell us your deadline at the start. The schedule is confirmed when the 50% deposit books the job.',
+      q: 'Can we go through the edit in person?',
+      a: 'Yes, by arrangement at the studio, 194 Bancor Avenue in Waterkloof Glen. Bring a printout or a laptop and we work through the queries together.',
     },
   ],
   faqHeading: 'Questions about editing and proofreading',
-  closingHeading: 'Tell us about your text',
+  closingHeading: 'Send us a few pages',
   closing:
-    'Send a sample, the total length and the style you need. We will confirm the price, and you can arrange to talk it through at the studio.',
+    'Email a sample, the full length of the document and any style rules you follow. We will confirm the price, and if you are in Pretoria we can set a time to meet at the studio.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/copy-editing-vs-proofreading-explained', label: 'Copy editing vs proofreading explained' },
-    { href: '/creative-industry-blog-pretoria/how-to-prepare-a-manuscript-for-layout', label: 'How to prepare a manuscript for layout' },
     { href: '/creative-industry-blog-pretoria/self-publishing-in-south-africa-guide', label: 'Self-publishing in South Africa' },
   ],
 };

@@ -14,59 +14,59 @@ const page: AreaPage = {
   province: 'Gauteng',
   slug: 'wedding-invitation-design-johannesburg',
   placeName: 'Johannesburg',
-  linkLabel: 'Wedding invitation design for Johannesburg couples',
+  linkLabel: 'Johannesburg wedding and event invitations',
   metaTitle: 'Wedding Invitation Design Johannesburg | WL CreationX',
   metaDescription:
     `Wedding and event invitations for Johannesburg ${randInline('invitation-suite')}, with RSVP and information cards for long guest lists. Proofs come as PDFs.`,
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Wedding and Event Invitation Design in Johannesburg',
   lead:
-    'WL CreationX designs custom wedding and event invitations for couples and organisers in Johannesburg, Sandton and the surrounding metro: weddings at lodges, gardens and hotels, traditional ceremonies, engagement parties and corporate functions. Each suite includes an invitation, RSVP and information cards, a WhatsApp version and print-ready files. The studio is in Pretoria, so the work is done remotely.',
+    'Lodge, garden and hotel weddings, traditional ceremonies, engagement parties and company functions across Johannesburg and Sandton: WL CreationX designs the invitations for all of them, remotely from our Pretoria studio. A suite covers the main invitation, RSVP and information cards, a WhatsApp version and print-ready files.',
   ctaLabel: 'Get a Johannesburg invitation quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Video call, email, PDF proofs' },
-    { label: 'Invitation suite', value: rand('invitation-suite') },
+    { label: 'Studio', value: 'Pretoria, working remotely' },
+    { label: 'Proofs', value: 'PDFs you check on screen' },
+    { label: 'Invitation suite design', value: rand('invitation-suite') },
   ],
   introHeading: 'Big guest lists, many languages, and a lot of moving parts',
   intro: [
     'Johannesburg weddings and functions can be big. Guest lists can be long, families may come from several provinces and countries, and a single event can involve more than one ceremony: a traditional ceremony, a church or civil service, a reception. An invitation has to carry that complexity without looking crowded, and it may need to be read by people in more than one language.',
     'We design the suite to organise the information: a main invitation with the essentials, an RSVP card with a clear deadline and response route, and an information card for the programme, venues, dress and transport. A digital version for WhatsApp means the invitation reaches everyone quickly, which matters when the guest list is long and spread out. Corporate functions get the same care, with the host brand\'s colours and a link or QR code for responses.',
-    'Johannesburg is close to our studio in Pretoria, but invitation design is a remote service. You send the wording and preferences, we send PDF proofs, and you review them on screen. Printing is quoted separately and can be done by a printer near you.',
+    'Our studio is in Pretoria, near enough, yet the work runs remotely. You send the wording and your preferences, and the proofs come back as PDFs to check on screen. Printing is quoted separately and can be done by any printer near you.',
   ],
   servicesHeading: 'Invitation services for Johannesburg clients',
   servicesIntro:
-    'From the price list.',
+    'From the price list. Printing is extra.',
   services: [
     {
       title: 'Wedding and event invitation suite',
       priceId: 'invitation-suite',
       body:
-        'Invitation concept and final artwork, RSVP and information card designs, a WhatsApp version and print-ready files with foil or emboss setup where needed. The price depends on how many pieces you need.',
+        'Sized for long guest lists and more than one ceremony: a main invitation, an RSVP card with a firm deadline, an information card for the programme and venues, a WhatsApp version and print-ready files, with foil or emboss setup if wanted. The piece count sets the price.',
       href: '/wedding-and-event-invitation-design-pretoria',
-      linkLabel: 'Wedding and event invitation design',
+      linkLabel: 'Invitation suite design',
     },
     {
       title: 'Corporate function invitations',
       priceId: 'digital-flyer',
       body:
-        'Digital invitations for launches, award evenings and year-end functions, designed in your brand and sized for phones.',
+        'Phone-sized invitations for Sandton launches, award evenings and year-end functions, in the company\'s colours and type.',
       href: '/wedding-and-event-invitation-design-pretoria',
-      linkLabel: 'Wedding and event invitation design',
+      linkLabel: 'Event invitation design',
     },
     {
       title: 'Certificates',
       priceId: 'certificate-design',
       body:
-        'Award certificates for functions: two unique options and one final concept, with print-ready files and foil or seal setup where needed.',
+        'Award certificates handed out at the same function: two options to start, one final concept, print-ready files and foil or seal setup if needed.',
       href: '/wedding-and-event-invitation-design-pretoria',
-      linkLabel: 'Wedding and event invitation design',
+      linkLabel: 'Certificate design',
     },
     {
       title: 'Event banners',
       priceId: 'pullup-banner',
       body:
-        'Welcome banners, designed to match the invitation.',
+        'A welcome banner at the entrance, matched to the invitation.',
       href: '/banner-design-pretoria',
       linkLabel: 'Banner design',
     },
@@ -106,12 +106,12 @@ const page: AreaPage = {
     {
       name: 'Traditional and multi-ceremony events',
       body:
-        'List each ceremony, its time and its venue clearly, and tell us the languages. Confirm wording with the families before layout.',
+        'Give each ceremony its own line with a time and a venue, name the languages the card must carry, and have the families approve the text before it is laid out.',
     },
     {
       name: 'Corporate functions',
       body:
-        'Use brand colours and fonts, give the date, time, venue and RSVP route prominence, and add a link or QR code for responses.',
+        'Let the company\'s colours and type carry the look, make the RSVP route the most visible line after the date and venue, and add a QR code that opens the response form.',
     },
     {
       name: 'Long guest lists',
@@ -123,44 +123,44 @@ const page: AreaPage = {
   processHeading: 'How a Johannesburg invitation project runs',
   process: [
     {
-      title: 'Brief by video call',
-      body: 'We talk through the occasion, the style and the pieces you need. You send the wording.',
+      title: 'Gather the details',
+      body: 'Send the full programme, each venue, the guest count, the languages and the pieces you want. A short video call settles the style.',
     },
     {
-      title: 'Design concept',
-      body: 'A concept as a PDF. You choose a direction.',
+      title: 'Proof on screen',
+      body: 'You review the invitation concept as a PDF and choose a direction. The RSVP and information cards and the digital version follow, refined within the rounds of changes in your quote.',
     },
     {
-      title: 'The full suite',
-      body: 'RSVP and information cards and the digital version, refined within the rounds of changes in your quote.',
-    },
-    {
-      title: 'Files for your printer',
-      body: 'Print-ready files for your printer. Printing is quoted separately.',
+      title: 'Print and send',
+      body: 'Final files go to a printer near you, quoted separately, and you can send the WhatsApp version to guests as soon as it is approved.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Johannesburg?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. Invitation design is done remotely. If a meeting is needed, it can be arranged by agreement, with travel costed and agreed first.',
+      q: 'Is there a WL CreationX office in Johannesburg?',
+      a: 'No. The only studio is in Pretoria, on Bancor Avenue, and Johannesburg invitations are designed remotely. A meeting can be arranged if one is needed, with travel costed and agreed first, or you can come to the studio.',
     },
     {
-      q: 'How much does a wedding invitation suite cost?',
-      a: `${rand('invitation-suite')}, and the final price depends on the number of pieces. Printing is separate.`,
+      q: 'What does an invitation suite cost?',
+      a: `${rand('invitation-suite')} for the suite; the more pieces it needs, the higher the final price. Printing is extra.`,
     },
     {
       q: 'Can the invitation be in more than one language?',
       a: 'We can lay out wording you supply in more than one language. We do not provide translation, so have it checked before layout.',
     },
     {
-      q: 'Can you design a WhatsApp invitation?',
-      a: 'Yes, a WhatsApp version is part of the wedding and event suite.',
+      q: 'We have a traditional ceremony and a church service. Will it all fit?',
+      a: 'The main invitation can carry the essentials while the information card lists each ceremony with its time and venue. We lay out the wording you supply, so have the families approve it first.',
+    },
+    {
+      q: 'Can you design invitations for a company function?',
+      a: 'Yes. Launches, award evenings and year-end functions get a digital invitation in your brand, and award certificates and a welcome banner can be designed to match.',
     },
   ],
-  faqHeading: 'Questions about invitations for Johannesburg events',
+  faqHeading: 'Johannesburg wedding and event invitation questions',
   closingHeading: 'Tell us about your event',
   closing:
-    'Send the date, the venue and the pieces you need. We will set up a video call and confirm a fixed price.',
+    'Tell us the date, the ceremonies and roughly how many guests are coming, and we will arrange a video call and a fixed price.',
   relatedLinks: [
     { href: '/creative-industry-blog-pretoria/wedding-invitation-design-guide-south-africa', label: 'Wedding invitation design guide' },
     { href: '/creative-industry-blog-pretoria/digital-wedding-invitations-and-whatsapp-guide', label: 'Digital wedding invitations guide' },

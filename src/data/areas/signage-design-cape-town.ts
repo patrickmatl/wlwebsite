@@ -14,53 +14,53 @@ const page: AreaPage = {
   province: 'Western Cape',
   slug: 'signage-design-cape-town',
   placeName: 'Cape Town',
-  linkLabel: 'Signage and vehicle branding design in Cape Town',
+  linkLabel: 'Cape Town signage and vehicle branding design',
   metaTitle: 'Signage & Vehicle Branding Design Cape Town | WL CreationX',
   metaDescription:
     `Signage design for Cape Town restaurants, wine estates and shops ${randInline('signage')}, with matching menu design ${randInline('menu-design')}. Files go to your local fabricator.`,
   eyebrow: 'Cape Town & Western Cape · remote from Pretoria',
   h1: 'Signage and Vehicle Branding Design for Cape Town Businesses',
   lead:
-    'WL CreationX designs signage for businesses in Cape Town and the Western Cape: restaurants and cafés, wine estates and tasting rooms, guesthouses, shops and service fleets. We design the artwork from your photographs and measurements and prepare the files for the fabricator or installer of your choice in the Western Cape. The studio is in Pretoria, so the work is remote.',
+    'Restaurants, wine estates, guesthouses, shops and tour operators in Cape Town and the Western Cape use WL CreationX for their sign artwork. You photograph and measure the site, we design from that, and the files go to a Western Cape fabricator or installer you pick. Our only studio is in Pretoria, so this is a remote service.',
   ctaLabel: 'Get a Cape Town signage quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Photos, measurements, video call' },
-    { label: 'Signage design', value: rand('signage') },
+    { label: 'Based', value: 'Pretoria studio, working remotely' },
+    { label: 'You send', value: 'Photos of the site and its approach' },
+    { label: 'Board design', value: rand('signage') },
   ],
   introHeading: 'Signs for a city of tourists, heritage buildings and strong views',
   intro: [
-    'Cape Town signage works in unusual conditions. Tourists navigate by what they can read from a moving car or a pavement, heritage-area buildings can have limits on what may be fitted, and wind, sun and sea air are hard on materials and on legibility. A sign that works in a car park in Pretoria may fail on a windy waterfront.',
-    'We design for the real situation. You send photographs of the building, the street and the approach, and the measurements, and we design two options for a board. For vehicle branding and wall graphics we visualise the design on your photographs, so you can see scale and contrast in the actual light and setting. We keep lettering bold and uncluttered for viewers who are visiting and may be seeing the sign for the first time.',
-    'Every project is remote. The artwork is prepared to your Cape Town fabricator\'s template, so you can compare quotes using one file. Check the signage rules for heritage and scenic areas with the municipality before you order. We do not give regulatory advice.',
+    'Cape Town is hard on signs. Visitors who do not know the area read them once, from a hire car or the pavement. Heritage areas can limit what may be fixed to a building, and wind, strong sun and salt air wear down both the material and the contrast. Lettering that holds up in an inland car park can vanish on a bright, windy waterfront.',
+    'So the brief starts with pictures: the building from across the street, the route a visitor takes to reach it, the light at the hours you trade. From those and your measurements we draw two options for a board. A vehicle or a wall is mocked up on your own photographs, so you can judge scale and contrast in Cape Town light rather than on a white screen. People seeing a sign for the first time get bold, short lettering.',
+    'All of it happens remotely, from Pretoria, by video call and email. The finished artwork follows your fabricator\'s template, which lets you put one file out to several Western Cape suppliers for quotes. Heritage and scenic-area rules are for the municipality to confirm before you order; we do not give regulatory advice. If someone needs to see the site, a visit can be arranged, with the travel quoted and agreed before it is booked.',
   ],
-  servicesHeading: 'Signage services for Cape Town businesses',
+  servicesHeading: 'What we design for Cape Town sites',
   servicesIntro:
-    'From the price list. Your local fabricator or installer quotes for making and fitting the sign.',
+    'Design prices from our list. Making and fitting the sign is quoted by the Western Cape supplier you choose.',
   services: [
     {
       title: 'Signage and advertising boards',
       priceId: 'signage',
       body:
-        'Two unique options and one final concept, with print-ready files. The final price depends on how big the board is.',
+        'Entrance boards for estates and guesthouses, shopfront signs in the City Bowl and Woodstock. Two options come first, then one final concept and print-ready files; the final price moves with the board\'s size.',
       href: '/signage-design-pretoria',
-      linkLabel: 'Signage design',
-    },
-    {
-      title: 'Vehicle branding',
-      priceId: 'vehicle-branding',
-      body:
-        'Artwork laid out to your wrap installer\'s template, with every side visualised, for tour operators, caterers and service vehicles.',
-      href: '/pricing/print-design-pretoria',
-      linkLabel: 'Vehicle branding design price',
+      linkLabel: 'How we approach sign design',
     },
     {
       title: 'Wall graphics and interior branding',
       priceId: 'office-branding',
       body:
-        'Wall, window and reception artwork for restaurants, tasting rooms and offices, shown on photographs of your space.',
+        'Tasting-room walls, restaurant windows and office receptions, designed to your measurements and mocked up on your photographs before anything is printed.',
       href: '/branding-solutions-pretoria',
-      linkLabel: 'Branding solutions',
+      linkLabel: 'Wall and interior branding',
+    },
+    {
+      title: 'Vehicle branding',
+      priceId: 'vehicle-branding',
+      body:
+        'Tour shuttles, catering vans and service bakkies. The design follows the template your wrap installer supplies, and each side of the vehicle is shown before it is wrapped.',
+      href: '/pricing/print-design-pretoria',
+      linkLabel: 'Vehicle livery design price',
     },
     {
       title: 'Menus and boards',
@@ -116,54 +116,54 @@ const page: AreaPage = {
     {
       name: 'Tour operators and service fleets',
       body:
-        'Your vehicles are advertising on every road. Keep the name and phone number readable and the layout simple.',
+        'A shuttle is seen by exactly the people you want to book. Give the name and booking number the most space, and leave the rest off.',
     },
   ],
   localWork: [],
   processHeading: 'How a Cape Town signage project runs',
   process: [
     {
-      title: 'Brief and photos',
-      body: 'Send photographs of the building and approach, measurements, your logo and any local requirements.',
+      title: 'Photograph the approach',
+      body: 'Take pictures of the building from the street and from the way visitors arrive, and email them with the measurements, your logo and any heritage or landlord conditions.',
     },
     {
-      title: 'Options and visualisation',
-      body: 'A board gets two options to compare. Vehicle branding and wall graphics are visualised on your photographs.',
+      title: 'Review on a video call',
+      body: 'We share the two board options on screen, along with mock-ups of any vehicle or wall, and talk through how each one reads in wind, glare and evening light.',
     },
     {
-      title: 'Final concept',
-      body: 'You pick one option and we refine it within the rounds of changes in your quote.',
-    },
-    {
-      title: 'Files for your fabricator',
-      body: 'Print-ready artwork to your supplier\'s template.',
+      title: 'Artwork to your fabricator',
+      body: 'After the changes your quote covers, the chosen design is set up to the Western Cape supplier\'s template and emailed to you both.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Cape Town?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue, and nobody on our team is based in the Western Cape. Signage design is done remotely.',
+      q: 'Is anyone from WL CreationX based in Cape Town?',
+      a: 'No. There is one studio, in Pretoria on Bancor Avenue, and Western Cape signage is designed from there by video call and email. A site visit is possible only by arrangement, with travel quoted and agreed before it is booked.',
     },
     {
-      q: 'Do you make and install the signs?',
-      a: 'No. We design the artwork. A Cape Town fabricator or installer produces and fits it.',
+      q: 'Who builds and fits the sign?',
+      a: 'A Western Cape fabricator or installer you choose. We supply the artwork; they quote for making and installing it.',
     },
     {
-      q: 'How much does signage design cost?',
-      a: `Signage design is priced ${randInline('signage')}, and the final price depends on the size of the board. Vehicle branding design is ${rand('vehicle-branding')}, and wall graphics start ${randInline('office-branding')}.`,
+      q: 'What does the design cost?',
+      a: `A board is priced ${randInline('signage')} and the final price moves with its size. Vehicle branding design is ${rand('vehicle-branding')}; wall graphics start ${randInline('office-branding')}.`,
     },
     {
-      q: 'Will the design meet heritage or council rules?',
-      a: 'We design to the guidelines you send us. Ask the municipality about approval before you order. We do not give regulatory advice.',
+      q: 'Our wine estate needs signs from the road to the tasting room. Can you design the whole route?',
+      a: 'Yes. Send photographs and sizes for the turn-off, each junction and the entrance, and we design the boards as one family, in the same lettering and colours. Tell us how many boards there are and we will confirm a fixed price.',
+    },
+    {
+      q: 'Can you design for a building in a heritage area?',
+      a: 'We design within any size, material or lighting limits you send us. Whether the sign is allowed is for the municipality to confirm before you order. We do not give regulatory advice.',
     },
   ],
-  faqHeading: 'Questions about signage design for Cape Town businesses',
+  faqHeading: 'Cape Town signage questions',
   closingHeading: 'Tell us about your sign',
   closing:
-    'Send photographs of the building and its approach, the size and where the sign will be seen. We will confirm a fixed price.',
+    'Email photographs of the building and the street it faces, with the board size, and we will come back with a fixed price.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/signage-design-guide-south-africa', label: 'Signage design guide' },
     { href: '/creative-industry-blog-pretoria/signage-for-restaurants-and-shops-south-africa', label: 'Signage for restaurants and shops' },
+    { href: '/creative-industry-blog-pretoria/signage-design-guide-south-africa', label: 'Planning a sign: the guide' },
   ],
 };
 

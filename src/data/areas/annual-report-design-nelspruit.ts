@@ -16,98 +16,90 @@ const page: AreaPage = {
   metaTitle: 'Annual Report Design Mbombela (Nelspruit) | WL CreationX',
   metaDescription:
     'Annual report design for Mbombela and Mpumalanga growers, tourism businesses, municipalities and forestry companies, run remotely from our Pretoria studio.',
-  eyebrow: 'Mbombela & Mpumalanga · remote from Pretoria',
+  eyebrow: 'The Lowveld · about three and a half hours from our studio',
   h1: 'Annual Report Design in Mbombela (Nelspruit)',
   lead:
-    'WL CreationX designs annual reports, integrated reports and sustainability reports for organisations in Mbombela and across Mpumalanga: fruit and agri-processing businesses, tourism and hospitality groups, municipalities, and forestry and manufacturing companies. The studio is in Pretoria, so Mpumalanga projects run remotely.',
+    'Fruit and nut growers, packhouses, timber companies, lodges near the Kruger and the municipalities of the Lowveld all publish something at year-end. WL CreationX designs those reports, and the sustainability pages and charts their buyers ask for, working remotely from a studio in Pretoria.',
   ctaLabel: 'Get a Mbombela report quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria, no Lowveld office' },
-    { label: 'Proofs', value: 'Numbered PDFs' },
-    { label: 'Founded', value: '2013' },
+    { label: 'Nearest studio', value: 'Pretoria, about 3.5 hours away' },
+    { label: 'Planning', value: 'Around your harvest or peak season' },
+    { label: 'Print', value: 'Couriered, or files for a Mpumalanga printer' },
   ],
   introHeading: 'Reporting for farms, forests and the commercial centre of the Lowveld',
   intro: [
     'Mbombela is Mpumalanga’s capital and the commercial centre of the Lowveld. Its economy rests on subtropical fruit, forestry and timber, agri-processing, and tourism fed by the Kruger National Park and the surrounding reserves. Municipalities and provincial bodies make up the public side of the reporting market.',
     'Many of these organisations report to people far from the Lowveld: export buyers, retail customers, funders and head offices. Growers are asked about water, labour, chemicals and traceability. Tourism groups are asked about conservation and community benefit. In each case the report is a way of showing that the operation is well run, and the design has to make that evidence easy to find.',
-    'Pretoria is about three and a half hours away, and a Mpumalanga report does not need us on site. Briefings and reviews run by video call and email, and proofs arrive as numbered PDFs. Printing is bought in from trade printers, so finished copies can be produced in Gauteng and couriered, or press files can go to a printer in Mpumalanga.',
+    'Most Lowveld clients would rather not lose a day to the drive, and they do not have to. We hold the briefing on video, send each draft as a numbered PDF your team can comment on from the farm office or the lodge, and either courier the printed copies from Gauteng or pass press files to a printer in Mpumalanga.',
   ],
   servicesHeading: 'Reporting services for Mbombela organisations',
   servicesIntro:
-    'Start with the core report. The services after it support the same story.',
+    'Lowveld reports are often read by buyers overseas, so the list leans towards evidence: the report, its sustainability data, and charts that compare one season with the next.',
   services: [
     {
-      title: 'Annual reports with full financials',
+      title: 'Grower, timber and municipal annual reports',
       priceId: 'annual-report-large',
       body:
-        'A fruit exporter, a municipality or a forestry company that publishes full statements with operational and governance sections. The price is by page band, and the statements are set from the files your finance team already uses.',
+        'Built for an exporter, a forestry group or a local municipality that needs operations, governance and the full statements in one book. We work from your accountants’ own files, and the price follows the number of pages.',
       href: '/pricing/annual-report-design-and-print-pretoria',
-      linkLabel: 'Annual report design and print',
+      linkLabel: 'Annual report price bands',
     },
     {
-      title: 'Integrated reports',
-      priceId: 'integrated-report',
-      body:
-        'Groups that report on strategy, material matters and risk with their financials get a scope after a call, since the amount of content decides the work.',
-      href: '/pricing/annual-report-design-and-print-pretoria',
-      linkLabel: 'Integrated report scope',
-    },
-    {
-      title: 'Season, supply-chain and conservation infographics',
-      priceId: 'infographic',
-      body:
-        'Graphics that explain a growing season from flowering to export, a packhouse flow, a timber value chain or the conservation area your lodge helps protect.',
-      href: '/pricing/infographic-data-visualization-design-pretoria',
-      linkLabel: 'Infographic design',
-    },
-    {
-      title: 'Sustainability and ESG reports',
+      title: 'Sustainability reports for export buyers',
       priceId: 'esg-report',
       body:
-        'For growers, processors, forestry companies and tourism operators whose buyers and funders ask about water, labour, land and community benefit.',
+        'Retailers and importers want to see water use, labour practices, land and community projects. Packhouses, plantations and lodges can collect that evidence into a separate document that a buyer can read in one sitting.',
       href: '/pricing/sustainability-esg-report-design-services-pretoria',
       linkLabel: 'ESG report design',
     },
     {
-      title: 'Company profiles',
-      priceId: 'company-profile',
+      title: 'Season-on-season chart set',
+      priceId: 'data-visualisation',
       body:
-        'For exporters, lodges and suppliers presenting capacity, standards and track record to buyers, tour operators and funders.',
-      href: '/company-profile-design-pretoria',
-      linkLabel: 'Company profile design',
+        'Yields, export volumes, rainfall and occupancy drawn in one style, so this season sits next to the last few without anyone redrawing old charts. The same set works in the report, the slides and the website.',
+      href: '/pricing/infographic-data-visualization-design-pretoria',
+      linkLabel: 'Chart set pricing',
     },
     {
-      title: 'AGM and investor presentations',
-      priceId: 'powerpoint',
+      title: 'Orchard, mill and reserve explainers',
+      priceId: 'infographic',
       body:
-        'Slides for a shareholder meeting, a council briefing or a funder call, drawn from the report’s own charts so the figures match.',
-      href: '/pricing/presentation-design-services-pretoria',
-      linkLabel: 'Presentation design',
+        'One page that walks a reader from blossom to export container, from plantation to sawn board, or around the conservation area a lodge supports.',
+      href: '/pricing/infographic-data-visualization-design-pretoria',
+      linkLabel: 'Single infographic',
+    },
+    {
+      title: 'Profiles for buyers and tour operators',
+      priceId: 'company-profile',
+      body:
+        'A packhouse introducing itself to a new importer, or a lodge group presenting to tour operators, needs capacity, standards and history in a few well-made pages.',
+      href: '/company-profile-design-pretoria',
+      linkLabel: 'Company profile design',
     },
   ],
   districtsHeading: 'Where Mbombela’s reports come from',
   districtsIntro:
-    'Each note names the organisations in that area and what their reports tend to need. The work is remote throughout.',
+    'Whether the client sits in town or out among the orchards, we work with them the same way. These notes say what each part of the area tends to publish.',
   districts: [
     {
-      name: 'The city centre and government offices',
-      note: 'Provincial departments and municipal offices. Reports that follow a prescribed structure and carry performance tables.',
+      name: 'Central Mbombela and the provincial offices',
+      note: 'The provincial government and the municipality. Long reports on a fixed outline, heavy on performance tables.',
     },
     {
       name: 'Riverside and the commercial parks',
-      note: 'Regional offices, professional firms and corporate services. Company profiles and shareholder reviews.',
+      note: 'Regional offices of national companies, consultancies and corporate services. Profiles and short reviews for shareholders.',
     },
     {
       name: 'West Acres and the retail nodes',
-      note: 'Retail, property and service businesses. Reports for investors and landlords.',
+      note: 'Property owners, retailers and service businesses. Reports for investors and tenants.',
     },
     {
       name: 'The Lowveld farms and packhouses',
-      note: 'Fruit growers and packers around the Crocodile and Sabie river valleys. Season-based reports and export-facing ESG data.',
+      note: 'Fruit growers and packers in the Crocodile and Sabie river valleys. Reports built around the season, and ESG figures for buyers abroad.',
     },
     {
       name: 'The timber and processing areas',
-      note: 'Forestry, sawmilling and manufacturing companies. Production, safety and environmental reporting.',
+      note: 'Plantations, sawmills and manufacturers. Safety, production and environmental figures.',
     },
   ],
   industriesHeading: 'Advice for Mpumalanga’s reporting sectors',
@@ -115,69 +107,65 @@ const page: AreaPage = {
     {
       name: 'Fruit growers, packers and exporters',
       body:
-        'Explain the season before the figures, because a crop year seldom matches the financial year. Show several seasons side by side, give labour, water and traceability a section each, and state the standards you are audited against only where you hold them.',
+        'Tell the reader which harvest the numbers describe before showing them. Water, labour and traceability each deserve a page, and certifications should appear only if you actually hold them.',
     },
     {
       name: 'Tourism, lodges and hospitality',
       body:
-        'Readers want proof that the operation protects what guests come to see. Show conservation and community benefit as real numbers and projects, and keep occupancy and revenue on a single consistent chart.',
+        'Guests and investors both want to know the place is looked after. Put conservation and community work in numbers and named projects, and track occupancy and revenue on one chart that stays the same each year.',
     },
     {
       name: 'Forestry and timber processors',
       body:
-        'Show the value chain from plantation to product, and give safety, environmental and community data prominent space with consistent units.',
+        'Draw the chain from seedling to finished product once, then hang the figures on it. Safety and environmental data belong near the front, in units that do not change between editions.',
     },
     {
       name: 'Municipalities and provincial bodies',
       body:
-        'Leave the prescribed structure alone and put a plain-language overview in front of it. Mark achieved and not achieved with one set of symbols, and consider siSwati and isiZulu summaries for the communities that would read them.',
+        'Keep the outline you are given and add a short overview that a resident in Kanyamazane or White River could follow. siSwati or isiZulu summaries are worth considering where they would actually be read.',
     },
   ],
   localWork: [],
   processHeading: 'Producing a Mbombela report around the season',
   process: [
     {
-      title: 'Briefing and page plan',
-      body: 'On a video call we settle the audience, the contents and the approvers, and note when harvest or peak season will make your reviewers hard to reach. A page plan with owners and dates follows.',
+      title: 'Map the busy weeks first',
+      body: 'Harvest, packing and peak tourist season leave reviewers with no time. The opening call marks those weeks on the calendar, and the deadlines for draft content and sign-off are set around them.',
     },
     {
-      title: 'Sample pages',
-      body: 'Five sample pages are reviewed together before the rest is laid out: cover, opener, text, data and financials.',
+      title: 'Settle the design early',
+      body: 'Before the season peaks, a cover and a few inside pages are agreed on a call, so the layout can continue while your people are in the orchards.',
     },
     {
-      title: 'Typesetting and correction rounds',
-      body: 'Text and statements are laid out from the final files you and your auditors approve. Corrections come back as comments on numbered PDF proofs.',
+      title: 'Proofs that fit a short attention window',
+      body: 'Each round is a numbered PDF with every change listed, so a manager can check it in one sitting between packing shifts.',
     },
     {
-      title: 'Print and delivery',
-      body: 'Printing is a separate quote, because it is bought in from trade printers. Copies are couriered to Mbombela, or press-ready files go to a Mpumalanga printer. A screen PDF and any accessible PDF are prepared alongside the print files.',
+      title: 'Copies to the Lowveld',
+      body: 'Printing is bought from trade printers and quoted on its own. Boxes are couriered to Mbombela, or a local printer receives press files, and a screen PDF goes out for buyers abroad.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Mbombela?',
-      a: 'No. WL CreationX works from the Pretoria studio on Bancor Avenue and has nobody in Mpumalanga. Briefings and reviews happen by video call, phone and email. A site visit, such as a photo shoot at a lodge or packhouse, is possible by arrangement, and the travel is costed and agreed with you first.',
+      q: 'Can someone photograph our packhouse or lodge for the report?',
+      a: 'Our studio is in Pretoria on Bancor Avenue, and we have no office or staff in Mpumalanga, so normal meetings run on video and phone. A photography visit can be arranged by agreement, with the travel costed and agreed with you first.',
     },
     {
       q: 'Our financial year does not match our season. How do we handle that?',
-      a: 'Explain the season at the start of the operational section, and chart the seasons on their own timeline next to the financial year. That is a design decision we can help you with, while the accounting treatment remains for your auditors.',
+      a: 'Name the season at the top of the operations section and give it its own timeline next to the financial year in the charts. That is a layout decision we can help with; the accounting treatment stays with your auditors.',
     },
     {
-      q: 'Can you set financial statements from our auditors’ files?',
-      a: 'Yes. The files your auditors send are best, since they can be imported and styled without retyping. Working from a PDF alone is a fallback, and it means extra checking of every figure.',
-    },
-    {
-      q: 'When should we start?',
-      a: 'Before year-end if you can. Work back from the date the report must be published, and note when your busiest weeks fall. Tell us the date at the start and we will say honestly whether it is realistic.',
+      q: 'When should we start if our busy season ends just before the deadline?',
+      a: 'Earlier than feels necessary. Agree the plan and the design before the season starts, so only the final figures and approvals are left for afterwards. Tell us the publication date on the first call and we will say honestly whether it can be met.',
     },
     {
       q: 'Can you lay out the traceability and labour data our buyers ask for?',
-      a: 'We lay out and chart whatever data you supply. The figures, their sources and any claims stay with you, and we do not provide assurance.',
+      a: 'We chart and lay out whatever you supply. Where the figures come from, and any claims made about them, remain your responsibility, and we do not provide assurance.',
     },
   ],
   closingHeading: 'Tell us about your season and your report',
   closing:
-    'Send your year-end, your publication date and a copy of any previous report. A video call, a plan and a fixed quote follow.',
+    'Let us know when your season runs, when the report is due and what you published last year. We will set up a call and send back a schedule and a fixed quote.',
 };
 
 export default page;

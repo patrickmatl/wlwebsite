@@ -1,7 +1,7 @@
 import type { AreaPage } from '@/data/area-pages';
 import { includedFigure, rand } from '@/data/faqs/catalogue';
 
-/** "24", read from the catalogue note "Minimum 24 pages" so the copy cannot drift. */
+/** Minimum page count for a book, from the catalogue. */
 const MIN_PAGES = includedFigure('book-layout', /Minimum (\d+) pages/i);
 
 /**
@@ -23,38 +23,38 @@ const page: AreaPage = {
   eyebrow: 'Johannesburg · remote from Pretoria',
   h1: 'Book Layout and Typesetting for Johannesburg Authors',
   lead:
-    'WL CreationX typesets books and e-books for authors and organisations in Johannesburg, Sandton and the surrounding metro: business and leadership books, company anniversary books, academic titles and personal histories. The studio is in Pretoria, so Johannesburg projects run remotely by video call, email and PDF.',
+    'Book typesetting and covers for Johannesburg and Sandton: leadership and business books, company histories, academic titles and personal memoirs. Our studio is in Pretoria, and Johannesburg projects are handled remotely, with briefings on video calls and proofs sent as PDFs.',
   ctaLabel: 'Get a Johannesburg book quote',
   quickFacts: [
-    { label: 'Studio', value: 'Pretoria only' },
-    { label: 'How we work', value: 'Remote, by call and PDF' },
-    { label: 'Price', value: `${rand('book-layout')}, cover included` },
+    { label: 'Per page', value: rand('book-layout') },
+    { label: 'Cover', value: 'Included in the page rate' },
+    { label: 'Working method', value: 'Remote: video call and PDF proofs' },
   ],
   introHeading: 'Books that do a job for the person who wrote them',
   intro: [
     'In Johannesburg, many books are written for a purpose beyond the bookshop. A consultant writes a book to explain a method and win clients. A founder writes the story of the company for its anniversary. A professional publishes a handbook for their field. These books must look credible next to the author\'s other material, which means the layout has to match the author\'s brand and the cover has to hold its own on a desk.',
     'That calls for restraint and consistency: a clean text page, clear heading levels, callouts and tables that look the same from chapter to chapter, and a cover that works as a business card. We set the interior and the cover together, so the book can be handed to a client without apology.',
-    'Johannesburg is close to our studio, but we run it remotely like other cities outside Pretoria. Proofs are numbered PDFs, calls are by video, and the files go straight to your printer. If an in-person meeting is needed, it can be arranged by agreement, with travel costed and agreed first.',
+    'Although Johannesburg is near the studio, these projects run remotely, the same way as any city outside Pretoria: briefings by video call, numbered PDF proofs, and files sent directly to your printer. A meeting in person can be arranged by agreement, with the travel cost agreed first.',
   ],
-  servicesHeading: 'Publishing services for Johannesburg authors',
+  servicesHeading: 'Layout and the documents around the book',
   servicesIntro:
-    'From the price list, in the order most business books need them.',
+    'Price-list items for authors whose book sits alongside a company brand.',
   services: [
     {
       title: 'Book and e-book layout',
       priceId: 'book-layout',
       body:
-        `Full interior layout, a matching cover design, and a print-ready PDF plus a screen PDF. Priced per page with a minimum of ${MIN_PAGES} pages.`,
+        `Interior pages set in your brand type and colours where they suit a book, a cover that holds its own on a client's desk, and files for print and screen. ${MIN_PAGES} pages is the minimum, charged per page.`,
       href: '/book-layout-design-pretoria',
-      linkLabel: 'Book layout and typesetting',
+      linkLabel: 'Book layout service',
     },
     {
       title: 'Copy editing and proofreading',
       priceId: 'copy-editing',
       body:
-        'A grammar, consistency and tone edit before layout, priced per page of roughly 400 to 500 words.',
-      href: '/manuscript-editing-and-proofreading-pretoria',
-      linkLabel: 'Manuscript editing and proofreading',
+        'A language edit of the manuscript before it is set, so the method or the company story is clean before design starts. Charged per page.',
+      href: '/manuscript-editing-johannesburg',
+      linkLabel: 'Editing in Johannesburg',
     },
     {
       title: 'Company profiles and catalogues',
@@ -118,54 +118,50 @@ const page: AreaPage = {
     },
   ],
   localWork: [],
-  processHeading: 'How a Johannesburg book project runs',
+  processHeading: 'From brief to printer, run remotely',
   process: [
     {
-      title: 'Briefing by video call',
-      body: 'We agree the purpose, trim size, page count and brand rules, and you send sample text.',
+      title: 'Purpose and brand',
+      body: 'On a video call we settle what the book is for, the trim size, the page count and the brand rules it must follow. You send sample text and the brand guide.',
     },
     {
-      title: 'Sample pages and cover direction',
-      body: 'A few pages and a cover direction as a PDF, approved before the whole book is set.',
+      title: 'Approve a direction',
+      body: 'A few designed pages and a cover idea arrive as a PDF. The whole book is set only once you are happy with them.',
     },
     {
-      title: 'Layout and proof rounds',
-      body: 'Numbered PDF proofs, with one consolidated list of changes per round from a single named approver.',
-    },
-    {
-      title: 'Files for the printer',
-      body: 'A print-ready PDF built to the printer\'s specification, and a screen PDF.',
+      title: 'One approver per proof',
+      body: 'Proofs are numbered PDFs. Name one person to collect everyone\'s comments, so each round comes back as a single list. The print-ready and screen PDFs follow sign-off.',
     },
   ],
   faqs: [
     {
-      q: 'Do you have an office in Johannesburg?',
-      a: 'No. WL CreationX works from one place, our Pretoria studio on Bancor Avenue. You deal directly with the designer by video call, phone and email. If an in-person meeting is needed outside Pretoria, it can be arranged by agreement, with travel costed and agreed with you first.',
-    },
-    {
-      q: 'How much does book layout cost?',
-      a: `The price is ${rand('book-layout')}, with a minimum of ${MIN_PAGES} pages and the cover design included. Printing is separate and quoted from a trade printer.`,
+      q: 'Can we meet in Johannesburg?',
+      a: 'Projects are run from our Pretoria studio by video call, phone and email, and there is no Johannesburg office. A meeting in Johannesburg can be arranged by agreement, with travel costed and agreed with you first.',
     },
     {
       q: 'Can the book match our company brand?',
       a: 'Yes. Send your brand guidelines, and we use your fonts and colours where they suit a book. See our company profile design service for related documents.',
     },
     {
-      q: 'Do you edit the text?',
-      a: 'Copy editing and proofreading is a separate service, priced per page of roughly 400 to 500 words. Structural and developmental editing are not part of what we offer.',
+      q: 'Who should approve the proofs?',
+      a: 'One named person. When several executives comment on the same proof separately, the changes conflict. Collect the comments internally and send us one list per round.',
     },
     {
-      q: 'Do you handle ISBNs and distribution?',
-      a: 'No. Those are the publisher\'s responsibility. See our self-publishing guide for the steps.',
+      q: 'Can the book be ready for a launch or an anniversary?',
+      a: 'Tell us the date when you first brief us. The schedule is set when the 50% deposit books the job, and it depends on proofs coming back when agreed.',
+    },
+    {
+      q: 'Is editing part of the layout price?',
+      a: 'No. Copy editing and proofreading is a separate service, priced per page. We do not offer structural or developmental editing.',
     },
   ],
-  faqHeading: 'Questions about book layout for Johannesburg authors',
-  closingHeading: 'Tell us about your book',
+  faqHeading: 'Questions about a Johannesburg book project',
+  closingHeading: 'Tell us what the book is for',
   closing:
-    'Send the purpose of the book, the page count and a sample of the text. We will set up a video call and send a fixed quote.',
+    'Send a line on its purpose, the likely page count and a sample chapter. We will book a video call and send a fixed quote.',
   relatedLinks: [
-    { href: '/creative-industry-blog-pretoria/book-layout-cost-south-africa', label: 'Book layout cost in South Africa' },
-    { href: '/creative-industry-blog-pretoria/how-to-prepare-a-manuscript-for-layout', label: 'How to prepare a manuscript for layout' },
+    { href: '/creative-industry-blog-pretoria/book-layout-cost-south-africa', label: 'What book layout costs' },
+    { href: '/creative-industry-blog-pretoria/how-to-create-brand-guidelines', label: 'How to create brand guidelines' },
   ],
 };
 
