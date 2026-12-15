@@ -304,7 +304,8 @@ export function clusterIdsForPath(path: string): string[] {
     '/about-graphic-design-company-pretoria': ['design-buying'],
     '/service-areas-pretoria': ['design-buying', 'industries'],
     '/service-bundles-pretoria': ['industries', 'design-buying'],
-    '/project-showcase-pretoria': ['industries', 'logo-brand'],
+    // Industries alone, so all thirteen industry guides fit under the cap.
+    '/project-showcase-pretoria': ['industries'],
     '/get-in-touch-pretoria': ['design-buying'],
     '/pricing': ['design-buying', 'web', 'print'],
     '/logo-design-pretoria': ['logo-brand'],
@@ -346,6 +347,10 @@ export function clusterIdsForPath(path: string): string[] {
     '/pricing/product-photography-pretoria': ['media', 'print'],
   };
   if (exact[p]) return exact[p];
+
+  // Two area pages show one cluster in full, so the tail of that cluster is linked from a service page.
+  if (p === '/corporate-gift-and-merchandise-artwork-pretoria') return ['design-services'];
+  if (p === '/graphic-design-pretoria-east') return ['design-buying'];
 
   // Area pages: one written page per city and service.
   if (p.startsWith('/book-layout-design-') || p.startsWith('/manuscript-editing-')) return ['publishing', 'print'];

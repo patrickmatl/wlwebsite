@@ -190,6 +190,18 @@ const SERVICES: ServiceBlock[] = [
     href: '/pricing/social-media-pretoria',
     button: 'See social media packages',
   },
+  {
+    heading: 'Content creation and content marketing',
+    intro: 'Content creation for Pretoria businesses at set monthly prices.',
+    tiers: [
+      { label: 'Essential', id: 'content-essential' },
+      { label: 'Professional', id: 'content-professional' },
+      { label: 'Enterprise', id: 'content-enterprise' },
+    ],
+    note: <>A content audit starts at {amount('content-audit')}. Copywriting is priced on its own.</>,
+    href: '/pricing/content-marketing-pretoria',
+    button: 'See content creation packages',
+  },
 ];
 
 /*

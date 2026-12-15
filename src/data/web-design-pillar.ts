@@ -75,8 +75,8 @@ export const PILLAR_YEAR = '2027';
  * Both are the day the page was built. Set both to the day it goes live when it is
  * deployed: a datePublished earlier than the real release would be untrue.
  */
-export const PILLAR_PUBLISHED = '2026-12-01';
-export const PILLAR_UPDATED = '2026-12-01';
+export const PILLAR_PUBLISHED = '2026-12-15';
+export const PILLAR_UPDATED = '2026-12-15';
 
 /** Owner decision D4. Never "written by", never a person's name. */
 export const BYLINE = 'Published and maintained by WL CreationX';
@@ -173,7 +173,7 @@ export const PILLAR = {
    * sentence says "founded in", not "web design since".
    */
   metaDescription: fillPrices(
-    `Web design company in ${CITY}, founded in ${BUSINESS.foundedYear}: business websites {{price:website}}, online shops from {{price:ecommerce}}. Get a fixed quote.`,
+    `Website design in ${CITY} by a studio founded in ${BUSINESS.foundedYear}. Business websites {{price:website}}, online shops from {{price:ecommerce}}. Get a fixed quote.`,
   ),
   /**
    * The share image. It is the site-wide text card, which reads "Graphic Design
@@ -205,7 +205,7 @@ export const PILLAR = {
     directAnswer:
       'A web design company in Pretoria designs and builds your website, then hands it over with the logins. At WL CreationX a business website is {{price:website}} for three pages, {{price:website-6}} for six and {{price:website-9}} for nine. A catalogue website is {{price:website-catalog}}. Online shops start at {{price:ecommerce}}.',
     paragraphs: [
-      `Ask any web design company who will do the work. At WL CreationX, ${lowerFirst(ONE_DESIGNER)}, and the same studio builds the site.`,
+      `Ask any web design company who will do the work. At WL CreationX the same studio designs and builds the site. ${ONE_DESIGNER}.`,
     ] as Md[],
     takeawaysHeading: 'Key takeaways',
     takeaways: [

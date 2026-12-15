@@ -364,8 +364,12 @@ describe('FAQ data', () => {
       for (const pkg of pkgs) {
         const item = findPriceItem(pkg.id);
         assert.ok(item, `package ${pkg.id} is not in pricing.ts`);
-        assert.equal(pkg.name, item.name);
-        assert.deepEqual(pkg.features, item.includes);
+        // OWNER-DECISIONS row 10: a card may leave out lines that name an editable file, a file type or a
+        // program (and the "PowerPoint" in a name), and nothing else.
+        const unprinted = /editable|pptx|keynote|google slides|powerpoint/i;
+        assert.equal(pkg.name, item.name.replace(/^PowerPoint p/, 'P'));
+        assert.deepEqual(pkg.features.filter((l) => !unprinted.test(l)), item.includes.filter((l) => !unprinted.test(l)));
+        assert.ok(pkg.features.every((l) => item.includes.includes(l)), `${pkg.id} prints a line the catalogue does not carry`);
         assert.ok(pkg.features.length > 0, `${pkg.id} lists nothing it includes`);
         assert.ok(!/unlimited|all final files included/i.test(pkg.features.join(' ')), `${pkg.id} carries an old claim`);
         assert.equal(

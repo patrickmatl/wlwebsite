@@ -160,6 +160,47 @@ function areaJsonLd(area: AreaPage) {
   ];
 }
 
+/**
+ * Every service the studio sells, with the page that serves a city that has no page of its own for it.
+ * The city hub group on each area page lists the city's own pages first, then these for the rest, so a
+ * reader in any city can reach every service in one click. It is a list of links, not copy: the words
+ * on each area page stay its own.
+ */
+const SERVICE_DIRECTORY: { kinds: string[]; slugPrefix?: string; href: string; label: string }[] = [
+  { kinds: ['graphic-design'], href: '/pricing/graphic-design-pretoria', label: 'Graphic design' },
+  { kinds: ['web-design'], href: '/web-design-pretoria', label: 'Web design' },
+  { kinds: [], href: '/logo-design-pretoria', label: 'Logo design' },
+  { kinds: [], href: '/branding-solutions-pretoria', label: 'Branding and brand identity' },
+  { kinds: [], href: '/company-profile-design-pretoria', label: 'Company profile design' },
+  { kinds: ['annual-report'], href: '/pricing/annual-report-design-and-print-pretoria', label: 'Annual report design' },
+  { kinds: [], href: '/pricing/presentation-design-services-pretoria', label: 'Presentation design' },
+  { kinds: [], href: '/pricing/print-design-pretoria', label: 'Print and marketing material design' },
+  { kinds: [], href: '/pricing/packaging-design-pretoria', label: 'Packaging design' },
+  { kinds: [], slugPrefix: 'signage-design-', href: '/signage-design-pretoria', label: 'Signage design' },
+  { kinds: [], slugPrefix: 'wedding-', href: '/wedding-and-event-invitation-design-pretoria', label: 'Wedding and event invitations' },
+  { kinds: [], href: '/pricing/ecommerce-pretoria', label: 'Online shops' },
+  { kinds: [], slugPrefix: 'mobile-app-development-', href: '/mobile-app-development-pretoria', label: 'Mobile app development' },
+  { kinds: [], href: '/digital-marketing-services-pretoria', label: 'Digital marketing' },
+  { kinds: [], href: '/pricing/seo-pretoria', label: 'SEO' },
+  { kinds: [], href: '/pricing/social-media-pretoria', label: 'Social media management' },
+  { kinds: ['video-editing'], href: '/video-editing-services-pretoria', label: 'Video editing' },
+  { kinds: [], href: '/videography-services-pretoria', label: 'Videography' },
+  { kinds: [], href: '/photography-services-pretoria', label: 'Photography' },
+  { kinds: ['book-layout'], href: '/book-layout-design-pretoria', label: 'Book layout' },
+  { kinds: ['editing'], href: '/manuscript-editing-and-proofreading-pretoria', label: 'Manuscript editing and proofreading' },
+];
+
+/** The "everything we do for this city" links: the city's own pages, then the studio page for every other service. */
+export function cityHubLinks(area: AreaPage): { href: string; label: string }[] {
+  const own = AREA_PAGES.filter((a) => a.placeName === area.placeName && a.slug !== area.slug);
+  const covered = (d: (typeof SERVICE_DIRECTORY)[number]) =>
+    [area, ...own].some((a) => d.kinds.includes(a.kind) || (d.slugPrefix !== undefined && a.slug.startsWith(d.slugPrefix)));
+  return [
+    ...own.map((a) => ({ href: `/${a.slug}`, label: a.linkLabel })),
+    ...SERVICE_DIRECTORY.filter((d) => !covered(d)).map((d) => ({ href: d.href, label: d.label })),
+  ];
+}
+
 const linkCls = 'text-[#FFD700] underline underline-offset-2 hover:text-[#FFE55C]';
 
 /** Renders text, turning [label](/path) into links. */
@@ -291,6 +332,14 @@ export default function AreaLandingPage({ area }: { area: AreaPage }) {
             ],
           },
         ];
+  // Every area page outside Pretoria doubles as its city's hub: all services, one click away.
+  if (area.placeName !== 'Pretoria') {
+    const hub = cityHubLinks(area);
+    const inHub = new Set(hub.map((l) => l.href));
+    for (const g of linkGroups) g.links = g.links.filter((l) => !inHub.has(l.href));
+    linkGroups.unshift({ heading: `Everything we do for ${area.placeName} clients`, links: hub });
+    for (let i = linkGroups.length - 1; i > 0; i--) if (linkGroups[i].links.length === 0) linkGroups.splice(i, 1);
+  }
   const reading =
     area.kind === 'design-service'
       ? [

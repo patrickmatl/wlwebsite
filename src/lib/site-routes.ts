@@ -383,14 +383,14 @@ const PRICING_PAGES: readonly PricingSpec[] = [
     slug: 'presentation-design-services-pretoria',
     section: 'services',
     title: 'Presentation design prices',
-    description: 'PowerPoint concept packs, professional decks and executive presentations.',
+    description: 'Presentation concept packs, professional decks and executive presentations.',
     priceId: 'powerpoint',
   },
   {
     slug: 'annual-report-design-and-print-pretoria',
     section: 'services',
     title: 'Annual report design prices',
-    description: 'Annual report design priced by page count, with the financials typeset and print managed; integrated reports are quoted on request.',
+    description: 'Annual report design priced by page count, with the financials typeset and print managed.',
     priceId: 'annual-report',
   },
   {

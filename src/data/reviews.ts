@@ -37,7 +37,7 @@ export const GOOGLE_REVIEWS = {
    */
   writeReviewUrl: 'https://maps.google.com/?cid=11662630280010273748',
   /** Re-read from the live Business Profile on 2026-12-01: 4.9 stars, 40 reviews (37 five-star, 3 four-star). */
-  lastChecked: '2026-12-01',
+  lastChecked: '2026-12-15',
 } as const;
 
 export type Testimonial = {
