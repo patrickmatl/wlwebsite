@@ -70,7 +70,7 @@ export type PageMeta = {
 
 export const PAGE_META: Record<string, PageMeta> = {
   // Core pages
-  '/': { updated: '2026-12-15' },
+  '/': { updated: '2026-12-22' },
   '/about-graphic-design-company-pretoria': { updated: '2026-12-02', own: true },
   '/branding-solutions-pretoria': { updated: '2026-12-02' },
   '/creative-industry-blog-pretoria': { updated: '2026-12-02', own: true },

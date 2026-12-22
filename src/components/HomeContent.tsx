@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import HeroSection from "./HeroSection";
 import FAQAccordion from "./FAQ/FAQAccordion";
@@ -64,6 +65,20 @@ const SERVICE_PAGE_SLUGS = [
   "book-layout-design-pretoria",
   "manuscript-editing-and-proofreading-pretoria",
   "video-editing-services-pretoria",
+] as const;
+
+/*
+  Design samples that the logo page and the project showcase already publish,
+  with the same alt text. The alt text names no client: which marks may be named
+  is still an open owner question, so call these samples, never client work.
+*/
+const SAMPLES = [
+  { src: "/images/logos/Logo1.webp", alt: "Logo: a navy letter Z with a blue water droplet at its base" },
+  { src: "/images/logos/Logo3.webp", alt: "Logo: a black city skyline set against an orange sun" },
+  { src: "/images/logos/Logo5.webp", alt: "Logo: a line drawing of a bull standing in front of a rust-red sun" },
+  { src: "/images/logos/Logo6.webp", alt: "Logo: a green frog peering over the roof of a blue house" },
+  { src: "/images/logos/Logo8.webp", alt: "Logo: a navy elephant head surrounded by orange cardboard boxes" },
+  { src: "/images/logos/Logo9.webp", alt: "Logo: a geometric face built from bold blocks of red, orange and teal" },
 ] as const;
 
 /** The nine newest service lines, digital marketing and SEO, then the guides hub. Each href is a live page. */
@@ -187,6 +202,31 @@ export default function HomeContent() {
                 Get a Quote
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* Design samples */}
+        <section className="py-16 px-4 bg-gray-900">
+          <div className="max-w-4xl mx-auto">
+            <h2 className={H2}>Sample Logo Designs</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {SAMPLES.map((sample) => (
+                <Image
+                  key={sample.src}
+                  src={sample.src}
+                  alt={sample.alt}
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                  sizes="(min-width: 896px) 280px, (min-width: 640px) 33vw, 50vw"
+                  className="h-auto w-full rounded-lg bg-zinc-900"
+                />
+              ))}
+            </div>
+            <p className={`mt-6 ${BODY}`}>
+              See more logos, and packaging samples, in the{" "}
+              <Link href="/project-showcase-pretoria" className={LINK}>design portfolio</Link>.
+            </p>
           </div>
         </section>
 
